@@ -2,6 +2,10 @@
 
 MyCyberTutor is a field guide for people learning cybersecurity. Each lesson moves from a short explanation into a hands-on exercise and a recap. The practice labs use fictional networks and accounts. Progress is saved in the learner’s browser. [Visit MyCyberTutor](https://mycybertutor.com/).
 
+## License
+
+MyCyberTutor’s original software is available under the [MIT License](LICENSE). The lesson content, Leo and Sam, videos, and MyCyberTutor branding are separately reserved. See [Content and brand rights](CONTENT-RIGHTS.md) for examples and permission requests. Third-party components retain their [own licenses](#credits).
+
 ## Run locally
 
 Use Node.js 22 or newer, npm, and Python 3.10 or newer. From the repository root, run:
