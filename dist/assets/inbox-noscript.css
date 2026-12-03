@@ -1,0 +1,6 @@
+.directory-content .lab-tabs, .directory-content button {display:none}
+.directory-content [data-inbox-decision]:has(input:checked) ~ [data-lab-result] {display:block!important}
+
+.inbox-static-wrong, .inbox-static-correct { display: none; }
+[data-inbox-decision]:has(input[value="real"]:checked) ~ noscript .inbox-static-wrong,
+[data-inbox-decision]:has(input[value="phishing"]:checked) ~ noscript .inbox-static-correct { display: block; }

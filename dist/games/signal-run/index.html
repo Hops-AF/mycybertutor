@@ -1,0 +1,53 @@
+<!doctype html>
+<html data-field-surface="activity" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leo’s Signal Run | MyCyberTutor</title>
+  <meta name="description" content="Play a free cyber adventure with Leo. Run, jump, investigate suspicious links, unlock multifactor authentication, and restore the signal.">
+  <meta name="theme-color" content="#101e26">
+  <link rel="canonical" href="https://mycybertutor.com/games/signal-run/">
+  <meta property="og:title" content="Leo’s Signal Run | MyCyberTutor">
+  <meta property="og:description" content="A little platforming. A few smart decisions. Help Leo restore the signal in this free browser game.">
+  <meta property="og:url" content="https://mycybertutor.com/games/signal-run/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://mycybertutor.com/assets/social-card.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/signal-run.css?v=d4ebddbe5d56">
+  <script src="/assets/content.js?v=c143c4aa4198" defer></script>
+  <script src="/assets/analytics-config.js?v=9dadc4ed696e" defer></script>
+  <script src="/assets/analytics.js?v=919478386f23" defer></script>
+  <script src="/assets/signal-run-core.js?v=72fabfc25db7" defer></script>
+  <script src="/assets/signal-run.js?v=b7545a012a74" defer></script>
+<!-- FIELD_GUIDE_START -->
+  <link rel="stylesheet" href="/assets/field-theme.css?v=284294bd7bc4">
+  <link rel="stylesheet" href="/assets/field-activities.css?v=389ddf52d7f5">
+<!-- FIELD_GUIDE_END -->
+</head>
+<body class="field-activity field-arcade">
+  <a class="skip" href="#game">Skip to game</a>
+  <header class="game-header">
+    <a class="brand site-brand" href="/" aria-label="MyCyberTutor home"><span class="brand-mark"><img src="/assets/home/ct-mark-34w-v1.webp" srcset="/assets/home/ct-mark-34w-v1.webp 34w, /assets/home/ct-mark-68w-v1.webp 68w, /assets/home/ct-mark-102w-v1.webp 102w" sizes="(max-width: 520px) 27px, 33px" width="34" height="26" alt="MyCyberTutor's interlocking C and T monogram"></span><span>mycybertutor<span class="brand-dot">.</span></span></a>
+    <a class="back-link" href="/practice/suspicious-inbox/">Back to learning</a>
+  </header>
+  <main>
+    <div class="game-heading"><div><p class="eyebrow">LEO’S CYBER ADVENTURE · LEVEL 01</p><h1>Signal Run<span>.</span></h1></div><span class="level-tag">Restore the connection</span></div>
+    <nav class="level-nav" aria-label="Choose an adventure"><a href="/games/signal-run/" aria-current="page">01 <span>Leo · Signal Run</span></a><a href="/games/data-rescue/">02 <span>Sam · Data Rescue</span></a></nav>
+    <section class="arcade" id="game" aria-label="Signal Run game">
+      <div class="game-toolbar"><ol class="systems" aria-label="Systems secured"><li id="system-link"><span>01</span> Verify</li><li id="system-mfa"><span>02</span> Protect</li><li id="system-patch"><span>03</span> Update</li></ol><div class="toolbar-actions"><button id="sound" aria-pressed="false">Sound off</button><button id="pause" disabled>Pause</button></div></div>
+      <div class="stage" id="stage">
+        <canvas id="world" width="960" height="540" tabindex="0" aria-label="Signal Run play area" aria-describedby="keyboard-help objective">Your browser needs Canvas to play. The same cyber concepts are available in the lessons below.</canvas>
+        <div class="game-overlay" id="overlay"><div class="overlay-panel"><p class="eyebrow">THE CITY HAS LOST ITS SIGNAL</p><h2 id="overlay-title" tabindex="-1">A small lion.<br>A big connection.</h2><p id="overlay-description">Run, jump, and restore three systems. Inspect before you trust. Every checkpoint is a fresh start.</p><div id="overlay-extra"><label class="assist"><input type="checkbox" id="assist"> Relaxed play <span>Slower hazards. Same adventure.</span></label></div><button class="primary" id="start">Play Signal Run</button><p class="play-note">Keyboard or touch · No account needed</p></div></div>
+        <div class="mini-hud" id="mini-hud" hidden><span id="health" aria-label="Shield strength"></span><span id="shards">0 data sparks</span></div>
+      </div>
+      <div class="mission-strip"><span class="mission-label" id="district">YOUR MISSION</span><p id="objective" aria-live="polite">Help Leo restore the city’s signal, one system at a time.</p></div>
+      <div class="control-bar"><div class="movement-controls"><button class="control move" data-hold="left" aria-label="Move left">◀</button><button class="control move" data-hold="right" aria-label="Move right">▶</button></div><p id="keyboard-help"><kbd>A</kbd> <kbd>D</kbd> move <span>·</span> <kbd>Space</kbd> jump <span>·</span> <kbd>E</kbd> interact <span>·</span> <kbd>Esc</kbd> pause</p><div class="action-controls"><button class="control interact" id="interact" aria-label="Inspect or use nearby terminal">Inspect <kbd>E</kbd></button><button class="control jump" data-hold="jump">Jump <kbd>Space</kbd></button></div></div>
+      <p class="game-notice" id="notice" role="status">Take your time. There is no countdown.</p>
+    </section>
+    <section class="after-game" id="debrief" hidden aria-labelledby="debrief-title"><p class="eyebrow">BRING THE HABITS WITH YOU</p><h2 id="debrief-title">You restored the signal.</h2><p id="save-status"></p><a class="level-next" href="/games/data-rescue/">Up next: level 02 with Sam →</a><div class="lesson-links"><a href="/lessons/recognize-and-avoid-phishing/"><span>01 · VERIFY</span><strong>Pause before the click</strong><p>Open a known app or saved address to verify a suspicious request.</p></a><a href="/lessons/passwords-and-multifactor-authentication/"><span>02 · PROTECT</span><strong>Go beyond a password</strong><p>Use different sign-in factors. Never approve a request you did not start.</p></a><a href="/lessons/software-security-updates/"><span>03 · UPDATE</span><strong>Close known security gaps</strong><p>Get updates through your device settings or the software’s trusted source.</p></a></div></section>
+    <details class="how-to"><summary>Controls, accessibility, and the cyber connection</summary><div><p>Move with the left/right arrow keys or A/D. Jump with Space, W, or the up arrow. Hold Jump for repeat jumps. Press E near a terminal to inspect it, then E again to use it. Touch controls support moving and jumping together.</p><p>Inspect both link terminals. Collect the password and security-key tokens before opening the identity gate. Use the system update station to repair the final bridge. Falling returns Leo to a checkpoint, and you can retry as often as you want.</p><p>Relaxed play slows hazards and gives Leo extra protection. Pause whenever you need. Reduced-motion preferences turn off background drift and decorative effects. This platformer requires timing and visual navigation; the <a href="/lessons/recognize-and-avoid-phishing/">text-based lessons</a> offer another way to learn these concepts.</p><p>The city, addresses, and security controls are fictional game metaphors. Collecting tokens does not secure a real account. In real life, inspect the actual destination, use a trusted verification route, enable MFA, and keep software updated.</p></div></details>
+    <noscript><p class="no-script">Enable JavaScript to play Signal Run. You can still <a href="/lessons/">read the cyber lessons</a>.</p></noscript>
+  </main>
+  <footer class="site-footer"><p>© 2026 MyCyberTutor · <a href="https://hiser.digital/">Made by Nicholas Hiser</a> · Free to play. Room to learn.</p><a href="/practice/suspicious-inbox/">Explore the practice lab</a><details><summary>Game progress on this device</summary><p>Only started/completed game status joins your learning progress in this browser. Runs and checkpoints reset when you leave. Use My progress on the home page to export or remove your learning record. Optional analytics count game starts, completions, and lesson visits, without recording controls or individual decisions.</p></details><p class="footer-resources"><a class="footer-resource-link" href="/sources/">Content &amp; sources</a> · <a class="footer-resource-link" href="/privacy/">Privacy &amp; local data</a> · <a class="footer-resource-link" href="/analytics/">Analytics &amp; opt-out</a> · <a class="footer-resource-link" href="/learning-guidelines/">Learning guidelines</a></p></footer>
+</body>
+</html>

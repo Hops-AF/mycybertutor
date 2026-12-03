@@ -1,0 +1,629 @@
+/* A common field note layout for Learn, Try, and Recap. */
+.field-lesson {
+  --field-lab-ok: #e2eadc;
+  --field-lab-ok-ink: #24523d;
+  --field-lab-alert: #f7e3d6;
+  --field-lab-alert-ink: #853923;
+  --field-lab-node: #213b47;
+  --field-lab-node-line: #63818c;
+}
+.field-lesson .site-header { position: relative; }
+.field-lesson .lesson-page {
+  padding: 0;
+  color: var(--field-ink);
+  background: var(--field-paper);
+}
+.field-lesson-masthead {
+  color: var(--field-light);
+  background:
+    radial-gradient(ellipse at 84% 39%, #30545b78, transparent 56%),
+    linear-gradient(#d7e4df0c 1px, transparent 1px),
+    linear-gradient(90deg, #d7e4df0c 1px, transparent 1px),
+    var(--field-night);
+  background-size: auto, 44px 44px, 44px 44px, auto;
+}
+.field-lesson-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 216px;
+  align-items: center;
+  gap: clamp(24px, 5vw, 70px);
+  padding-block: clamp(32px, 5.3vw, 62px);
+}
+.field-lesson-title { min-width: 0; animation: field-note-enter 540ms ease-out both; }
+.field-lesson-masthead .breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 13px;
+  color: var(--field-light-muted);
+  font: 500 .73rem/1.5 var(--field-sans);
+}
+.field-lesson-masthead .breadcrumb a {
+  color: var(--field-light-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.field-lesson-masthead .breadcrumb a:hover { color: var(--field-light); }
+.field-lesson-masthead .eyebrow {
+  margin: 0 0 13px;
+  color: var(--field-signal);
+  font: 400 .66rem/1.55 var(--field-mono);
+  letter-spacing: .11em;
+}
+.field-lesson .lesson-page h1 {
+  margin: 0;
+  color: var(--field-light);
+  font: 460 clamp(2.9rem, 6vw, 5.75rem)/.97 var(--field-serif);
+  letter-spacing: -.055em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.field-lesson .lesson-page h1 em { color: var(--field-signal); font-weight: 400; }
+.field-lesson-plate {
+  width: 100%;
+  color: var(--field-light);
+  animation: field-note-enter 640ms 70ms ease-out both;
+}
+.field-lesson-plate svg { display: block; width: 100%; }
+.field-lesson-plate svg use { stroke: currentColor; stroke-width: 1.5; }
+.field-plate-line { stroke: #c7d3c04d; }
+.field-plate-glyph { fill: var(--field-night); stroke: var(--field-light); stroke-width: 1.3; }
+.field-plate-dot { fill: var(--field-signal); }
+.field-lesson-plate div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #d7e4df33;
+  padding-top: 9px;
+  color: var(--field-light-muted);
+  font: .63rem/1.4 var(--field-mono);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+@keyframes field-note-enter {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.field-lesson .lesson-steps {
+  display: block;
+  top: 0;
+  margin: 0;
+  border: 0;
+  border-block: 1px solid #d7e4df2d;
+  border-radius: 0;
+  background: var(--field-deep);
+  box-shadow: none;
+  scroll-margin-top: 0;
+}
+.field-stage-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.field-lesson .lesson-steps button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-content: start;
+  align-content: center;
+  align-items: baseline;
+  gap: 2px 12px;
+  min-height: 68px;
+  padding: 10px 19px;
+  border: 0;
+  border-left: 1px solid #d7e4df2d;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--field-light);
+  text-align: left;
+}
+.field-lesson .lesson-steps button:last-child { border-right: 1px solid #d7e4df2d; }
+.field-lesson .lesson-steps button:hover { background: #ffffff0b; }
+.field-lesson .lesson-steps button:focus-visible { outline-color: var(--field-signal); outline-offset: -4px; }
+.field-lesson .lesson-steps button span {
+  grid-row: span 2;
+  color: var(--field-signal);
+  font: .67rem var(--field-mono);
+  opacity: 1;
+}
+.field-lesson .lesson-steps strong { font: 500 1.46rem/1.08 var(--field-serif); }
+.field-lesson .lesson-steps small { color: var(--field-light-muted); font-size: .76rem; }
+.field-lesson .lesson-steps button[aria-current="step"] {
+  color: var(--field-ink);
+  background: var(--field-paper);
+  border-bottom-color: var(--field-rust);
+}
+.field-lesson .lesson-steps [aria-current="step"] span { color: var(--field-rust); }
+.field-lesson .lesson-steps [aria-current="step"] small { color: var(--field-muted); }
+
+.field-lesson .lesson-page-layout {
+  display: block;
+  padding-block: clamp(30px, 5vw, 60px) clamp(42px, 6vw, 78px);
+}
+.field-lesson :is([data-lesson-panel], #lesson-checkin) { scroll-margin-top: 86px; }
+.field-lesson .stage-heading {
+  max-width: 22ch;
+  margin: 0 0 12px;
+  color: var(--field-ink);
+  font: 480 clamp(2.6rem, 5.1vw, 4.7rem)/.94 var(--field-serif);
+  letter-spacing: -.053em;
+  text-wrap: balance;
+}
+.field-lesson :is(.lesson-page-intro, .stage-description) {
+  max-width: 66ch;
+  margin: 0 0 23px;
+  color: var(--field-muted);
+  font-size: clamp(1rem, 1.4vw, 1.14rem);
+  line-height: 1.65;
+}
+.field-learn-grid,
+.field-recap-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr);
+  gap: clamp(25px, 5vw, 72px);
+  align-items: start;
+}
+.field-lesson .field-learn-grid .lesson-content { margin: 0; }
+.field-lesson .lesson-points { display: block; margin: 20px 0 0; }
+.field-lesson .field-recap-rules { padding: 0; margin-bottom: 21px; list-style: none; }
+.field-lesson .lesson-point {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 14px;
+  padding: 15px 0;
+  border-top: 1px solid var(--field-line);
+}
+.field-lesson .lesson-point:last-child { border-bottom: 1px solid var(--field-line); }
+.field-point-number { margin-top: 3px; color: var(--field-rust); font: .68rem var(--field-mono); }
+.field-lesson .lesson-point h3 {
+  margin: 0 0 3px;
+  color: var(--field-ink);
+  font: 550 clamp(1.3rem, 2vw, 1.72rem)/1.13 var(--field-serif);
+  letter-spacing: -.025em;
+}
+.field-lesson .lesson-page .lesson-point p { color: var(--field-muted); line-height: 1.62; }
+.field-lesson .field-specimen {
+  padding: 0;
+  margin: 5px 0 0;
+  border: 1px solid var(--field-line);
+  border-radius: 0;
+  background: var(--field-light);
+  box-shadow: 7px 7px 0 #e4d8c3;
+}
+.field-lesson .field-specimen .eyebrow {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--field-line);
+  background: var(--field-shade);
+  color: var(--field-muted);
+  font: .65rem/1.4 var(--field-mono);
+}
+.field-specimen > div { padding: clamp(17px, 2.5vw, 30px); }
+.field-lesson .field-specimen h3 {
+  margin: 0 0 10px;
+  color: var(--field-ink);
+  font: 500 clamp(1.8rem, 3.1vw, 2.8rem)/1.01 var(--field-serif);
+  letter-spacing: -.04em;
+}
+.field-lesson .field-specimen div p { color: var(--field-muted); font-size: 1rem; line-height: 1.64; }
+.field-lesson .lesson-quick-answers { margin: 0; padding-inline-start: 1.3rem; }
+.field-lesson .lesson-quick-answers li + li { border-top: 1px solid var(--field-line); }
+.field-lesson .lesson-quick-answers .answer-reveal { margin: 0; }
+.field-lesson .lesson-quick-answers summary { padding-block: .65rem; }
+.field-lesson .lesson-quick-answers details p:last-child { margin-bottom: .65rem; }
+.field-lesson .cloud-responsibility h3 {
+  margin: 0 0 .65rem;
+  font: 550 clamp(1.3rem, 2vw, 1.72rem)/1.13 var(--field-serif);
+}
+.field-lesson .cloud-responsibility .lv-table :is(th, td) { border-color: var(--field-line); }
+.field-lesson .cloud-responsibility .lv-table thead th {
+  background: var(--field-night);
+  color: var(--field-on-dark);
+}
+.field-lesson .cloud-responsibility .lv-table th:first-child { width: 30%; }
+.field-lesson .cloud-responsibility .lv-table tbody th {
+  background: var(--field-shade);
+  color: var(--field-ink);
+}
+.field-lesson .cloud-responsibility .lv-table tbody th small {
+  font-size: .78rem;
+  font-weight: 500;
+}
+.field-lesson .cloud-responsibility > p { margin-top: .65rem; color: var(--field-muted); }
+@media (max-width: 370px) {
+  .field-lesson .cloud-responsibility .lv-table th:first-child { width: 33%; }
+}
+.field-lesson-media { max-width: 63rem; }
+.field-lesson .beginner-try-link { margin: 0 0 20px; }
+.field-lesson .optional-lesson-heading {
+  margin: 24px 0 8px;
+  color: var(--field-muted);
+  font: 600 1rem/1.4 var(--field-sans);
+}
+.field-lesson .stage-description .inline-link { text-decoration: underline; }
+.field-lesson .lesson-stage-actions { margin-block: 24px; }
+.field-lesson .lesson-stage-actions > span { color: var(--field-muted); }
+.field-lesson #try { max-width: 64rem; }
+.field-lesson #lesson-checkin { max-width: 48rem; }
+.field-lesson #lesson-checkin .knowledge-box {
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--field-line);
+  border-radius: 0;
+  background: var(--field-light);
+}
+.field-lesson #lesson-checkin .knowledge-box .eyebrow { color: var(--field-rust); }
+.field-lesson #lesson-checkin h3 {
+  margin: 7px 0 15px;
+  font: 520 clamp(1.35rem, 2.4vw, 1.98rem)/1.14 var(--field-serif);
+}
+.field-lesson #lesson-checkin .answer-option { border-color: var(--field-line); border-radius: 0; background: var(--field-light); }
+.field-lesson #lesson-checkin .answer-option:hover:not(:disabled),
+.field-lesson #lesson-checkin .answer-option.selected { border-color: var(--field-rust); background: #f2e1d1; }
+.field-lesson #lesson-checkin .answer-option.correct { border-color: var(--field-lab-ok-ink); background: var(--field-lab-ok); }
+.field-lesson #lesson-checkin .answer-option.wrong { border-color: var(--field-lab-alert-ink); background: var(--field-lab-alert); }
+.field-lesson #lesson-checkin .feedback,
+.field-lesson .lesson-completed {
+  border-radius: 0;
+  border-color: #9bb6a5;
+  background: var(--field-lab-ok);
+  color: var(--field-lab-ok-ink);
+}
+.field-lesson #lesson-checkin .feedback.wrong { border-color: #c99a83; background: var(--field-lab-alert); color: var(--field-lab-alert-ink); }
+
+.field-lesson .lesson-page .lesson-takeaway {
+  margin-block: 15px 22px;
+  padding: clamp(13px, 2.5vw, 22px);
+  border-left: 2px solid var(--field-rust);
+  background: var(--field-shade);
+  color: var(--field-ink) !important;
+  font: italic 500 clamp(1.44rem, 2.7vw, 2.15rem)/1.18 var(--field-serif) !important;
+}
+.field-lesson #page-lesson-status {
+  color: var(--field-muted);
+  font: .75rem/1.6 var(--field-mono);
+}
+.field-recap-extras {
+  padding: clamp(15px, 2.5vw, 27px);
+  border: 1px solid var(--field-line);
+  background: var(--field-light);
+  box-shadow: 7px 7px 0 #e4d8c3;
+}
+.field-lesson .lesson-videos { margin: 16px 0 0; border-color: var(--field-line); }
+.field-lesson .lesson-videos-heading h3 {
+  font: 500 clamp(1.75rem, 2.8vw, 2.65rem)/1.04 var(--field-serif);
+  letter-spacing: -.04em;
+}
+.field-lesson .lesson-videos-heading p { color: var(--field-muted); }
+.field-lesson .lesson-video-list { gap: 0; }
+.field-lesson .lesson-video-card {
+  gap: 13px;
+  padding: 13px 0;
+  border: 0;
+  border-top: 1px solid var(--field-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--field-ink);
+}
+.field-lesson .lesson-video-card:hover { background: var(--field-shade); }
+.field-lesson .lesson-video-play {
+  flex-basis: 2rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 2px;
+  background: var(--field-night);
+  color: var(--field-light);
+  font-size: .8rem;
+}
+.field-lesson .lesson-video-copy { gap: .3rem; font-size: .9rem; }
+.field-lesson .lesson-video-copy strong { font: 560 1.27rem/1.12 var(--field-serif); }
+.field-lesson :is(.lesson-video-label, .lesson-video-action) { color: var(--field-rust); font-size: .78rem; }
+.field-lesson .lesson-page-sources { margin: 10px 0 0; border-top: 1px solid var(--field-line); }
+.field-lesson .lesson-page-path {
+  position: static;
+  max-width: 64rem;
+  margin-top: 32px;
+  padding: 13px 17px;
+  border: 1px solid var(--field-line);
+  border-radius: 0;
+  background: var(--field-light);
+}
+.field-lesson .lesson-page-path summary { min-height: 44px; align-content: center; font: 550 1.35rem/1.2 var(--field-serif); }
+.field-lesson .lesson-page-path [aria-current="page"] { color: var(--field-rust); }
+.field-lesson .lesson-page-path .inline-link { margin: 6px 18px 0 0; }
+
+@media (max-width: 900px) {
+  .field-lesson-head { grid-template-columns: minmax(0, 1fr) 150px; }
+}
+@media (max-width: 700px) {
+  .field-lesson-head,
+  .field-learn-grid,
+  .field-recap-grid { grid-template-columns: 1fr; }
+  .field-lesson-plate { display: none; }
+  .field-lesson .lesson-steps button { min-height: 54px; padding: 8px 9px; gap: 5px; }
+  .field-lesson .lesson-steps button span { grid-row: auto; font-size: .57rem; }
+  .field-lesson .lesson-steps small { display: none; }
+  .field-lesson .lesson-steps strong { font-size: 1.23rem; }
+  .field-lesson :is([data-lesson-panel], #lesson-checkin) { scroll-margin-top: 67px; }
+  .field-lesson .field-specimen,
+  .field-recap-extras { box-shadow: 4px 4px 0 #e4d8c3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .field-lesson-title,
+  .field-lesson-plate { animation: none; }
+}
+
+/* Recolor the teaching surfaces while keeping each lab's interaction layout. */
+html[data-field-surface="lesson"] { scroll-padding-top: 0; }
+.field-lesson :is(.lesson-visual, .lesson-motion, .lesson-clip) {
+  border-color: var(--field-line);
+  border-radius: 0;
+  background: var(--field-light);
+}
+.field-lesson .lesson-visual .lv-heading { border-color: var(--field-line); }
+.field-lesson .lesson-visual .lv-heading h3 {
+  font: 530 clamp(1.4rem, 2.9vw, 2.16rem)/1.1 var(--field-serif);
+  letter-spacing: -.03em;
+}
+.field-lesson .lesson-visual :is(.lv-kicker, .lv-branch-name, .lv-marker) {
+  color: var(--field-rust);
+  font-family: var(--field-mono);
+}
+.field-lesson .lesson-visual :is(.lv-heading p, li p, .lv-reflect p, figcaption) { color: var(--field-muted); }
+.field-lesson .lesson-visual :is(.lv-flow li, .lv-compare li, .lv-pillars li, .lv-branches li, .lv-table) {
+  border-color: var(--field-line);
+  border-radius: 0;
+  background: var(--field-paper);
+}
+.field-lesson .lesson-visual .lv-compare li:first-child { border-top-color: #687f8a; }
+.field-lesson .lesson-visual .lv-compare li:last-child { border-top-color: var(--field-rust); }
+.field-lesson .lesson-visual .lv-pillars .lv-marker,
+.field-lesson .lesson-visual .lv-timeline .lv-marker {
+  border-radius: 0;
+  background: var(--field-shade);
+  color: var(--field-rust);
+}
+.field-lesson .lesson-visual .lv-reflect { border-color: var(--field-line); background: var(--field-paper); }
+.field-lesson .lesson-visual .lv-reflect-question { color: var(--field-ink); }
+.field-lesson .lesson-visual .lv-reflect-label { color: var(--field-rust); }
+.field-lesson .lesson-visual .lv-reflect .answer-reveal > p { border-left-color: var(--field-rust); }
+.field-lesson .lesson-visual .lv-flow li:not(:last-child)::after { color: var(--field-rust); }
+.field-lesson .lesson-visual .lv-branches li::before,
+.field-lesson .lesson-visual .lv-timeline li > div::before { background: var(--field-rust); }
+.field-lesson .lesson-visual :is(.lv-timeline li > div, .lv-evidence li, .lv-table th, .lv-table td) { border-color: var(--field-line); }
+.field-lesson .lesson-visual :is(.lv-branch-origin, .lv-table thead th) {
+  border-radius: 0;
+  background: var(--field-night);
+  color: var(--field-on-dark);
+}
+.field-lesson .lesson-visual .lv-table tbody th { background: var(--field-shade); color: var(--field-ink); }
+.field-lesson .lesson-clip-player { background: var(--field-night); }
+.field-lesson .lesson-clip video { border-radius: 0; }
+.field-lesson .vl-try-link { border-color: var(--field-rust); }
+.field-lesson .vl-try-link p { color: var(--field-muted); }
+
+.field-lesson :is(.visual-lab, .foundation-lab, .safety-lab) {
+  padding: clamp(15px, 2.7vw, 28px);
+  border: 1px solid var(--field-line);
+  border-top: 3px solid var(--field-signal);
+  border-radius: 0;
+  background: var(--field-light);
+  color: var(--field-ink);
+  box-shadow: 6px 6px 0 #e4d8c3;
+}
+.field-lesson .visual-lab {
+  --vl-ink: var(--field-ink);
+  --vl-muted: var(--field-muted);
+  --vl-line: var(--field-line);
+  --vl-paper: var(--field-light);
+  --vl-good: var(--field-lab-ok-ink);
+  --vl-alert: var(--field-lab-alert-ink);
+  --vl-lime: var(--field-signal);
+}
+.field-lesson :is(.visual-lab, .foundation-lab, .safety-lab) h3 {
+  font: 510 clamp(1.65rem, 3.1vw, 2.56rem)/1.08 var(--field-serif);
+  letter-spacing: -.032em;
+}
+.field-lesson :is(.visual-lab, .safety-lab) h4 {
+  font-family: var(--field-serif);
+  letter-spacing: -.025em;
+}
+.field-lesson :is(.visual-lab, .foundation-lab, .safety-lab) .eyebrow { color: var(--field-rust); }
+.field-lesson :is(.visual-lab, .foundation-lab, .safety-lab) :is(code, pre, .vl-card-meta) { font-family: var(--field-mono); }
+.field-lesson :is(.visual-lab, .safety-lab) button,
+.field-lesson .visual-lab select {
+  border-color: var(--field-line);
+  border-radius: 2px;
+  background: var(--field-light);
+  color: var(--field-ink);
+  box-shadow: none;
+}
+.field-lesson :is(.visual-lab, .safety-lab) button:hover:not(:disabled) {
+  border-color: var(--field-rust);
+  background: var(--field-shade);
+  box-shadow: none;
+}
+.field-lesson :is(.visual-lab, .safety-lab) button[aria-pressed="true"],
+.field-lesson :is(.visual-lab, .safety-lab) button[aria-pressed="true"]:hover:not(:disabled) {
+  border-color: var(--field-night);
+  background: var(--field-night);
+  color: var(--field-on-dark);
+}
+.field-lesson .visual-lab button[aria-pressed="true"] small { color: var(--field-light-muted); }
+.field-lesson .visual-lab button[aria-pressed="false"] small { color: var(--field-muted); }
+.field-lesson .visual-lab button:is(.vl-primary, [data-vl-action="verify"], [data-vl-action="inspect"], [data-vl-action="request"]),
+.field-lesson .visual-lab button:is(.vl-primary, [data-vl-action="verify"], [data-vl-action="inspect"], [data-vl-action="request"]):hover:not(:disabled) {
+  border-color: var(--field-signal);
+  background: var(--field-signal);
+  color: var(--field-deep);
+  box-shadow: none;
+}
+.field-lesson .visual-lab button:is(.vl-primary, [data-vl-action="verify"], [data-vl-action="inspect"], [data-vl-action="request"]):hover:not(:disabled) {
+  border-color: #ff9c79;
+  background: #ff9c79;
+}
+.field-lesson :is(.visual-lab, .safety-lab) :is([data-vl-action="reset"], .sl-reset) {
+  border-color: transparent;
+  background: transparent;
+  color: var(--field-muted);
+}
+.field-lesson .visual-lab :is(.vl-workspace, .vl-phish-window, .vl-tls-browser, .vl-identity-workbench, .vl-backup-workspace, .vl-segment-console, .vl-phish-portal, .vl-fields, .vl-file, .vl-backup-open-file, .vl-tls-reader:not(.is-sealed):not(.is-caution), .vl-segment-test) {
+  border-color: var(--field-line);
+  border-radius: 0;
+  background: var(--field-light);
+  box-shadow: none;
+}
+.field-lesson .visual-lab :is(.vl-reader-chrome, .vl-inbox-rail, .vl-phish-tools, .vl-tls-address, .vl-identity-factor-summary, .vl-address, .vl-file-text, .vl-phish-preview, .vl-inspect-prompt) {
+  border-color: var(--field-line);
+  border-radius: 0;
+  background: var(--field-shade);
+  color: var(--field-ink);
+}
+.field-lesson .visual-lab :is(.vl-inbox-tip, .vl-card-meta, .vl-inspect-prompt p, .vl-phish-preview small, .vl-address code, .vl-tls-certificate, .vl-phish-sender span:not(.vl-avatar), .vl-phish-inactive-link > small, .vl-phish-clue p) {
+  color: var(--field-muted);
+}
+.field-lesson .visual-lab .vl-mail-choice[aria-pressed="true"],
+.field-lesson .visual-lab .vl-mail-choice[aria-pressed="true"]:hover:not(:disabled) {
+  background: var(--field-light);
+  color: var(--field-ink);
+  border-color: var(--field-rust);
+}
+.field-lesson .visual-lab .vl-mail-choice[aria-pressed="true"] small { color: var(--field-muted); }
+.field-lesson .visual-lab :is(.vl-avatar, .vl-message-number, .vl-phish-clue > span, .vl-backup-number, .vl-inspect-prompt > span) {
+  border-color: var(--field-line);
+  border-radius: 2px;
+  background: #f2e0cf;
+  color: var(--field-rust);
+}
+.field-lesson .visual-lab .vl-mail-choice[aria-pressed="true"] .vl-message-number { background: var(--field-night); color: var(--field-on-dark); }
+.field-lesson .visual-lab :is(.vl-phish-inactive-link > span, .vl-phish-mail > p.is-examined, .vl-identity-account.is-exposed, .vl-backup-buttons [data-vl-action="delete"]) {
+  border-color: #c9987a;
+  border-radius: 0;
+  background: var(--field-lab-alert);
+  color: var(--field-lab-alert-ink);
+}
+.field-lesson .visual-lab :is(.vl-phish-clue, .vl-auth-check, .vl-identity-secret, .vl-backup-file, .vl-field, .vl-connection .vl-field + .vl-field) {
+  border-color: var(--field-line);
+}
+.field-lesson .visual-lab :is(.vl-auth-check, .vl-identity-secret, .vl-backup-file, .vl-backup-open-file pre) { background: var(--field-light); }
+.field-lesson .visual-lab .vl-backup-folder:nth-child(n+3) { background: var(--field-paper); }
+.field-lesson .visual-lab .vl-backup-folder.is-empty .vl-backup-file { background: var(--field-shade); }
+.field-lesson .visual-lab .vl-tag:not(.is-pass, .is-fail, .is-caution, .vl-tls-warning) {
+  border-radius: 2px;
+  background: var(--field-shade);
+  color: var(--field-muted);
+}
+.field-lesson .visual-lab .vl-identity-account.is-exposed .vl-tag { background: #eed3b9; color: var(--field-lab-alert-ink); }
+.field-lesson .visual-lab .vl-phish-clue code { color: var(--field-rust); }
+.field-lesson .visual-lab :is(.vl-phish-shortcut, .vl-tls-message, .vl-choice:has(input:checked), .vl-alignment:not(.is-fail):not(.is-caution)) {
+  border-color: #a7bca9;
+  border-radius: 0;
+  background: var(--field-lab-ok);
+  color: var(--field-lab-ok-ink);
+}
+.field-lesson .visual-lab .vl-phish-shortcut p { color: var(--field-lab-ok-ink); }
+.field-lesson .visual-lab .vl-segment-rule {
+  border-color: var(--field-line);
+  border-radius: 0;
+  background: var(--field-paper);
+}
+.field-lesson .visual-lab .vl-segment-rule.is-denied { background: var(--field-lab-alert); }
+.field-lesson .visual-lab .vl-result {
+  border-color: var(--field-line);
+  border-left-color: var(--field-rust);
+  border-radius: 0;
+  background: var(--field-paper);
+}
+.field-lesson .visual-lab .vl-result.is-pass { border-left-color: var(--field-lab-ok-ink); background: var(--field-lab-ok); }
+.field-lesson .visual-lab .vl-result.is-fail { border-left-color: var(--field-lab-alert-ink); background: var(--field-lab-alert); }
+.field-lesson .visual-lab .vl-result.is-caution { border-left-color: #ab7a3b; background: #f5e9d3; }
+.field-lesson .visual-lab .vl-progress { color: var(--field-muted); }
+.field-lesson .visual-lab .vl-progress::before { background: var(--field-shade); }
+.field-lesson .visual-lab .vl-progress::after { background: var(--field-rust); }
+
+.field-lesson :is(.vl-diagram, .motion-stage, .fl-terminal) {
+  border-color: var(--field-lab-node-line);
+  border-radius: 0;
+  background-color: var(--field-night);
+  background-image:
+    radial-gradient(ellipse at 76% 12%, #30545b70, transparent 64%),
+    linear-gradient(#d7e4df0d 1px, transparent 1px),
+    linear-gradient(90deg, #d7e4df0d 1px, transparent 1px);
+  background-size: auto, 22px 22px, 22px 22px;
+  color: var(--field-on-dark);
+}
+.field-lesson :is(.vl-diagram, .fl-terminal) :focus-visible { outline-color: var(--field-signal); }
+.field-lesson .vl-trace-label { color: var(--field-light-muted); font-family: var(--field-mono); }
+.field-lesson .vl-node-box { fill: var(--field-lab-node); stroke: var(--field-lab-node-line); }
+.field-lesson .vl-node-label { fill: var(--field-on-dark); }
+.field-lesson .vl-node-detail { fill: var(--field-light-muted); }
+.field-lesson .vl-node.is-pass .vl-node-box { fill: #234536; stroke: #9fbd9d; }
+.field-lesson .vl-node:is(.is-fail, .is-changed) .vl-node-box { fill: #553629; stroke: var(--field-signal); }
+.field-lesson .vl-node.is-off .vl-node-box { fill: var(--field-night); stroke: var(--field-lab-node-line); }
+.field-lesson .vl-connector { stroke: #718d99; }
+.field-lesson .vl-connector.is-active { stroke: var(--field-signal); }
+.field-lesson .vl-connector.is-blocked { stroke: #eeac90; }
+.field-lesson .vl-signal { stroke: #ffc9ad; filter: drop-shadow(0 0 4px #ff865f80); }
+.field-lesson :is(.vl-phish-route-start, .vl-phish-route-destination:not(.is-verified), .vl-identity-gate:not(.is-pass):not(.is-stop), .vl-segment-node, .vl-segment-link > span, .vl-identity-outcome:not(.is-open)) {
+  border-color: var(--field-lab-node-line);
+  border-radius: 2px;
+  background: var(--field-lab-node);
+  color: var(--field-on-dark);
+}
+.field-lesson :is(.vl-phish-route-destination small, .vl-phish-route-start > span, .vl-identity-gate:not(.is-stop) > span:last-child, .vl-identity-outcome:not(.is-open) small, .vl-identity-attempt) { color: var(--field-light-muted); }
+.field-lesson .vl-phish-route-destination strong { color: var(--field-on-dark); }
+.field-lesson .vl-phish-route-destination.is-verified { background: #234536; border-color: #9fbd9d; border-radius: 2px; }
+.field-lesson :is(.vl-phish-route-arrow.is-active, .vl-identity-travel) { color: var(--field-signal); }
+.field-lesson :is(.vl-phish-route-arrow i, .vl-identity-travel i) { background: #ffc9ad; box-shadow: 0 0 7px #ff865f88; }
+
+.field-lesson :is(.motion-heading, .motion-caption, .motion-transcript) { border-color: var(--field-line); }
+.field-lesson :is(.motion-kicker, .motion-step-title) { color: var(--field-rust); }
+.field-lesson .motion-node { border-color: var(--field-lab-node-line); border-radius: 0; }
+.field-lesson .motion-node.is-active { border-color: var(--field-signal); background: var(--field-signal); color: var(--field-deep); }
+.field-lesson .motion-token { border-color: var(--field-line); border-radius: 0; background: var(--field-light); color: var(--field-ink); }
+.field-lesson .motion-controls button { border-color: var(--field-line); border-radius: 2px; background: var(--field-light); color: var(--field-ink); }
+.field-lesson .motion-controls [data-motion="play"] { border-color: var(--field-night); background: var(--field-night); color: var(--field-on-dark); }
+
+.field-lesson :is(.fl-goals li, .sl-goals li, .fl-tag, .fl-suggestions button, .fl-request-form select, .fl-inputs input, .fl-address, .fl-route > div, .fl-inspector, .fl-controls button, .fl-note-preview) {
+  border-color: var(--field-line);
+  border-radius: 2px;
+  background: var(--field-light);
+  color: var(--field-ink);
+}
+.field-lesson :is(.fl-goals li.is-done, .sl-goals .is-done, .fl-route > div.is-active) {
+  border-color: #a7bca9;
+  background: var(--field-lab-ok);
+  color: var(--field-lab-ok-ink);
+}
+.field-lesson :is(.fl-inspector-title, .sl-bar) { border-color: var(--field-line); background: var(--field-shade); color: var(--field-ink); }
+.field-lesson .fl-terminal-bar { background: var(--field-lab-node); color: var(--field-on-dark); font-family: var(--field-mono); }
+.field-lesson .fl-terminal-bar > span:first-child,
+.field-lesson .fl-cwd { color: var(--field-signal); }
+.field-lesson :is(.fl-command label, .fl-terminal-bar > span:last-child),
+.field-lesson .fl-command input::placeholder { color: var(--field-light-muted); }
+.field-lesson .fl-output pre { color: var(--field-on-dark); }
+.field-lesson .fl-command { border-color: var(--field-lab-node-line); }
+.field-lesson .fl-command input { border-color: var(--field-lab-node-line); font-family: var(--field-mono); }
+.field-lesson .fl-command button { border-radius: 2px; background: var(--field-signal); color: var(--field-deep); }
+.field-lesson .fl-controls button { min-height: 44px; }
+.field-lesson .fl-controls button:first-child { border-color: var(--field-night); background: var(--field-night); color: var(--field-on-dark); }
+.field-lesson :is(.fl-insight, .fl-note, .fl-motion-note, .fl-suggestions > span, .fl-inspector pre, .fl-inspector-title span, .fl-address > span, .fl-route small, .fl-route > div > span, .fl-note-preview strong) { color: var(--field-muted); }
+.field-lesson .fl-insight { border-color: var(--field-rust); }
+
+.field-lesson :is(.sl-profile, .sl-device, .sl-airport, .sl-map, .sl-phone, .sl-closed, .sl-letter, .sl-lender, .sl-feedback, .sl-setting) {
+  border-color: var(--field-line);
+  border-radius: 2px;
+  background: var(--field-light);
+}
+.field-lesson .sl-setting code { background: var(--field-shade); }
+.field-lesson :is(.sl-letter, .sl-feedback, .sl-verdict) { border-left-color: var(--field-rust); }
+.field-lesson .sl-scam { border-color: #c9987a; border-radius: 0; background: var(--field-lab-alert); }
+.field-lesson .sl-scam .sl-bar { background: #edcdbb; }
+.field-lesson .safety-recap li { border-color: var(--field-line); }
+.field-lesson .safety-recap li::before { border-radius: 2px; background: var(--field-shade); color: var(--field-rust); font-family: var(--field-mono); }
+.field-lesson .safety-recap-note { color: var(--field-muted); }
+
+@media (max-width: 650px) {
+  .field-lesson :is(.visual-lab, .foundation-lab, .safety-lab) { box-shadow: 4px 4px 0 #e4d8c3; }
+}
+
+.lesson-page a[rel="prev"] small,
+.lesson-page a[rel="next"] small { color: var(--field-muted); }

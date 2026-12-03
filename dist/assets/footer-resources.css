@@ -1,0 +1,9 @@
+.field-activity .activity-main.resource-prose { max-width: 800px; padding-inline: 20px; }
+.resource-prose section + section, .resource-prose [data-analytics-panel] + section { margin-top: 2rem; }
+.resource-prose h2 { font: 500 clamp(1.45rem, 3vw, 2rem)/1.15 var(--field-serif); color: var(--field-ink); }
+.resource-prose p, .resource-prose li { font-size: 1rem; line-height: 1.65; }
+.resource-prose p { margin: .75rem 0 0; }
+.resource-prose a { text-decoration: underline; text-underline-offset: .16em; }
+.resource-sources { padding-left: 1.3rem; }
+.resource-sources li { margin: .45rem 0; }
+.resource-prose #analytics-footer { margin-top: 0; border-top: 0; padding-top: 0; }

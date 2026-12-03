@@ -1,0 +1,769 @@
+/* Field Guide frames for the existing games, challenges, and dial preview. */
+.field-activity {
+  --activity-edge: #ffffff29;
+  --activity-panel: #172831;
+  --activity-raised: #20353f;
+  --activity-hover: #29404a;
+  --activity-peach: #f3e0cf;
+  --activity-plot:
+    radial-gradient(ellipse at 85% 15%, #30545b7d, transparent 64%),
+    linear-gradient(#d7e4df0d 1px, transparent 1px) 0 0 / 42px 42px,
+    linear-gradient(90deg, #d7e4df0d 1px, transparent 1px) 0 0 / 42px 42px,
+    var(--field-night);
+  font-family: var(--field-sans);
+}
+
+.field-activity :is(.game-heading, .intro, .challenge-intro, .code-chat-intro) h1 {
+  font-family: var(--field-serif);
+  font-weight: 460;
+  letter-spacing: -.054em;
+  line-height: 1;
+}
+
+.field-activity :is(.game-heading, .intro, .challenge-intro, .code-chat-intro) .eyebrow {
+  color: var(--field-signal);
+  font-family: var(--field-mono);
+  font-weight: 400;
+  letter-spacing: .1em;
+}
+
+.field-activity :is(.game-header, .site-head, .challenge-header) .brand {
+  min-width: 0;
+  font-family: var(--field-sans);
+}
+
+/* Signal Run and Data Rescue share a frame. Their canvases and art keep their own palettes. */
+:root:has(body.field-arcade) {
+  color-scheme: dark;
+  background: var(--field-deep);
+}
+
+.field-arcade {
+  --mint: var(--field-light-muted);
+  --lime: var(--field-signal);
+  --muted: var(--field-light-muted);
+  --line: var(--activity-edge);
+  background: var(--activity-plot);
+  color: var(--field-light);
+  min-height: 100vh;
+}
+
+.field-arcade .game-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.field-arcade .game-heading h1 {
+  font-size: clamp(2.7rem, 5.8vw, 4.7rem);
+}
+
+.field-arcade :is(.level-tag, .mission-label, .systems li span, .lesson-links span) {
+  font-family: var(--field-mono);
+  font-weight: 400;
+}
+
+.field-arcade .level-tag {
+  font-size: .76rem;
+}
+
+.field-arcade :is(button:not(.analytics-toggle), .level-nav a, .arcade, .mini-hud span, .after-game, .lesson-links a) {
+  border-radius: 2px;
+}
+
+.field-arcade :is(button:not(.analytics-toggle), .arcade, .after-game, .lesson-links a) {
+  background: var(--activity-panel);
+  border-color: var(--activity-edge);
+}
+
+.field-arcade button:hover:not(:disabled, .analytics-toggle),
+.field-arcade .lesson-links a:hover {
+  background: var(--activity-hover);
+}
+
+.field-arcade .arcade {
+  border-top: 2px solid var(--field-signal);
+  box-shadow: 0 22px 60px #040a0e66;
+}
+
+.field-arcade .level-nav a[aria-current="page"] {
+  color: var(--field-ink);
+  background: var(--field-paper);
+  border-color: var(--field-paper);
+  box-shadow: inset 0 -2px var(--field-rust);
+}
+
+.field-arcade .stage {
+  background-color: var(--field-deep);
+}
+
+.field-arcade .game-overlay {
+  background: linear-gradient(90deg, #0d1920f7, #101e26eb 43%, #101e262b 92%);
+}
+
+.field-arcade :is(.overlay-panel h2, .after-game h2, .lesson-links strong) {
+  font-family: var(--field-serif);
+  font-weight: 500;
+}
+
+.field-arcade .overlay-panel .eyebrow {
+  color: var(--field-signal);
+  font: .68rem/1.5 var(--field-mono);
+  letter-spacing: .09em;
+}
+
+.field-arcade :is(.primary, .control.jump, .control.active) {
+  color: var(--field-deep);
+  background: var(--field-signal);
+  border-color: var(--field-signal);
+}
+
+.field-arcade :is(.primary, .control.jump, .control.active):hover:not(:disabled) {
+  color: var(--field-deep);
+  background: #ffa489;
+}
+
+.field-arcade .assist input {
+  accent-color: var(--field-signal);
+}
+
+.field-arcade .systems li span {
+  border-color: #708086;
+  border-radius: 2px;
+}
+
+.field-arcade .systems li.done span {
+  color: var(--field-deep);
+  border-color: var(--field-signal);
+}
+
+.field-arcade .control.interact {
+  border-color: #89989d;
+}
+
+.field-arcade :is(.mini-hud span, .game-notice) {
+  background: var(--field-deep);
+  border-color: var(--activity-edge);
+  color: var(--field-light-muted);
+}
+
+.field-arcade :is(.overlay-panel > p:not(.eyebrow), .mission-strip p, .after-game > p, .lesson-links p) {
+  color: var(--field-light);
+}
+
+.field-arcade :is(.how-to p, .how-to summary, .site-footer) {
+  color: var(--field-light-muted);
+}
+
+.field-arcade :is(button:not(.analytics-toggle), a, summary, input, canvas):focus-visible {
+  outline-color: var(--field-signal);
+}
+
+.field-arcade .skip {
+  color: var(--field-deep);
+  background: var(--field-signal);
+}
+
+/* Packet Journey keeps the diagram/3D canvas within a ruled paper workbench. */
+:root:has(body.field-packet) {
+  --paper: var(--field-paper);
+  --ink: var(--field-ink);
+  --muted: var(--field-muted);
+  --green: var(--field-night);
+  --mint: var(--field-rust);
+  --line: var(--field-line);
+  --soft: var(--field-shade);
+  --radius: 2px;
+  font-family: var(--field-sans);
+  background: var(--field-paper);
+}
+
+.field-packet .site-head {
+  border-color: var(--activity-edge);
+  background: var(--field-deep);
+  color: var(--field-light);
+  box-shadow: 0 0 0 100vmax var(--field-deep);
+  clip-path: inset(0 -100vmax);
+}
+
+.field-packet .site-head .brand img {
+  filter: brightness(0) invert(.92) sepia(.18) saturate(1.25);
+}
+
+.field-packet :is(.brand b, .intro h1 > span) {
+  color: var(--field-signal);
+}
+
+.field-packet .intro {
+  color: var(--field-light);
+  background: var(--activity-plot);
+  padding: clamp(18px, 4vw, 40px);
+  border-top: 2px solid var(--field-signal);
+}
+
+.field-packet .intro h1 {
+  font-size: clamp(2.65rem, 6.1vw, 5.25rem);
+}
+
+.field-packet .intro > div > p:last-child,
+.field-packet .intro :is(.duration, .duration span) {
+  color: var(--field-light-muted);
+}
+
+.field-packet :is(.duration, .eyebrow, .stages span, .device-nav button span, .trace-heading > span, .simulation-dot) {
+  font-family: var(--field-mono);
+  font-weight: 400;
+}
+
+.field-packet .activity-bar {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.field-packet .stages {
+  gap: 0;
+  background: var(--field-deep);
+  border: 1px solid var(--field-deep);
+}
+
+.field-packet .stages button {
+  color: var(--field-light);
+  border-radius: 0;
+  border-color: transparent;
+}
+
+.field-packet .stages button + button {
+  border-left-color: var(--activity-edge);
+}
+
+.field-packet .stages button:hover:not(:disabled) {
+  background: var(--activity-raised);
+}
+
+.field-packet .stages button span {
+  color: var(--field-signal);
+}
+
+.field-packet .stages button[aria-current],
+.field-packet .stages button[aria-current]:hover {
+  color: var(--field-ink);
+  background: var(--field-light);
+  box-shadow: inset 0 -2px var(--field-rust);
+}
+
+.field-packet .stages button[aria-current] span {
+  color: var(--field-rust);
+}
+
+.field-packet :is(.network-panel, #lesson-panel, .inspector, .trace-panel, dialog, .recap-panel) {
+  background: var(--field-light);
+  border-color: var(--field-line);
+  border-radius: 2px;
+}
+
+.field-packet :is(.network-panel, #lesson-panel, .recap-panel) {
+  border-top: 2px solid var(--field-rust);
+  box-shadow: 5px 5px 0 #e4d8c3;
+}
+
+.field-packet :is(.network-head h2, #lesson-panel h2, .inspector h3, .recap-panel h2, dialog h2) {
+  font-family: var(--field-serif);
+  font-weight: 520;
+}
+
+.field-packet .network-head h2 {
+  font-size: clamp(1.22rem, 2.2vw, 1.68rem);
+  line-height: 1.1;
+}
+
+.field-packet .address {
+  background: var(--field-paper);
+  border-color: var(--field-line);
+  border-radius: 2px;
+  color: var(--field-muted);
+  font-family: var(--field-mono);
+}
+
+.field-packet .address > span:last-child {
+  color: var(--field-ink);
+  background: var(--field-shade);
+}
+
+.field-packet .network-scene {
+  background: radial-gradient(ellipse at 55% 50%, #ffffff00 10%, var(--field-paper) 85%);
+}
+
+.field-packet .flat-device :is(rect, circle) {
+  fill: var(--field-light);
+  stroke: #9d8c76;
+}
+
+.field-packet .flat-device.active :is(rect, circle) {
+  fill: var(--activity-peach);
+  stroke: var(--field-rust);
+}
+
+.field-packet .flat-device text {
+  font-family: var(--field-sans);
+}
+
+.field-packet .flat-map pattern circle {
+  fill: var(--field-line);
+}
+
+.field-packet .map-label {
+  background: #fbf6eae8;
+  border-radius: 2px;
+}
+
+.field-packet .device-nav {
+  background: var(--field-paper);
+}
+
+.field-packet :is(.device-nav, .scene-tools) button[aria-pressed="true"] {
+  color: var(--field-ink);
+  background: var(--activity-peach);
+  border-color: var(--field-line);
+}
+
+.field-packet :is(button, .inspector select, .recap-seal) {
+  border-radius: 2px;
+}
+
+.field-packet .device-nav button {
+  border-radius: 0;
+}
+
+.field-packet :is(button.primary, .primary) {
+  color: var(--field-deep);
+  background: var(--field-signal);
+  border-color: var(--field-signal);
+}
+
+.field-packet button.primary:hover:not(:disabled) {
+  background: #ffa489;
+  border-color: #ffa489;
+}
+
+.field-packet .inspector select {
+  background: var(--field-paper);
+  border-color: #9d8c76;
+}
+
+.field-packet :is(.recap-seal, .recap-grid) {
+  border-color: var(--field-line);
+}
+
+.field-packet .status-good {
+  color: #205e40;
+}
+
+.field-packet :is(button, a, select, summary):focus-visible {
+  outline-color: var(--field-rust);
+}
+
+.field-packet :is(.site-head, .stages) :focus-visible {
+  outline-color: var(--field-signal);
+  outline-offset: -3px;
+}
+
+/* SOC Shift maps the palette through its existing light and dark console tokens. */
+:root:has(body.field-soc) {
+  --soc-ground: var(--field-paper);
+  --soc-surface: var(--field-light);
+  --soc-raised: #f6efe2;
+  --soc-active: #f1e0ce;
+  --soc-border: var(--field-line);
+  --soc-rule: #ddd0bb;
+  --soc-control: #a18c71;
+  --soc-text: var(--field-ink);
+  --soc-muted: var(--field-muted);
+  --soc-primary: var(--field-night);
+  --soc-primary-hover: #29404a;
+  --soc-on-primary: var(--field-light);
+  --soc-accent: var(--field-rust);
+  --soc-brand-dot: var(--field-rust);
+  --soc-selection: #f8cfb4;
+  --soc-input: var(--field-light);
+  --soc-dialog-shadow: #101e2630;
+  --soc-backdrop: #0d19206e;
+  --soc-font: var(--field-sans);
+  --soc-mono: var(--field-mono);
+  background: var(--soc-ground);
+  color: var(--soc-text);
+}
+
+:root[data-theme="dark"]:has(body.field-soc) {
+  --soc-ground: var(--field-deep);
+  --soc-surface: var(--field-night);
+  --soc-raised: #172831;
+  --soc-active: #263944;
+  --soc-border: #40555e;
+  --soc-rule: #30434d;
+  --soc-control: #788c92;
+  --soc-text: var(--field-light);
+  --soc-muted: var(--field-light-muted);
+  --soc-primary: var(--field-signal);
+  --soc-primary-hover: #ffa489;
+  --soc-on-primary: var(--field-deep);
+  --soc-accent: var(--field-signal);
+  --soc-brand-dot: var(--field-signal);
+  --soc-selection: #63463b;
+  --soc-input: var(--field-deep);
+  --soc-dialog-shadow: #02090e80;
+  --soc-backdrop: #04090bb3;
+}
+
+.field-soc {
+  color: var(--soc-text);
+  background: var(--soc-ground);
+}
+
+.field-soc .soc-site-header {
+  border-bottom: 1px solid var(--soc-rule);
+}
+
+.field-soc .soc-brand {
+  color: var(--soc-text);
+}
+
+.field-soc .soc-brand img {
+  filter: saturate(.25);
+}
+
+:root[data-theme="dark"] .field-soc .soc-brand img {
+  filter: brightness(0) invert(.92) sepia(.18) saturate(1.25);
+}
+
+.field-soc :is(.soc-button, .desk-case-nav, #soc-dialog) {
+  border-radius: 2px;
+}
+
+.field-soc .desk-workspace {
+  border-radius: 2px;
+  border-top: 2px solid var(--soc-accent);
+}
+
+.field-soc .desk-case-nav.is-current {
+  border-inline-start-color: var(--soc-accent);
+}
+
+.field-soc .desk-work-header h1,
+.field-soc .soc-dialog-header h2,
+.field-soc .soc-noscript h1 {
+  font-family: var(--field-serif);
+  font-weight: 520;
+  line-height: 1.05;
+}
+
+.field-soc .desk-work-header h1 {
+  font-size: clamp(1.5rem, 2.6vw, 2.55rem);
+  letter-spacing: -.039em;
+}
+
+.field-soc :is(.desk-work-header p, .desk-sidebar-heading > span, .desk-case-stamp) {
+  font-family: var(--field-mono);
+  font-size: .69rem;
+}
+
+.field-soc .desk-work-header p {
+  color: var(--soc-accent);
+}
+
+/* Challenge steps and artifacts read as pages from the same field manual. */
+.field-challenge {
+  --paper: var(--field-paper);
+  --white: var(--field-light);
+  --ink: var(--field-ink);
+  --muted: var(--field-muted);
+  --green: var(--field-night);
+  --green-dark: var(--field-deep);
+  --line: var(--field-line);
+  --mint: #dce8d8;
+  background: var(--field-paper);
+  color: var(--field-ink);
+}
+
+.field-challenge .challenge-header {
+  background: var(--field-deep);
+  color: var(--field-light);
+  border-bottom-color: var(--activity-edge);
+  box-shadow: 0 0 0 100vmax var(--field-deep);
+  clip-path: inset(0 -100vmax);
+}
+
+.field-challenge .challenge-header .brand img {
+  filter: brightness(0) invert(.92) sepia(.18) saturate(1.25);
+}
+
+.field-challenge .challenge-header .brand-dot {
+  color: var(--field-signal);
+}
+
+.field-challenge :is(.challenge-intro, .code-chat-intro) {
+  padding: clamp(18px, 3.4vw, 36px);
+  background: var(--activity-plot);
+  color: var(--field-light);
+  border-top: 2px solid var(--field-signal);
+}
+
+.field-challenge :is(.challenge-intro, .code-chat-intro) h1 {
+  font-size: clamp(2.35rem, 5vw, 4.3rem);
+}
+
+.field-challenge :is(.challenge-intro, .code-chat-intro) p:last-child {
+  color: var(--field-light-muted);
+}
+
+.field-challenge .challenge-intro img {
+  border-radius: 2px;
+}
+
+.field-challenge .challenge-steps {
+  color: var(--field-light);
+  background: var(--field-deep);
+  border-color: var(--field-deep);
+  border-radius: 0;
+}
+
+.field-challenge .challenge-steps li {
+  color: var(--field-light-muted);
+  border-radius: 0;
+}
+
+.field-challenge .challenge-steps li + li {
+  border-left-color: var(--activity-edge);
+}
+
+.field-challenge .challenge-steps span {
+  color: var(--field-signal);
+  font-family: var(--field-mono);
+  font-weight: 400;
+}
+
+.field-challenge .challenge-steps .is-current {
+  color: var(--field-ink);
+  background: var(--field-shade);
+  box-shadow: inset 0 -2px var(--field-rust);
+}
+
+.field-challenge .challenge-steps :is(.is-current, .is-done) span {
+  color: var(--field-rust);
+}
+
+.field-challenge .challenge-panel {
+  background: var(--field-light);
+  border-color: var(--field-line);
+  border-radius: 0 0 2px 2px;
+  box-shadow: 6px 6px 0 #e4d8c3;
+}
+
+.field-challenge .challenge-panel :is(h2, h3, .evidence-card strong, .chat-consequence > strong) {
+  font-family: var(--field-serif);
+  font-weight: 520;
+  letter-spacing: -.025em;
+}
+
+.field-challenge .challenge-panel h2 {
+  font-size: clamp(1.85rem, 3.5vw, 2.95rem);
+}
+
+.field-challenge :is(.offer-label, .evidence-label, .chat-time, .demo-code, .sender-line > span) {
+  font-family: var(--field-mono);
+  font-weight: 400;
+}
+
+.field-challenge :is(.offer-label, .evidence-label) {
+  color: var(--field-rust);
+}
+
+.field-challenge .challenge-panel :is(.button, .offer-document, .evidence-card, .chat-phone, .security-message, .code-notification, .demo-code, .sam-call, .chat-win, .mission-result) {
+  border-radius: 2px;
+}
+
+.field-challenge .challenge-panel .button.primary {
+  background: var(--field-signal);
+  color: var(--field-deep);
+  border-color: var(--field-signal);
+}
+
+.field-challenge .challenge-panel .button.primary:hover {
+  background: #ffa489;
+  border-color: #ffa489;
+}
+
+.field-challenge :is(.offer-document, .evidence-card, .chat-phone, .security-message, .sam-call) {
+  background: var(--field-paper);
+  border-color: var(--field-line);
+}
+
+.field-challenge :is(.evidence-card:hover, .verification-options .button:hover) {
+  background: var(--field-shade);
+}
+
+.field-challenge .evidence-card.reviewed {
+  border-color: #527653;
+}
+
+.field-challenge .evidence-explanation {
+  color: var(--field-muted);
+  border-top-color: var(--field-line);
+}
+
+.field-challenge :is(.fee-request, .sam-note, .decision-feedback, .chat-feedback, .chat-consequence) {
+  background: var(--activity-peach);
+  border-left-color: var(--field-rust);
+  border-radius: 0 2px 2px 0;
+}
+
+.field-challenge .verification-options .button,
+.field-challenge .demo-code {
+  background: var(--field-light);
+  border-color: var(--field-line);
+}
+
+.field-challenge .chat-bubble {
+  background: var(--field-light);
+  border-radius: 2px 2px 2px 0;
+  border: 1px solid var(--field-line);
+  box-shadow: none;
+}
+
+.field-challenge .chat-bubble.outgoing {
+  background: var(--field-night);
+  border-color: var(--field-night);
+  border-radius: 2px 2px 0 2px;
+}
+
+.field-challenge .chat-avatar {
+  border-radius: 2px;
+  background: var(--activity-peach);
+  color: var(--field-rust);
+}
+
+.field-challenge :is(button, a, summary, [tabindex="-1"]):focus-visible {
+  outline-color: var(--field-rust);
+}
+
+.field-challenge .challenge-header a:focus-visible {
+  outline-color: var(--field-signal);
+  outline-offset: 2px;
+}
+
+/* The dial preview remains a canvas study, with a themed shell in both modes. */
+:root:has(body.field-dial) {
+  --paper: var(--field-paper);
+  --paper-rgb: 242, 234, 217;
+  --ink: var(--field-ink);
+  --green: var(--field-ink);
+  --mint: var(--field-rust);
+  --muted: var(--field-muted);
+  --line: var(--field-line);
+  --button: var(--field-signal);
+  --button-ink: var(--field-deep);
+  --secondary: var(--field-light);
+  --secondary-line: var(--field-line);
+  --panel: var(--field-light);
+  --dots: #d6c9b7;
+}
+
+:root[data-theme="night"]:has(body.field-dial) {
+  --paper: var(--field-night);
+  --paper-rgb: 16, 30, 38;
+  --ink: var(--field-light);
+  --green: var(--field-light);
+  --mint: var(--field-signal);
+  --muted: var(--field-light-muted);
+  --line: #40555e;
+  --secondary: var(--field-deep);
+  --secondary-line: #61747c;
+  --panel: var(--field-deep);
+  --dots: #334b53;
+}
+
+.field-dial .site-top {
+  background: var(--field-deep);
+  color: var(--field-light);
+  border-bottom-color: var(--activity-edge);
+}
+
+.field-dial :is(.site-nav, .site-nav a) {
+  color: var(--field-light-muted);
+}
+
+.field-dial :is(.site-nav a:hover, .wordmark b) {
+  color: var(--field-signal);
+}
+
+.field-dial .site-top :focus-visible {
+  outline-color: var(--field-signal);
+}
+
+.field-dial .progress-link {
+  border-color: var(--activity-edge);
+}
+
+.field-dial :is(h1, h1 em, .after-hero h2) {
+  font-family: var(--field-serif);
+  font-weight: 460;
+  letter-spacing: -.051em;
+}
+
+.field-dial .eyebrow {
+  font-family: var(--field-mono);
+  font-weight: 400;
+  color: var(--mint);
+}
+
+.field-dial :is(.hero-button, .progress-link, .field-hint, .theme-switch, .theme-switch button, .motion-switch) {
+  border-radius: 2px;
+}
+
+.field-dial .hero-button.primary {
+  box-shadow: none;
+}
+
+.field-dial .after-hero {
+  min-height: auto;
+  background: var(--paper);
+}
+
+.field-dial .after-hero h2 {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+
+@media (max-width: 520px) and (orientation: portrait) {
+  .field-arcade .game-overlay {
+    background: linear-gradient(90deg, #0d1920f7, #101e26e8 65%, #101e2677);
+  }
+}
+
+@media (max-width: 380px) {
+  .field-arcade .game-header {
+    gap: 8px;
+  }
+
+  .field-arcade .game-toolbar {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .field-challenge .challenge-intro img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .field-challenge .challenge-steps li {
+    padding-inline: 7px;
+  }
+
+  .field-packet .site-head nav {
+    gap: 8px;
+  }
+
+  .field-soc .desk-work-header h1 {
+    font-size: 1.45rem;
+  }
+}
+
+.field-challenge .chat-time { color: var(--field-muted); }
+.field-challenge .mission-win > .eyebrow { color: var(--field-ink); }
+.field-challenge #challenge-privacy > summary { min-height: 32px; }

@@ -1,0 +1,225 @@
+<!doctype html>
+<html data-field-surface="activity" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaky Bucket: Cloud Storage Policy Lab | MyCyberTutor</title>
+  <meta name="description" content="Write the access policy for a simulated cloud storage bucket. Fix broken website images without leaking customer data, learn why an explicit deny beats any allow, and guard backups against ransomware. Free beginner cloud security lab.">
+  <meta name="theme-color" content="#101e26">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://mycybertutor.com/games/leaky-bucket/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Leaky Bucket | MyCyberTutor">
+  <meta property="og:description" content="The images won’t load. One “*” fixes it and leaks 12,480 customer records. Write a cloud storage policy the safe way.">
+  <meta property="og:url" content="https://mycybertutor.com/games/leaky-bucket/">
+  <meta property="og:image" content="https://mycybertutor.com/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MyCyberTutor. Cyber skills. Real confidence.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg?v=ct2" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=cf382d0734cf">
+  <link rel="stylesheet" href="/assets/field-theme.css?v=284294bd7bc4">
+  <link rel="stylesheet" href="/assets/field-activities.css?v=389ddf52d7f5">
+  <link rel="stylesheet" href="/assets/firewall-lockout.css?v=0fe063fc868f">
+  <link rel="stylesheet" href="/assets/leaky-bucket.css?v=530bcafce3e9">
+  <script src="/assets/content.js?v=c143c4aa4198" defer></script>
+  <script src="/assets/analytics-config.js?v=9dadc4ed696e" defer></script>
+  <script src="/assets/analytics.js?v=919478386f23" defer></script>
+  <script src="/assets/bucket-core.js?v=96d6adcf470f" defer></script>
+  <script src="/assets/leaky-bucket.js?v=108ea009a1d0" defer></script>
+<!-- FIELD_GUIDE_START -->
+  <link rel="stylesheet" href="/assets/field-theme.css?v=284294bd7bc4">
+  <link rel="stylesheet" href="/assets/field-activities.css?v=389ddf52d7f5">
+<!-- FIELD_GUIDE_END -->
+</head>
+<body class="field-activity fw-page lb-page">
+  <a class="fw-skip" href="#lb-editor">Skip to the policy editor</a>
+  <header class="fw-head">
+    <a class="brand site-brand" href="/" aria-label="MyCyberTutor home"><span class="brand-mark"><img src="/assets/home/ct-mark-34w-v1.webp" srcset="/assets/home/ct-mark-34w-v1.webp 34w, /assets/home/ct-mark-68w-v1.webp 68w, /assets/home/ct-mark-102w-v1.webp 102w" sizes="(max-width: 520px) 27px, 33px" width="34" height="26" alt="MyCyberTutor's interlocking C and T monogram"></span><span>mycybertutor<span class="brand-dot">.</span></span></a>
+    <nav aria-label="Site"><a href="/games/">All games</a><a href="/lessons/private-cloud-storage/">Cloud storage lesson</a><a href="/#progress">My progress</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="fw-intro" aria-labelledby="lb-title">
+      <div>
+        <p class="eyebrow">CLOUD LAB · STORAGE BUCKET POLICY</p>
+        <h1 id="lb-title">Leaky Bucket<span>.</span></h1>
+        <p class="fw-lede">Make it work. Don’t make it public.</p>
+      </div>
+      <p class="fw-duration">ABOUT 15 MINUTES<span>Three tickets · Beginner · No account needed</span></p>
+    </section>
+
+    <nav class="fw-missions" id="lb-missions" aria-label="Tickets"></nav>
+
+    <div class="fw-workspace">
+      <section class="fw-terminal-panel lb-panel" aria-labelledby="lb-editor-title">
+        <div class="fw-term-bar">
+          <span class="fw-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h2 id="lb-editor-title" class="fw-term-title">storage / <b>pinecrest-web</b> / bucket policy</h2>
+          <span class="fw-session-state" id="lb-state" data-state="on">Policy applied</span>
+          <button type="button" class="fw-term-btn" id="lb-ref-open"><span class="fw-wide">Policy reference</span><span class="fw-narrow">Reference</span></button>
+        </div>
+        <div class="lb-editor-wrap" id="lb-editor-wrap">
+          <pre class="lb-gutter" id="lb-gutter" aria-hidden="true"></pre>
+          <textarea id="lb-editor" class="lb-editor" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Bucket policy, JSON" aria-describedby="lb-editor-note lb-errors"></textarea>
+        </div>
+        <div class="lb-toolbar">
+          <button type="button" class="fw-btn primary" id="lb-save">Save policy</button>
+          <button type="button" class="fw-btn secondary lb-dark" id="lb-add">Add a statement</button>
+          <button type="button" class="fw-btn quiet lb-dark" id="lb-revert">Revert draft</button>
+        </div>
+        <div class="lb-errors" id="lb-errors" role="alert" hidden></div>
+        <p class="fw-keys-note" id="lb-editor-note">Edit the JSON, then <strong>Save policy</strong> (or <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>S</kbd>). Drafts and applied policies are saved in this browser so you can resume later. <kbd>Tab</kbd> indents; press <kbd>Esc</kbd> then <kbd>Tab</kbd> to leave the editor.</p>
+        <p class="fw-keys-note" id="lb-checkpoint-note" role="status" hidden></p>
+        <div class="lb-log-head"><h3>Access log</h3><span>live requests to the bucket</span></div>
+        <div class="lb-log" id="lb-log" role="log" aria-label="Bucket access log" aria-live="off"></div>
+      </section>
+
+      <aside class="fw-desk" aria-label="Ticket and access checks">
+        <section class="fw-card fw-ticket" id="lb-ticket" aria-labelledby="lb-ticket-title"></section>
+        <section class="fw-card fw-checks" aria-labelledby="lb-checks-title">
+          <h2 id="lb-checks-title">Close the ticket when…</h2>
+          <ul id="lb-checklist" class="fw-checklist"></ul>
+        </section>
+        <section class="fw-card fw-traffic" aria-labelledby="lb-access-title">
+          <div class="fw-card-head"><h2 id="lb-access-title">Access checks</h2><span class="fw-sim">Live policy</span></div>
+          <p class="lb-who-note">Who can do what with the <strong>applied</strong> policy, and which statement decided it.</p>
+          <ul id="lb-requests" class="fw-flows"></ul>
+          <p id="lb-exposure" class="fw-implicit"></p>
+        </section>
+        <section class="fw-card fw-coach" aria-labelledby="lb-coach-title">
+          <p class="eyebrow" id="lb-coach-title">A TIP FROM SAM</p>
+          <div id="lb-coach" aria-live="polite"></div>
+          <div class="fw-coach-actions"><button type="button" class="fw-btn secondary" id="lb-hint">Show a hint</button><button type="button" class="fw-btn quiet" id="lb-restart">Restart this ticket</button></div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="fw-recap" id="lb-recap" aria-labelledby="lb-recap-title" hidden>
+      <p class="eyebrow">FIELD NOTES</p>
+      <h2 id="lb-recap-title">Default deny, explicit allow, explicit deny</h2>
+      <p class="fw-recap-lede">Three rules decide every request. The order of your statements isn’t one of them.</p>
+      <div class="fw-table-wrap">
+        <table class="fw-table">
+          <thead><tr><th scope="col"></th><th scope="col">Router access list (Firewall Lockout)</th><th scope="col">Cloud bucket policy (this lab)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Read order</th><td>Top to bottom. The first matching line decides</td><td>All statements at once. Order never matters</td></tr>
+            <tr><th scope="row">Nothing matches</th><td>An invisible deny at the bottom drops it</td><td>Default deny. The request is refused</td></tr>
+            <tr><th scope="row">Allow and deny both match</th><td>Whichever line comes first wins</td><td>The Deny always wins</td></tr>
+            <tr><th scope="row">How you lock yourself out</th><td>Forget to permit your own session, so the hidden deny catches you</td><td>Write a Deny broad enough to cover your own role. Your other permissions can’t save you</td></tr>
+            <tr><th scope="row">The classic mistake</th><td>A deny-only list with nothing permitted</td><td><code>"Principal": "*"</code> to make an error go away</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fw-caveat"><strong>Real clouds add more layers.</strong> This lab copies the evaluation logic of Amazon S3 bucket policies: default deny, explicit allow, and an explicit deny that overrides any allow. Real AWS accounts also have <em>Block Public Access</em> settings that refuse many public policies, and the account’s root user can delete a bucket policy that locks everyone else out. Google Cloud and Microsoft Azure use different policy formats and deny features. Check how your platform evaluates access before you rely on it.</p>
+      <div class="fw-habits">
+        <h3>Safe policy habits</h3>
+        <ol>
+          <li><strong>Name the principal.</strong> A role or a service, never <code>"*"</code> unless the data is meant for the whole internet.</li>
+          <li><strong>Give the smallest action.</strong> Reading images needs <code>storage:GetObject</code>, not <code>storage:*</code>.</li>
+          <li><strong>Scope the resource to a folder.</strong> <code>pinecrest-web/images/*</code>, not <code>pinecrest-web/*</code>.</li>
+          <li><strong>Use a Deny as a guardrail.</strong> For data that must never leave or never be deleted, write a narrow Deny. It keeps working after the next careless Allow.</li>
+          <li><strong>Check the effect before you leave.</strong> Test the access you meant to grant <em>and</em> the access you meant to block, including your own.</li>
+        </ol>
+      </div>
+      <p class="fw-recap-links">Keep going: <a href="/lessons/private-cloud-storage/">Private cloud storage</a> · <a href="/lessons/least-privilege-access/">Least privilege access</a> · <a href="/games/firewall-lockout/">Firewall Lockout</a> · <a href="/games/">All games</a></p>
+    </section>
+
+    <details class="fw-notes">
+      <summary>What this simulation simplifies + original sources</summary>
+      <p>Pinecrest Outfitters, its bucket, roles and data are fictional. Nothing here connects to a real cloud account, and your policy never leaves this page. The policy language is a small, made-up dialect modeled on Amazon S3 bucket policies: <code>Sid</code>, <code>Effect</code>, <code>Principal</code>, <code>Action</code> and <code>Resource</code>, with <code>*</code> wildcards. Real policies also support conditions, <code>NotPrincipal</code>, <code>NotAction</code> and much more.</p>
+      <p>The <code>ops-admin</code> role has its own identity policy that allows every storage action, as admin roles usually do. Other roles get access only from the bucket policy. When you lock yourself out, the fix copies what AWS documents: the account owner signs in as the root user and deletes the bucket policy, so you start again from no policy at all. The scanner and its traffic are generated by the model.</p>
+      <ul>
+        <li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html">AWS: Policy evaluation logic</a></li>
+        <li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html">AWS: Blocking public access to your Amazon S3 storage</a></li>
+        <li><a href="https://repost.aws/knowledge-center/s3-accidentally-denied-access">AWS Knowledge Center: I accidentally denied everyone access to my Amazon S3 bucket</a></li>
+        <li><a href="https://csrc.nist.gov/pubs/sp/800/210/final">NIST SP 800-210: General access control guidance for cloud systems</a></li>
+      </ul>
+    </details>
+    <noscript><section class="fw-noscript"><h2>This lab needs JavaScript</h2><p>The policy editor runs in your browser. Turn on JavaScript to start, or read <a href="/lessons/private-cloud-storage/">Private cloud storage</a>.</p></section></noscript>
+  </main>
+
+  <p class="sr-only" id="lb-announce" role="status" aria-live="assertive" aria-atomic="true"></p>
+
+  <footer class="site-footer fw-footer">
+    <p>© 2026 MyCyberTutor · <a href="https://hiser.digital/">Made by Nicholas Hiser</a></p>
+    <div><a href="/#progress">View saved progress</a><button type="button" data-analytics-settings>Analytics &amp; opt-out</button></div>
+    <details class="fw-privacy"><summary>Privacy &amp; saved progress</summary><p>This browser keeps your draft and applied policy for each unfinished ticket, along with completed tickets and best results. The site does not receive your policies. Optional usage analytics record lab starts and completions.</p></details>
+  <p class="footer-resources"><a class="footer-resource-link" href="/sources/">Content &amp; sources</a> · <a class="footer-resource-link" href="/privacy/">Privacy &amp; local data</a> · <a class="footer-resource-link" href="/analytics/">Analytics &amp; opt-out</a> · <a class="footer-resource-link" href="/learning-guidelines/">Learning guidelines</a></p></footer>
+
+  <dialog id="lb-alarm" class="fw-dialog fw-dialog-alarm" aria-labelledby="lb-alarm-title"><div id="lb-alarm-body"></div></dialog>
+  <dialog id="lb-done" class="fw-dialog" aria-labelledby="lb-done-title"><div id="lb-done-body"></div></dialog>
+  <dialog id="lb-ref" class="fw-dialog fw-dialog-wide" aria-labelledby="lb-ref-title">
+    <div class="fw-ref">
+      <div class="fw-dialog-head"><h2 id="lb-ref-title">Policy reference</h2><form method="dialog"><button class="fw-btn quiet" value="close">Close</button></form></div>
+      <div class="fw-ref-grid">
+        <section>
+          <h3>Anatomy of a statement</h3>
+<pre class="fw-anatomy lb-anatomy"><code>{
+  "Sid": <b>"CdnReadSiteAssets"</b>,
+  "Effect": <i>"Allow"</i>,
+  "Principal": <u>{"Service": "cdn"}</u>,
+  "Action": <em>"storage:GetObject"</em>,
+  "Resource": <strong>"pinecrest-web/images/*"</strong>
+}</code></pre>
+          <ul class="fw-legend">
+            <li><b>Sid</b> a name for the statement. Letters and numbers only.</li>
+            <li><i>Effect</i> <code>"Allow"</code> or <code>"Deny"</code>, spelled exactly.</li>
+            <li><u>Principal</u> who: <code>{"Role": "billing"}</code>, <code>{"Service": "cdn"}</code>, or <code>"*"</code> for anyone at all, including strangers.</li>
+            <li><em>Action</em> what they may do. One action or a list.</li>
+            <li><strong>Resource</strong> where: the bucket, a folder, or a file. <code>*</code> matches anything.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>How a request is decided</h3>
+          <ol class="lb-steps">
+            <li><strong>Start at deny.</strong> No matching Allow means no access.</li>
+            <li><strong>Any matching Deny?</strong> Refused. Nothing can override it.</li>
+            <li><strong>Any matching Allow?</strong> Allowed.</li>
+          </ol>
+          <p>Statement order doesn’t matter. <code>ops-admin</code> (you) also has an identity policy that allows every action, so the default deny can’t lock you out. A Deny can.</p>
+          <h3>Who is who</h3>
+          <table class="fw-ref-table"><tbody>
+            <tr><td><code>"*"</code></td><td>Anyone. Including scanners on the internet with no account.</td></tr>
+            <tr><td><code>{"Service": "cdn"}</code></td><td>The CDN that serves the website to visitors</td></tr>
+            <tr><td><code>{"Role": "web-app"}</code></td><td>The store’s app servers</td></tr>
+            <tr><td><code>{"Role": "billing"}</code></td><td>The billing team</td></tr>
+            <tr><td><code>{"Role": "backup-agent"}</code></td><td>The nightly backup job</td></tr>
+            <tr><td><code>{"Role": "ops-admin"}</code></td><td>You</td></tr>
+          </tbody></table>
+        </section>
+        <section>
+          <h3>Actions</h3>
+          <ul class="fw-snips">
+            <li><code>storage:GetObject</code><span>Download a file</span></li>
+            <li><code>storage:PutObject</code><span>Upload or overwrite a file</span></li>
+            <li><code>storage:DeleteObject</code><span>Delete a file</span></li>
+            <li><code>storage:ListBucket</code><span>List every file name. Resource is the bucket itself</span></li>
+            <li><code>storage:PutBucketPolicy</code><span>Change this policy. Resource is the bucket itself</span></li>
+            <li><code>storage:*</code><span>Every action above. Rarely what you want</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Resources in pinecrest-web</h3>
+          <ul class="fw-snips">
+            <li><code>pinecrest-web</code><span>The bucket itself (listing, policy)</span></li>
+            <li><code>pinecrest-web/images/*</code><span>Product photos for the website</span></li>
+            <li><code>pinecrest-web/css/*</code><span>Website stylesheets</span></li>
+            <li><code>pinecrest-web/uploads/*</code><span>Photos customers attach to reviews</span></li>
+            <li><code>pinecrest-web/exports/invoices/*</code><span>Monthly invoice exports</span></li>
+            <li><code>pinecrest-web/exports/customers/*</code><span>Customer names, emails and addresses</span></li>
+            <li><code>pinecrest-web/backups/*</code><span>Nightly database backups</span></li>
+          </ul>
+          <p>Lists use square brackets: <code>"Resource": ["pinecrest-web/images/*", "pinecrest-web/css/*"]</code>. No comma after the last item.</p>
+        </section>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="lb-restart-dialog" class="fw-dialog" aria-labelledby="lb-restart-title">
+    <h2 id="lb-restart-title">Restart this ticket?</h2>
+    <p>The saved draft and the applied policy for this attempt reset to the original policy. Completed tickets and best results stay saved.</p>
+    <form method="dialog" class="fw-dialog-actions"><button class="fw-btn secondary" value="cancel" autofocus>Keep working</button><button class="fw-btn primary" value="restart">Restart ticket</button></form>
+  </dialog>
+</body>
+</html>

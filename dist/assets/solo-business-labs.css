@@ -1,0 +1,331 @@
+/* Business of One practice, using the Field Guide's paper and ink. */
+.solo-lab {
+  min-width: 0;
+  margin-block: 1.5rem 2rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--field-line);
+  border-top: 3px solid var(--field-rust);
+  background: var(--field-light);
+  color: var(--field-ink);
+  scroll-margin-top: 5rem;
+}
+
+.solo-lab :is(h3, h4, p, dl, dd) { margin: 0; }
+.solo-lab [hidden] { display: none !important; }
+
+.solo-lab-heading {
+  display: grid;
+  gap: .55rem;
+  margin-bottom: 1.3rem;
+}
+
+.solo-lab-heading h3 {
+  font: 520 clamp(1.58rem, 3vw, 2.18rem)/1.04 var(--field-serif);
+  letter-spacing: -.028em;
+}
+
+.solo-lab-heading > p:last-child {
+  max-width: 58ch;
+  color: var(--field-muted);
+  line-height: 1.45;
+}
+
+.solo-interactive {
+  display: grid;
+  gap: .85rem;
+}
+
+.solo-map-diagram {
+  --solo-grid: #d4e2dd15;
+  --solo-route: #b9cbbe;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(.65rem, 2.5vw, 1.4rem);
+  border: 1px solid var(--field-night);
+  border-radius: 3px;
+  background:
+    linear-gradient(var(--solo-grid) 1px, transparent 1px) top left / 24px 24px,
+    linear-gradient(90deg, var(--solo-grid) 1px, transparent 1px) top left / 24px 24px,
+    var(--field-night);
+  color: var(--field-on-dark);
+}
+
+.solo-map-branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 46rem);
+  gap: clamp(.45rem, 1.4vw, .85rem);
+  justify-self: center;
+}
+
+.solo-node {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: start;
+  justify-items: start;
+  gap: .45rem .6rem;
+  min-height: 5.1rem;
+  min-width: 0;
+  padding: .7rem;
+  border: 1px solid #819590;
+  border-radius: 3px;
+  background: #172e35;
+  color: var(--field-on-dark);
+  font-family: var(--field-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .16s ease, background-color .16s ease;
+}
+
+.solo-node-inbox {
+  width: min(100%, 25rem);
+  justify-self: center;
+}
+
+.solo-node-copy { min-width: 0; }
+
+.solo-node strong {
+  display: block;
+  font-size: clamp(.9rem, 1.7vw, 1.02rem);
+  font-weight: 650;
+  line-height: 1.18;
+}
+
+.solo-node small {
+  display: block;
+  margin-top: .27rem;
+  color: #d7dfd5;
+  font-size: .875rem;
+  line-height: 1.35;
+}
+
+.solo-node[aria-pressed="true"] {
+  border-color: var(--field-signal);
+  background: #45302d;
+  box-shadow: inset 0 0 0 1px var(--field-signal);
+}
+
+.solo-node:focus-visible {
+  outline: 2px solid var(--field-signal);
+  outline-offset: 3px;
+}
+
+.solo-node-symbol {
+  position: relative;
+  width: .94rem;
+  height: .77rem;
+  margin-top: .15rem;
+  border: 1px solid #b3cec6;
+  border-radius: 1px;
+  color: #b3cec6;
+}
+
+.solo-symbol-inbox::after {
+  position: absolute;
+  inset: -.04rem .13rem auto;
+  height: .43rem;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: scaleY(.7) rotate(45deg);
+  content: "";
+}
+
+.solo-symbol-store::after {
+  position: absolute;
+  inset: .21rem -.01rem auto;
+  border-top: 1px solid currentColor;
+  content: "";
+}
+
+.solo-symbol-invoice {
+  width: .75rem;
+  height: .96rem;
+  margin-left: .08rem;
+}
+
+.solo-symbol-invoice::after {
+  position: absolute;
+  inset: .21rem .12rem .26rem;
+  border-block: 1px solid currentColor;
+  content: "";
+}
+
+.solo-state {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: .32rem;
+  padding: .16rem .32rem;
+  border: 1px solid #b9cbbe66;
+  border-radius: 2px;
+  color: #dbeedc;
+  font: .78rem/1.3 var(--field-mono);
+}
+
+.solo-state[data-impact="yes"] {
+  border-color: #ff865fa0;
+  color: #ffd0b9;
+}
+
+.solo-map-rail {
+  position: relative;
+  display: grid;
+  width: min(100%, 46rem);
+  height: 3.4rem;
+  justify-items: center;
+  justify-self: center;
+  align-items: center;
+  color: var(--solo-route);
+}
+
+.solo-map-rail::before {
+  position: absolute;
+  inset: 0 50% 28%;
+  border-left: 1px solid currentColor;
+  content: "";
+}
+
+.solo-map-rail::after {
+  position: absolute;
+  inset: 72% 25% 0;
+  border: 1px solid currentColor;
+  border-bottom: 0;
+  content: "";
+}
+
+.solo-map-rail > span {
+  z-index: 1;
+  padding: .2rem .4rem;
+  background: var(--field-night);
+  font: .72rem/1.1 var(--field-mono);
+}
+
+.solo-map-diagram[data-outage="inbox"] .solo-map-rail {
+  color: #ffbd9a;
+}
+
+.solo-map-diagram[data-outage="inbox"] .solo-map-rail::before,
+.solo-map-diagram[data-outage="inbox"] .solo-map-rail::after {
+  border-style: dashed;
+}
+
+.solo-map-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .8rem;
+}
+
+.solo-reading {
+  min-width: 0;
+  padding: .68rem .8rem;
+  border-left: 3px solid var(--field-line);
+  background: var(--field-paper);
+  color: var(--field-ink);
+}
+
+.solo-reading[data-result="positive"] { border-left-color: #436444; }
+.solo-reading[data-result="attention"] { border-left-color: var(--field-rust); }
+.solo-reading strong { font-weight: 650; }
+.solo-reading p { margin-top: .25rem; color: var(--field-muted); line-height: 1.43; }
+
+.solo-choice, .solo-next, .solo-reset {
+  min-height: 44px;
+  max-width: 100%;
+  padding: .53rem .78rem;
+  border: 1px solid var(--field-line);
+  border-radius: 2px;
+  background: var(--field-light);
+  color: var(--field-ink);
+  font: 580 .93rem/1.35 var(--field-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .16s ease, background-color .16s ease;
+}
+
+.solo-choice[aria-pressed="true"] {
+  border-color: var(--field-rust);
+  background: #f7e3d4;
+  box-shadow: inset 3px 0 var(--field-rust);
+}
+
+.solo-choice[aria-disabled="true"] {
+  border-color: #8aa98b;
+  background: #e8eddc;
+  cursor: default;
+}
+
+.solo-reset:disabled { opacity: .6; cursor: default; }
+.solo-next { background: var(--field-night); border-color: var(--field-night); color: var(--field-on-dark); }
+.solo-next, .solo-reset { justify-self: start; }
+
+.solo-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+
+.solo-evidence {
+  display: grid;
+  align-content: start;
+  gap: .4rem;
+  padding: .85rem;
+  border: 1px solid var(--field-line);
+  background: var(--field-paper);
+}
+
+.solo-evidence-incoming { border-top: 2px solid var(--field-rust); }
+.solo-evidence > h4 { font: 540 1.4rem/1.1 var(--field-serif); }
+.solo-evidence > p:not(.eyebrow) { line-height: 1.4; }
+.solo-evidence dl { display: grid; gap: .36rem; margin-top: .28rem; }
+.solo-evidence dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .15rem .7rem;
+  padding-top: .37rem;
+  border-top: 1px solid var(--field-line);
+}
+
+.solo-evidence dt { color: var(--field-muted); font-size: .88rem; }
+.solo-evidence dd { color: var(--field-ink); font: 550 .875rem/1.4 var(--field-mono); }
+.solo-choices { display: grid; gap: .45rem; }
+.solo-step { display: grid; gap: .65rem; }
+.solo-step h4 { font: 535 1.45rem/1.1 var(--field-serif); }
+.solo-step h4 > span {
+  display: block;
+  margin-bottom: .35rem;
+  color: var(--field-rust);
+  font: .76rem/1.2 var(--field-mono);
+}
+.solo-step h4:focus { outline: 2px solid var(--field-rust); outline-offset: 4px; }
+
+.solo-recovery-record {
+  display: grid;
+  gap: .6rem;
+  padding: .78rem;
+  border: 1px solid var(--field-line);
+  background: var(--field-paper);
+}
+.solo-recovery-record p { margin-top: .22rem; color: var(--field-muted); line-height: 1.4; }
+.solo-recovery-record button { justify-self: start; }
+
+.solo-lab details { padding-block: .4rem; }
+.solo-lab details summary { min-height: 44px; display: list-item; align-content: center; cursor: pointer; }
+
+@media (hover: hover) {
+  .solo-node:hover { border-color: var(--field-signal); }
+  :is(.solo-choice, .solo-reset):not(:disabled, [aria-disabled="true"]):hover { border-color: var(--field-rust); }
+  .solo-next:hover { background: #274149; }
+}
+
+@media (max-width: 560px) {
+  .solo-map-footer, .solo-evidence-grid { grid-template-columns: minmax(0, 1fr); }
+  .solo-map-branches .solo-node { grid-template-columns: minmax(0, 1fr); }
+  .solo-map-branches .solo-node-symbol { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solo-lab button { transition: none; }
+}

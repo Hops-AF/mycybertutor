@@ -1,0 +1,21 @@
+.sites-runtime/
+.DS_Store
+__pycache__/
+dist/client/
+dist/server/
+node_modules/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.p12
+.npmrc
+.openai/
+.wrangler/
+.taste-skill/
+*.log

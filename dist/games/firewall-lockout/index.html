@@ -1,0 +1,215 @@
+<!doctype html>
+<html data-field-surface="activity" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firewall Lockout: Implicit vs Explicit Deny | MyCyberTutor</title>
+  <meta name="description" content="Configure a simulated Cisco IOS-style firewall from the command line. Write numbered and named access lists, learn why rule order matters, and find out the hard way what the implicit deny does. Free beginner firewall lab.">
+  <meta name="theme-color" content="#101e26">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://mycybertutor.com/games/firewall-lockout/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Firewall Lockout | MyCyberTutor">
+  <meta property="og:description" content="One missing line. One dropped SSH session. Write firewall rules in an IOS-style command line and learn the hidden line at the end of an access list.">
+  <meta property="og:url" content="https://mycybertutor.com/games/firewall-lockout/">
+  <meta property="og:image" content="https://mycybertutor.com/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MyCyberTutor. Cyber skills. Real confidence.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg?v=ct2" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=cf382d0734cf">
+  <link rel="stylesheet" href="/assets/field-theme.css?v=284294bd7bc4">
+  <link rel="stylesheet" href="/assets/field-activities.css?v=389ddf52d7f5">
+  <link rel="stylesheet" href="/assets/firewall-lockout.css?v=0fe063fc868f">
+  <script src="/assets/content.js?v=c143c4aa4198" defer></script>
+  <script src="/assets/analytics-config.js?v=9dadc4ed696e" defer></script>
+  <script src="/assets/analytics.js?v=919478386f23" defer></script>
+  <script src="/assets/firewall-core.js?v=6b782390bd40" defer></script>
+  <script src="/assets/firewall-lockout.js?v=26cd6ae79d46" defer></script>
+<!-- FIELD_GUIDE_START -->
+  <link rel="stylesheet" href="/assets/field-theme.css?v=284294bd7bc4">
+  <link rel="stylesheet" href="/assets/field-activities.css?v=389ddf52d7f5">
+<!-- FIELD_GUIDE_END -->
+</head>
+<body class="field-activity fw-page">
+  <a class="fw-skip" href="#fw-input">Skip to the firewall command line</a>
+  <header class="fw-head">
+    <a class="brand site-brand" href="/" aria-label="MyCyberTutor home"><span class="brand-mark"><img src="/assets/home/ct-mark-34w-v1.webp" srcset="/assets/home/ct-mark-34w-v1.webp 34w, /assets/home/ct-mark-68w-v1.webp 68w, /assets/home/ct-mark-102w-v1.webp 102w" sizes="(max-width: 520px) 27px, 33px" width="34" height="26" alt="MyCyberTutor's interlocking C and T monogram"></span><span>mycybertutor<span class="brand-dot">.</span></span></a>
+    <nav aria-label="Site"><a href="/games/">All games</a><a href="/lessons/understanding-firewall-rules/">Firewall lesson</a><a href="/#progress">My progress</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="fw-intro" aria-labelledby="fw-title">
+      <div>
+        <p class="eyebrow">FIREWALL LAB · IOS-STYLE COMMAND LINE</p>
+        <h1 id="fw-title">Lockout<span>.</span></h1>
+        <p class="fw-lede">Write the rules. Mind the line you can’t see.</p>
+      </div>
+      <p class="fw-duration">ABOUT 20 MINUTES<span>Three tickets · Beginner · No account needed</span></p>
+    </section>
+
+    <nav class="fw-missions" id="fw-missions" aria-label="Missions"></nav>
+
+    <div class="fw-workspace">
+      <section class="fw-terminal-panel" aria-labelledby="fw-term-title">
+        <div class="fw-term-bar">
+          <span class="fw-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h2 id="fw-term-title" class="fw-term-title"><span id="fw-session-label">ssh admin@203.0.113.2</span></h2>
+          <span class="fw-session-state" id="fw-session-state">Connected</span>
+          <button type="button" class="fw-term-btn" id="fw-ref-open"><span class="fw-wide">Command reference</span><span class="fw-narrow">Commands</span></button>
+        </div>
+        <div class="fw-screen" id="fw-screen">
+          <div class="fw-output" id="fw-output" role="log" aria-live="polite" aria-relevant="additions" aria-label="Firewall console output"></div>
+          <form class="fw-line" id="fw-form" autocomplete="off">
+            <label class="fw-prompt" id="fw-prompt" for="fw-input">FW1&gt;</label>
+            <input id="fw-input" class="fw-input" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" aria-describedby="fw-keys-note">
+          </form>
+          <div class="fw-term-actions" id="fw-term-actions" hidden></div>
+        </div>
+        <div class="fw-keys" aria-label="Terminal keys">
+          <button type="button" data-key="help">?</button>
+          <button type="button" data-key="tab">Tab</button>
+          <button type="button" data-key="up" aria-label="Previous command">↑</button>
+          <button type="button" data-key="down" aria-label="Next command">↓</button>
+          <button type="button" data-key="ctrlc">Ctrl‑C</button>
+          <button type="button" data-key="ctrlz">Ctrl‑Z</button>
+        </div>
+        <p class="fw-keys-note" id="fw-keys-note">Type <kbd>?</kbd> anywhere for help. <kbd>Tab</kbd> finishes a word, <kbd>↑</kbd> recalls commands. Short forms like <code>conf t</code> work.</p>
+      </section>
+
+      <aside class="fw-desk" aria-label="Ticket and live traffic">
+        <section class="fw-card fw-ticket" id="fw-ticket" aria-labelledby="fw-ticket-title"></section>
+        <section class="fw-card fw-checks" aria-labelledby="fw-checks-title">
+          <h2 id="fw-checks-title">Close the ticket when…</h2>
+          <ul id="fw-checklist" class="fw-checklist"></ul>
+        </section>
+        <section class="fw-card fw-traffic" aria-labelledby="fw-traffic-title">
+          <div class="fw-card-head"><h2 id="fw-traffic-title">Live traffic through FW1</h2><span class="fw-sim">Simulation</span></div>
+          <div id="fw-topology" class="fw-topology"></div>
+          <ul id="fw-flows" class="fw-flows"></ul>
+          <p id="fw-implicit" class="fw-implicit"></p>
+        </section>
+        <section class="fw-card fw-coach" aria-labelledby="fw-coach-title">
+          <p class="eyebrow" id="fw-coach-title">A TIP FROM LEO</p>
+          <div id="fw-coach" aria-live="polite"></div>
+          <div class="fw-coach-actions"><button type="button" class="fw-btn secondary" id="fw-hint">Show a hint</button><button type="button" class="fw-btn quiet" id="fw-restart">Restart this ticket</button></div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="fw-recap" id="fw-recap" aria-labelledby="fw-recap-title" hidden>
+      <p class="eyebrow">FIELD NOTES</p>
+      <h2 id="fw-recap-title">Implicit deny vs explicit deny</h2>
+      <p class="fw-recap-lede">They drop exactly the same packets. Only one of them tells you it happened.</p>
+      <div class="fw-table-wrap">
+        <table class="fw-table">
+          <thead><tr><th scope="col"></th><th scope="col">Implicit deny</th><th scope="col">Explicit deny</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Where it lives</th><td>An invisible last line at the bottom of IOS-style router access lists</td><td>A line you write yourself, usually the last one: <code>deny ip any any</code></td></tr>
+            <tr><th scope="row">In <code>show access-lists</code></th><td>Never shown, no line number</td><td>Shown, with a sequence number</td></tr>
+            <tr><th scope="row">Match counter</th><td>None. Drops are silent</td><td>Counts every packet it drops</td></tr>
+            <tr><th scope="row">Logging</th><td>Cannot log</td><td>Add <code>log</code> to write a syslog message</td></tr>
+            <tr><th scope="row">When it applies</th><td>As soon as the list has one entry and is applied</td><td>Only where you put it. Lines below it never match</td></tr>
+            <tr><th scope="row">Use it for</th><td>Nothing. It is always there, so plan for it</td><td>Evidence for audits, troubleshooting, and clear intent for the next admin</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fw-caveat"><strong>Not every firewall works this way.</strong> Router access lists, like the Cisco IOS style this lab imitates, hide the final deny. Firewalls such as FortiGate and Palo Alto Networks also block by default, but they show that default rule at the bottom of the policy list, and you can turn on logging for it. Some default to allow instead: Windows Defender Firewall allows outbound connections unless you add rules, and Linux iptables accepts traffic until its default policy is changed. Check what your platform does before you rely on it.</p>
+      <div class="fw-habits">
+        <h3>Safe change habits</h3>
+        <ol>
+          <li><strong>Read before you write.</strong> <code>show access-lists</code> and <code>show ip interface</code> tell you what is applied and what is matching.</li>
+          <li><strong>Permit your own way in first.</strong> On a remote change, the line that allows your management session goes at the top.</li>
+          <li><strong>Remember the last line.</strong> Anything you do not permit is dropped. Write the permits you need, then end with an explicit deny you can see.</li>
+          <li><strong>Set a safety net.</strong> <code>reload in 10</code> before a risky remote change. If you lose the session, the device restarts with the saved config. Cancel it with <code>reload cancel</code> once you are sure.</li>
+          <li><strong>Build, then apply.</strong> Finish the list before <code>ip access-group</code>. Then check the counters and save with <code>write memory</code>.</li>
+        </ol>
+      </div>
+      <p class="fw-recap-links">Keep going: <a href="/lessons/understanding-firewall-rules/">Understanding firewall rules</a> · <a href="/games/packet-journey/">Packet Journey</a> · <a href="/games/">All games</a></p>
+    </section>
+
+    <details class="fw-notes">
+      <summary>What this simulation simplifies + original sources</summary>
+      <p>FW1 is a fictional device at a fictional clinic. Nothing here connects to a real network, and your commands never leave this page. The console imitates a small part of the Cisco IOS command line for IPv4 access lists: numbered and named standard/extended lists, sequence numbers, interface access groups, counters, logging, saving, and scheduled reloads. Real devices support far more, and other vendors use different syntax for the same ideas.</p>
+      <p>The model treats FW1 as a stateful firewall, so replies to permitted connections are allowed back automatically, and it leaves out address translation. Addresses come from the ranges reserved for documentation and private networks. Traffic is a steady simulated stream, not a packet capture. Match counters and log lines are generated by the model. In IOS, an access group that points to a missing or empty list filters nothing; this lab copies that behavior.</p>
+      <ul>
+        <li><a href="https://csrc.nist.gov/pubs/sp/800/41/r1/final">NIST SP 800-41 Rev. 1: Guidelines on firewalls and firewall policy</a></li>
+        <li><a href="https://www.cisco.com/c/en/us/support/docs/security/ios-firewall/23602-confaccesslists.html">Cisco: Configure and filter IP access lists</a></li>
+        <li><a href="https://www.cisco.com/c/en/us/support/docs/ip/access-lists/26448-ACLsamples.html">Cisco: Configure commonly used IP ACLs</a></li>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc5737">RFC 5737: IPv4 address blocks reserved for documentation</a></li>
+      </ul>
+    </details>
+    <noscript><section class="fw-noscript"><h2>This lab needs JavaScript</h2><p>The firewall console runs in your browser. Turn on JavaScript to start, or read <a href="/lessons/understanding-firewall-rules/">Understanding firewall rules</a>.</p></section></noscript>
+  </main>
+
+  <p class="sr-only" id="fw-announce" role="status" aria-live="assertive" aria-atomic="true"></p>
+
+  <footer class="site-footer fw-footer">
+    <p>© 2026 MyCyberTutor · <a href="https://hiser.digital/">Made by Nicholas Hiser</a></p>
+    <div><a href="/#progress">View saved progress</a><button type="button" data-analytics-settings>Analytics &amp; opt-out</button></div>
+    <details class="fw-privacy"><summary>Privacy &amp; saved progress</summary><p>Which tickets you have closed, and your best result for each, are saved in this browser. Your commands and configurations are not saved or sent anywhere. Optional usage analytics record lab starts and completions, without your commands.</p></details>
+  <p class="footer-resources"><a class="footer-resource-link" href="/sources/">Content &amp; sources</a> · <a class="footer-resource-link" href="/privacy/">Privacy &amp; local data</a> · <a class="footer-resource-link" href="/analytics/">Analytics &amp; opt-out</a> · <a class="footer-resource-link" href="/learning-guidelines/">Learning guidelines</a></p></footer>
+
+  <dialog id="fw-lockout" class="fw-dialog fw-dialog-alarm" aria-labelledby="fw-lockout-title"><div id="fw-lockout-body"></div></dialog>
+  <dialog id="fw-done" class="fw-dialog" aria-labelledby="fw-done-title"><div id="fw-done-body"></div></dialog>
+  <dialog id="fw-ref" class="fw-dialog fw-dialog-wide" aria-labelledby="fw-ref-title">
+    <div class="fw-ref">
+      <div class="fw-dialog-head"><h2 id="fw-ref-title">Command reference</h2><form method="dialog"><button class="fw-btn quiet" value="close">Close</button></form></div>
+      <div class="fw-ref-grid">
+        <section>
+          <h3>Modes and prompts</h3>
+          <table class="fw-ref-table"><tbody>
+            <tr><td><code>FW1&gt;</code></td><td>User mode. Look, don’t touch. <code>enable</code> moves up.</td></tr>
+            <tr><td><code>FW1#</code></td><td>Privileged mode. Show, save, reload. <code>configure terminal</code> moves up.</td></tr>
+            <tr><td><code>FW1(config)#</code></td><td>Global configuration. Create lists, pick an interface.</td></tr>
+            <tr><td><code>(config-ext-nacl)#</code></td><td>Editing a named list. Lines can start with a sequence number.</td></tr>
+            <tr><td><code>(config-if)#</code></td><td>Configuring one interface. Apply lists here.</td></tr>
+          </tbody></table>
+          <p><code>exit</code> goes back one level; <code>end</code> or <kbd>Ctrl‑Z</kbd> jumps to <code>FW1#</code>. Prefix with <code>do</code> to run a show command while configuring.</p>
+        </section>
+        <section>
+          <h3>Look before you change</h3>
+          <ul class="fw-snips">
+            <li><code>show access-lists</code><span>Every list, its lines and match counters</span></li>
+            <li><code>show ip interface brief</code><span>Interfaces and addresses</span></li>
+            <li><code>show ip interface g0/0</code><span>Which lists are applied, in and out</span></li>
+            <li><code>show running-config | section access</code><span>Just the access-list part</span></li>
+            <li><code>show logging</code><span>Recent log messages</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Writing a rule</h3>
+          <p class="fw-anatomy"><code><b>access-list 101</b> <i>deny</i> <u>tcp</u> <em>any</em> <strong>host 10.10.40.20</strong> <s>eq 23</s></code></p>
+          <ul class="fw-legend">
+            <li><b>List number</b> 100–199 = extended (numbered). Or edit a named list with <code>ip access-list extended NAME</code>.</li>
+            <li><i>Action</i> permit or deny</li>
+            <li><u>Protocol</u> ip (everything), tcp, udp, icmp</li>
+            <li><em>Source</em>, then <strong>destination</strong>: <code>any</code>, <code>host 10.1.1.5</code>, or <code>10.1.1.0 0.0.0.255</code></li>
+            <li><s>Port</s> after the destination: <code>eq 22</code>, <code>eq www</code>, <code>range 20 21</code></li>
+          </ul>
+          <p><strong>Wildcard masks are upside-down subnet masks.</strong> A <code>0</code> bit must match, a <code>1</code> bit can be anything. A /24 network is <code>0.0.0.255</code>, not 255.255.255.0.</p>
+        </section>
+        <section>
+          <h3>Order, editing and safety</h3>
+          <ul class="fw-snips">
+            <li><code>15 deny ip any host 10.1.1.5</code><span>Inside a named list: insert at line 15</span></li>
+            <li><code>no 30</code><span>Inside a named list: delete line 30</span></li>
+            <li><code>ip access-list resequence NAME 10 10</code><span>Renumber lines 10, 20, 30…</span></li>
+            <li><code>ip access-group 101 in</code><span>On an interface: filter traffic arriving there</span></li>
+            <li><code>reload in 10</code><span>Restart in 10 min unless you cancel. Your undo button.</span></li>
+            <li><code>reload cancel</code><span>You are sure. Cancel the restart.</span></li>
+            <li><code>write memory</code><span>Save running-config to startup-config</span></li>
+          </ul>
+          <p>Lists are read top to bottom and the first match wins. On IOS-style access lists, anything that matches no line hits an unseen <code>deny</code> at the end.</p>
+        </section>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="fw-restart-dialog" class="fw-dialog" aria-labelledby="fw-restart-title">
+    <h2 id="fw-restart-title">Restart this ticket?</h2>
+    <p>FW1 goes back to how it was when the ticket arrived. Tickets you have already closed stay closed.</p>
+    <form method="dialog" class="fw-dialog-actions"><button class="fw-btn secondary" value="cancel" autofocus>Keep working</button><button class="fw-btn primary" value="restart">Restart ticket</button></form>
+  </dialog>
+</body>
+</html>

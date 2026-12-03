@@ -1,0 +1,480 @@
+.ph-intro {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.35fr);
+  grid-template-areas: "copy preview" "legend preview" "actions preview";
+  gap: 16px clamp(20px, 4.5vw, 64px);
+  align-items: start;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-block: clamp(24px, 6vw, 80px) clamp(24px, 4vw, 56px);
+}
+
+.ph-intro[hidden] { display: none; }
+.ph-intro-copy { grid-area: copy; }
+
+.ph-intro-copy h1 {
+  margin: 0;
+  font: 460 clamp(2.5rem, 6vw, 5rem)/.98 var(--field-serif);
+  letter-spacing: -.055em;
+}
+
+.ph-intro-copy h1 span { color: var(--field-signal); }
+
+.ph-intro-copy p {
+  margin: 12px 0 0;
+  max-width: 35ch;
+  color: var(--field-light-muted);
+  font-size: clamp(1rem, 1.65vw, 1.2rem);
+}
+
+.ph-intro-actions { grid-area: actions; }
+
+.ph-page .ph-intro-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 106px;
+  min-height: 44px;
+  padding: 8px 26px;
+  border: 1px solid var(--field-signal);
+  border-radius: 6px;
+  background: var(--field-signal);
+  color: var(--field-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ph-page .ph-intro-next:hover { background: #ffb492; }
+
+.ph-preview-figure {
+  grid-area: preview;
+  align-self: center;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--activity-edge);
+  border-radius: 9px;
+  background: var(--activity-panel);
+  overflow: hidden;
+}
+
+.ph-preview {
+  --ph-preview-duration: 16s;
+  --ph-preview-bubble: #f3e7d3;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-areas: "console checklist" "bubbles bubbles" "progress progress";
+  align-items: stretch;
+  gap: 12px 10px;
+  min-width: 0;
+  padding: clamp(8px, 2vw, 20px);
+}
+
+.ph-preview-console,
+.ph-preview-checklist { min-width: 0; border-radius: 6px; }
+
+.ph-preview-console {
+  grid-area: console;
+  position: relative;
+  border: 1px solid var(--activity-edge);
+  background: var(--term-bg);
+}
+
+.ph-preview-term-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 5px 7px;
+  border-bottom: 1px solid var(--activity-edge);
+  border-radius: 5px 5px 0 0;
+  background: #0e1c23;
+  color: var(--term-ink);
+  font-size: .77rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.ph-preview-term-bar > strong { margin-inline-end: auto; }
+
+.ph-preview-tool {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 5px;
+  border: 1px solid var(--activity-edge);
+  border-radius: 3px;
+  color: var(--term-ink);
+  font-size: .69rem;
+  font-weight: 500;
+}
+
+.ph-preview-tool svg { display: block; width: 14px; height: 14px; }
+
+.ph-preview-screen {
+  min-height: 138px;
+  padding: clamp(8px, 2vw, 16px);
+  border-radius: 0 0 5px 5px;
+  color: var(--term-dim);
+  font: 400 .8rem/1.5 var(--field-mono);
+  overflow-wrap: anywhere;
+}
+
+.ph-preview-screen p { margin: 0 0 10px; }
+.ph-preview-screen .ph-preview-prompt { color: var(--term-prompt); }
+
+.ph-preview-command {
+  display: inline-block;
+  inline-size: 6ch;
+  overflow: hidden;
+  color: var(--term-ink);
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.ph-preview-screen .ph-preview-result {
+  margin: 1px 0 0;
+  color: var(--term-ink);
+}
+
+.ph-preview-caret {
+  display: inline-block;
+  width: .58em;
+  height: .86em;
+  margin-inline-start: .3em;
+  background: var(--term-prompt);
+  vertical-align: -.07em;
+  opacity: 0;
+}
+
+.ph-preview-checklist {
+  grid-area: checklist;
+  padding: 11px 12px;
+  border: 1px solid var(--field-line);
+  background: var(--field-paper);
+  color: var(--field-ink);
+  font-size: .8rem;
+  line-height: 1.35;
+}
+
+.ph-preview-checklist ul {
+  display: grid;
+  gap: 5px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ph-preview-checklist li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 6px;
+  align-items: start;
+}
+
+.ph-preview-checklist li::before,
+.ph-preview-checkmark {
+  grid-area: 1 / 1;
+  inline-size: 16px;
+  block-size: 16px;
+  border-radius: 3px;
+}
+
+.ph-preview-checklist li::before {
+  content: "";
+  border: 1px solid var(--field-rust);
+}
+
+.ph-preview-checkmark {
+  display: grid;
+  place-items: center;
+  background: #266049;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ph-preview-commands-window,
+.ph-preview-desk-window {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 39px;
+  inset-inline-end: 7px;
+  display: grid;
+  gap: 5px;
+  max-inline-size: calc(100% - 14px);
+  padding: 8px 10px;
+  border: 1px solid var(--activity-edge);
+  border-radius: 4px;
+  background: #14252e;
+  color: var(--field-on-dark);
+  box-shadow: 0 8px 18px #0008;
+  font-size: .75rem;
+  line-height: 1.3;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.ph-preview-console :is(.ph-preview-commands-window, .ph-preview-desk-window) p { margin: 0; }
+
+.ph-preview-desk-window > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ph-preview-desk-window > div span {
+  padding: 3px 5px;
+  border: 1px solid var(--activity-edge);
+  border-radius: 3px;
+}
+
+.ph-preview-bubbles {
+  grid-area: bubbles;
+  display: grid;
+  min-inline-size: 0;
+}
+
+.ph-preview-bubble {
+  position: relative;
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: start;
+  inline-size: min(100%, 26rem);
+  margin: 0;
+  padding: 8px 11px;
+  border-radius: 5px;
+  background: var(--ph-preview-bubble);
+  color: var(--field-ink);
+  font-size: .875rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.ph-preview-bubble::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -6px;
+  inset-inline-start: 16px;
+  border-inline: 6px solid transparent;
+  border-block-end: 6px solid var(--ph-preview-bubble);
+}
+
+.ph-preview-bubble:is([data-preview-step="commands"], [data-preview-step="desk"])::before {
+  inset-inline-start: 66%;
+}
+
+.ph-preview-bubble[data-preview-step="checklist"] {
+  justify-self: end;
+  opacity: 1;
+  visibility: visible;
+}
+
+.ph-preview-bubble[data-preview-step="checklist"]::before {
+  inset-inline-start: auto;
+  inset-inline-end: 16px;
+}
+
+.ph-preview-progress {
+  grid-area: progress;
+  block-size: 3px;
+  background: var(--field-signal);
+  border-radius: 2px;
+  transform-origin: left;
+}
+
+.ph-preview-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-top: 1px solid var(--activity-edge);
+  color: var(--field-light-muted);
+  font-size: .88rem;
+}
+
+.ph-preview-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ph-preview-controls[hidden],
+.ph-preview-controls button[hidden] { display: none; }
+
+.ph-preview-controls button {
+  min-height: 44px;
+  padding: 0 3px;
+  border: 0;
+  background: transparent;
+  color: var(--field-on-dark);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ph-preview-controls button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.ph-intro-transcript {
+  grid-area: legend;
+  border-top: 1px solid var(--activity-edge);
+}
+
+.ph-intro-transcript summary {
+  min-height: 44px;
+  padding-block: 9px;
+  color: var(--field-light-muted);
+  font-size: .9rem;
+  cursor: pointer;
+}
+
+.ph-intro-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 16px;
+  margin: 0;
+  padding-block: 2px 4px;
+}
+
+.ph-intro-legend dt {
+  color: var(--field-on-dark);
+  font-weight: 650;
+  font-size: .9rem;
+}
+
+.ph-intro-legend dd {
+  margin: 2px 0 0;
+  color: var(--field-light-muted);
+  font-size: .88rem;
+  line-height: 1.35;
+}
+
+/* The transcript, popup windows, and callouts share the same points on the tour timeline. */
+.ph-preview-playing :is(.ph-preview-screen, .ph-preview-checklist, .ph-preview-command, .ph-preview-result,
+  .ph-preview-checkmark, .ph-preview-caret, .ph-preview-commands, .ph-preview-desk, .ph-preview-commands-window, .ph-preview-desk-window,
+  .ph-preview-bubble, .ph-preview-progress) {
+  animation-duration: var(--ph-preview-duration);
+  animation-timing-function: step-end;
+  animation-fill-mode: both;
+}
+
+.ph-preview-playing .ph-preview-screen { animation-name: ph-preview-terminal-focus; }
+.ph-preview-playing .ph-preview-checklist { animation-name: ph-preview-checklist-focus; }
+.ph-preview-playing .ph-preview-command { animation-name: ph-preview-type; animation-timing-function: steps(6, end); }
+.ph-preview-playing :is(.ph-preview-result, .ph-preview-checkmark) { animation-name: ph-preview-complete-command; }
+.ph-preview-playing .ph-preview-caret { animation-name: ph-preview-caret; }
+.ph-preview-playing .ph-preview-commands { animation-name: ph-preview-commands-focus; }
+.ph-preview-playing .ph-preview-desk { animation-name: ph-preview-desk-focus; }
+.ph-preview-playing .ph-preview-commands-window { animation-name: ph-preview-show-commands; }
+.ph-preview-playing .ph-preview-desk-window { animation-name: ph-preview-show-desk; }
+.ph-preview-playing [data-preview-step="terminal"] { animation-name: ph-preview-say-terminal; }
+.ph-preview-playing [data-preview-step="output"] { animation-name: ph-preview-say-output; }
+.ph-preview-playing [data-preview-step="commands"] { animation-name: ph-preview-show-commands; }
+.ph-preview-playing [data-preview-step="desk"] { animation-name: ph-preview-show-desk; }
+.ph-preview-playing [data-preview-step="checklist"] { animation-name: ph-preview-say-checklist; }
+.ph-preview-playing .ph-preview-progress { animation-name: ph-preview-progress; animation-timing-function: linear; }
+.ph-preview[data-preview-paused] * { animation-play-state: paused; }
+
+@keyframes ph-preview-type {
+  0%, 8% { inline-size: 0; }
+  24%, 100% { inline-size: 6ch; }
+}
+
+@keyframes ph-preview-complete-command {
+  0% { opacity: 0; }
+  27%, 100% { opacity: 1; }
+}
+
+@keyframes ph-preview-caret {
+  0% { opacity: 1; }
+  27%, 100% { opacity: 0; }
+}
+
+@keyframes ph-preview-terminal-focus {
+  0% { box-shadow: inset 0 0 0 2px var(--field-signal); }
+  41%, 100% { box-shadow: none; }
+}
+
+@keyframes ph-preview-checklist-focus {
+  0% { box-shadow: none; }
+  80%, 100% { box-shadow: inset 0 0 0 2px var(--field-rust); }
+}
+
+@keyframes ph-preview-commands-focus {
+  0%, 57%, 100% { box-shadow: none; }
+  41% { box-shadow: inset 0 0 0 1px var(--field-signal); }
+}
+
+@keyframes ph-preview-desk-focus {
+  0%, 80%, 100% { box-shadow: none; }
+  57% { box-shadow: inset 0 0 0 1px var(--field-signal); }
+}
+
+@keyframes ph-preview-say-terminal {
+  0% { opacity: 1; visibility: visible; }
+  27%, 100% { opacity: 0; visibility: hidden; }
+}
+
+@keyframes ph-preview-say-output {
+  0%, 41%, 100% { opacity: 0; visibility: hidden; }
+  27% { opacity: 1; visibility: visible; }
+}
+
+@keyframes ph-preview-show-commands {
+  0%, 57%, 100% { opacity: 0; visibility: hidden; }
+  41% { opacity: 1; visibility: visible; }
+}
+
+@keyframes ph-preview-show-desk {
+  0%, 80%, 100% { opacity: 0; visibility: hidden; }
+  57% { opacity: 1; visibility: visible; }
+}
+
+@keyframes ph-preview-say-checklist {
+  0% { opacity: 0; visibility: hidden; }
+  80%, 100% { opacity: 1; visibility: visible; }
+}
+
+@keyframes ph-preview-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (max-width: 730px) {
+  .ph-intro {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "preview" "legend" "actions";
+    gap: 14px;
+  }
+
+  .ph-intro-copy p { margin-top: 8px; max-width: 44ch; }
+}
+
+@media (max-width: 480px) {
+  .ph-preview {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "console" "bubbles" "checklist" "progress";
+  }
+  .ph-preview-screen { min-height: 108px; }
+  .ph-preview-bubble[data-preview-step="checklist"]::before {
+    inset-block-start: auto;
+    inset-block-end: -6px;
+    border-block-start: 6px solid var(--ph-preview-bubble);
+    border-block-end: 0;
+  }
+  .ph-intro-legend { gap: 7px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ph-preview-playing * { animation: none; }
+  .ph-preview-controls, .ph-preview-progress { display: none; }
+}

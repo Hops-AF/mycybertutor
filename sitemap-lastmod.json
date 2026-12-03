@@ -1,0 +1,486 @@
+{
+  "/": {
+    "lastmod": "2026-12-01",
+    "sha256": "855ef0f03ccfb339f899790e351e8827b2f041e34668d75adea5b78a9b480b15"
+  },
+  "/analytics/": {
+    "lastmod": "2026-12-03",
+    "sha256": "6dc26cef2fc673e39ff027b089301a1b412029b652ed0a6cd2ccd2c2a3738c00"
+  },
+  "/careers/grc-audit-support/": {
+    "lastmod": "2026-12-01",
+    "sha256": "b55bb207ad2c2e88c75048a9863433abd2ebddf983286e74fd6f9bedbb96b81c"
+  },
+  "/careers/identity-access-management/": {
+    "lastmod": "2026-12-01",
+    "sha256": "61b0079a395aeb5f83bdb9626b4a87cb55faf2b52b81b14565fcd9932181860d"
+  },
+  "/careers/soc-analyst/": {
+    "lastmod": "2026-12-01",
+    "sha256": "9dc66196fc0f23386510f83e48260f5ffcf9093716aea386fba695297836d75f"
+  },
+  "/challenges/": {
+    "lastmod": "2026-12-01",
+    "sha256": "4ddecfcc09c3687f4a6bca5941fc2a8c4c45412ecb3c9e1c7249f1cd818b8294"
+  },
+  "/challenges/code-chat/": {
+    "lastmod": "2026-12-01",
+    "sha256": "8fd79825fc0763da4a5b5b0ca6a6bf669f5772b25982511a8cdd7acb80d5155b"
+  },
+  "/challenges/fake-recruiter/": {
+    "lastmod": "2026-12-01",
+    "sha256": "a5830198df191566fc01ed0bca93cbc39ce5bd2696cd4c5f6a12be1d1fb7ce86"
+  },
+  "/challenges/fake-store/": {
+    "lastmod": "2026-12-01",
+    "sha256": "bc0c0c63c32ba26da9da87a04ed40236ad6e6651b8ec253f7ef2bc710a5ec87b"
+  },
+  "/games/": {
+    "lastmod": "2026-12-01",
+    "sha256": "43d0daa72a12694ec14b8214b43fd177e2653713ee76300031aab05dfdd5bf54"
+  },
+  "/games/data-rescue/": {
+    "lastmod": "2026-11-24",
+    "sha256": "b93c2d8a34bdd54ff193566f42cea151a3a500490c3809502f2a6f83e370a25b"
+  },
+  "/games/firewall-lockout/": {
+    "lastmod": "2026-11-28",
+    "sha256": "be659925f9346a4d4f349aa2ab54b5c6624c77c15ca53cc4999c88c2859ed523"
+  },
+  "/games/leaky-bucket/": {
+    "lastmod": "2026-11-29",
+    "sha256": "b86ba099c02b366f32f34a45b2744002a65704f72c439dc72c96786ebf6c2545"
+  },
+  "/games/packet-journey/": {
+    "lastmod": "2026-12-02",
+    "sha256": "c4924699bb09090bdccd4ed25c7926973133ab2063512b7e91c92af233fb8044"
+  },
+  "/games/persistence-hunt/": {
+    "lastmod": "2026-12-02",
+    "sha256": "24fd21e1a2006412e49fc2d4981039de1f91f40c89a632f7fde35645d3c0f975"
+  },
+  "/games/signal-run/": {
+    "lastmod": "2026-11-24",
+    "sha256": "67bc7f441a7a407b4a48952a76d4ec402778199f23237b0f300e092a1693c46d"
+  },
+  "/games/soc-shift/": {
+    "lastmod": "2026-11-24",
+    "sha256": "f3c83792c9eb0c487f6c5c08d00408b3b7da67e0ddd4489a47391b78d3bed0d1"
+  },
+  "/glossary/": {
+    "lastmod": "2026-12-01",
+    "sha256": "1b0f03ec709b9683c85fd26bbd796c2d0a50f98ca691684a6a1728ad1132f7dd"
+  },
+  "/learning-guidelines/": {
+    "lastmod": "2026-11-24",
+    "sha256": "9e4c1023cb410c41ed4b38eba3eda80319121aa0cb744f01ee7c93291527207c"
+  },
+  "/lessons/": {
+    "lastmod": "2026-12-01",
+    "sha256": "040e76b954bf2eab1bf8a9ad86c798424dae78b26abb5c67e4724376ba66d961"
+  },
+  "/lessons/account-map/": {
+    "lastmod": "2026-12-02",
+    "sha256": "137f831e3726d5db16605d1be9a3c8bcab52508f8dea21b468d55048b07f9206"
+  },
+  "/lessons/ai-chat-privacy-and-shared-links/": {
+    "lastmod": "2026-12-01",
+    "sha256": "024564d80ab66984a0739abbba98266521971dea690ba27516582dc1a2ba20e0"
+  },
+  "/lessons/backups-and-restore-tests/": {
+    "lastmod": "2026-12-01",
+    "sha256": "1043bd10facefff4f79a82d1e391445eeb76119269a0bb9c7ada08d079f2ee8d"
+  },
+  "/lessons/browser-extension-permissions/": {
+    "lastmod": "2026-12-01",
+    "sha256": "87d0bbb6c9584313566ea1c6c89f853732ee8ee725bbd55e6cab7f841bc98e66"
+  },
+  "/lessons/browser-to-server-requests/": {
+    "lastmod": "2026-12-01",
+    "sha256": "9aa155b7c0f8ea5e35aebf1336f0f6b80933b18222e21812ce25ca7fee849a62"
+  },
+  "/lessons/building-incident-timelines/": {
+    "lastmod": "2026-12-01",
+    "sha256": "5c994f7fb165156c7aa4ffcbfbc26b6dd88eb249e7ab0df0b7ab7de395be34d5"
+  },
+  "/lessons/caller-id-and-phone-scams/": {
+    "lastmod": "2026-12-01",
+    "sha256": "ddf04790006d136e88251d69b98ce10751e25543b88159f914638084f71d73b2"
+  },
+  "/lessons/cloud-encryption-and-key-access/": {
+    "lastmod": "2026-12-01",
+    "sha256": "cd64e8618110b1af1859d975e2306e4d63634fc27c5e3272cc3b4525bcc711ed"
+  },
+  "/lessons/cloud-shared-responsibility/": {
+    "lastmod": "2026-12-01",
+    "sha256": "cc04b3132731658c649159d6057530067989b3abfca02f247ad1d3c6d1a2c325"
+  },
+  "/lessons/confidentiality-integrity-availability/": {
+    "lastmod": "2026-12-01",
+    "sha256": "5342d5c30c112111fd003f1ef8244f38fa01609845c571286556e6fe1b0b2105"
+  },
+  "/lessons/connected-apps-and-oauth-access/": {
+    "lastmod": "2026-12-01",
+    "sha256": "65186e0e4f69edb9559b109b27a5330a837d76c625568777425d46f4744d6c9a"
+  },
+  "/lessons/cookies-and-sessions/": {
+    "lastmod": "2026-12-01",
+    "sha256": "5bd8c90abe1af3751690e1dbff78dc094da227ddbd49bba57ed3c5820e11164e"
+  },
+  "/lessons/data-breach-and-credit-freeze/": {
+    "lastmod": "2026-12-01",
+    "sha256": "6c383b95fea37be554a9cea6f2c43cc5e73dec95e6f432ecb0627d222b90d515"
+  },
+  "/lessons/digital-signatures-and-trust/": {
+    "lastmod": "2026-12-01",
+    "sha256": "455122756cbd9b7cfcb35fe6c45b207548b048ff31f5e599929a5c1d70c46aca"
+  },
+  "/lessons/email-authentication-spf-dkim-dmarc/": {
+    "lastmod": "2026-12-01",
+    "sha256": "eccb75618906e797185d8af7423c0dcbc7c343f69121fb6f0f43610ebb60925c"
+  },
+  "/lessons/fake-virus-alerts-and-tech-support-scams/": {
+    "lastmod": "2026-12-01",
+    "sha256": "9a3d16ce2fd89a3d79687b79c0beb881fb1303e52c8a6f29cc9c3be33352400e"
+  },
+  "/lessons/files-folders-and-paths/": {
+    "lastmod": "2026-12-01",
+    "sha256": "db6cb13f07c4db61faa5daf92f4bb457497a73802113ea97222c30c4f1a6812f"
+  },
+  "/lessons/finding-clues-in-logs/": {
+    "lastmod": "2026-12-01",
+    "sha256": "39e58798437ebb1c89991beb0c73da4680704983aa1df1986a261c3dba5f8f72"
+  },
+  "/lessons/first-terminal-commands/": {
+    "lastmod": "2026-12-01",
+    "sha256": "a473ab60eab3d58dca443aadbe5cf9d30de97031915660b2010ddf313904fbca"
+  },
+  "/lessons/gift-card-tampering-and-safe-purchases/": {
+    "lastmod": "2026-12-01",
+    "sha256": "0bf26d6d41c05922978266f4102c40b28d79d10880b442b310a389503336d257"
+  },
+  "/lessons/grc-audit-support-1/": {
+    "lastmod": "2026-12-01",
+    "sha256": "b87460060cda131b813e03dffe18887dfe00bc93ad4f431c479721ecb5b38296"
+  },
+  "/lessons/grc-audit-support-2/": {
+    "lastmod": "2026-12-01",
+    "sha256": "60f174ddd0cf471fd0629ec1142283e5043dd61fb3c23e67cb1b42637a89fe25"
+  },
+  "/lessons/grc-audit-support-3/": {
+    "lastmod": "2026-12-01",
+    "sha256": "6e874502827fca58e6e344cea6a1fa3d952cfdc6a4d5e7e7d9f94eb4bb78f232"
+  },
+  "/lessons/grc-audit-support-4/": {
+    "lastmod": "2026-12-01",
+    "sha256": "0192ea8fdcab7cb4f318cf5a2b9b9e38f033887ae57155b4adbb7ce7bfbba1d5"
+  },
+  "/lessons/grc-audit-support-5/": {
+    "lastmod": "2026-12-01",
+    "sha256": "41ce1f18ff4454455cc6697377b423454cf0d7de61693110c5f4665d71461af2"
+  },
+  "/lessons/grc-audit-support-6/": {
+    "lastmod": "2026-12-01",
+    "sha256": "261b928a2a0679ff7efcd0d271b7cc98e12227c352164640cfcff38138ba8ecd"
+  },
+  "/lessons/grc-audit-support-7/": {
+    "lastmod": "2026-12-01",
+    "sha256": "1c47bfaa60fa302dab2502e163de3ca6ee4ec4feed5be2b4b601debfa661cc16"
+  },
+  "/lessons/grc-audit-support-8/": {
+    "lastmod": "2026-12-01",
+    "sha256": "435749d02613c3b4d41e5ac6f8c2801258edba5986d1801c4cda82bdae47f220"
+  },
+  "/lessons/hashing-versus-encryption/": {
+    "lastmod": "2026-12-01",
+    "sha256": "9f78552e4353f01d33e5b66a3be5464ec5cce173a42b9fc8e626317040df6943"
+  },
+  "/lessons/how-dns-works/": {
+    "lastmod": "2026-12-01",
+    "sha256": "a8a90134b939540cb1c42635add92fe5df7c26b61f1116b7fb65a5a14aef2774"
+  },
+  "/lessons/https-and-tls/": {
+    "lastmod": "2026-12-01",
+    "sha256": "b242f71a06e635b0b42b757ccb8da8aa78d4001f38138c7cc79cfc5d5149490c"
+  },
+  "/lessons/identity-access-management-1/": {
+    "lastmod": "2026-12-01",
+    "sha256": "026ff27990e26c5ce4c00cdb3d1ac2c5bc99c6827dab6f28d9dba7c5fa95c963"
+  },
+  "/lessons/identity-access-management-2/": {
+    "lastmod": "2026-12-01",
+    "sha256": "838692b59e4096aaf81934160377d67ccfb9d445017f0585198a6d4271f4983c"
+  },
+  "/lessons/identity-access-management-3/": {
+    "lastmod": "2026-12-01",
+    "sha256": "230ffd418ae2bf9be8a94e99577cc71135cd0127448927415a64d3169141d892"
+  },
+  "/lessons/identity-access-management-4/": {
+    "lastmod": "2026-12-01",
+    "sha256": "42ab7ff7b8ff7ecdbc287ca00f55b23546dc26c185564d2eb7997c872c7ea0ba"
+  },
+  "/lessons/identity-access-management-5/": {
+    "lastmod": "2026-12-01",
+    "sha256": "55b85a3b716da30eeae7df571aa5e197ec494524b5435ec767f0db77225ebecb"
+  },
+  "/lessons/identity-access-management-6/": {
+    "lastmod": "2026-12-01",
+    "sha256": "f4da1fab40a1b443269fef23972e029e30579b6cbbfd1f78a21787b3f3910f36"
+  },
+  "/lessons/identity-access-management-7/": {
+    "lastmod": "2026-12-01",
+    "sha256": "975c016e2e068bed433738807bb7e8f5f7a069f89f0070d4367b8fccd1a55363"
+  },
+  "/lessons/identity-access-management-8/": {
+    "lastmod": "2026-12-01",
+    "sha256": "2e257806b024d13c7d64363419572c129520cf738aee1e833173b1967a2d631f"
+  },
+  "/lessons/impostor-scams-and-login-codes/": {
+    "lastmod": "2026-12-01",
+    "sha256": "107e2434d59b66dd51cd3dddf3800b79d008da7896c71e9b3113b044d817cc0e"
+  },
+  "/lessons/incident-response-basics/": {
+    "lastmod": "2026-12-01",
+    "sha256": "977b47fb4520983cf5cc1f137065ad6b03cd5a3a3342ff4794ea80db9aab13e5"
+  },
+  "/lessons/investigating-outbound-traffic/": {
+    "lastmod": "2026-12-01",
+    "sha256": "461b67fd2bf719ffb3aa00378c6d57e70271add940bb4102f670231b9cc70b03"
+  },
+  "/lessons/investigating-process-trees/": {
+    "lastmod": "2026-12-01",
+    "sha256": "a75873bbc6bf47e7f9df441940aac743bc29bea6d0d4268dce92cfd4a44b2fda"
+  },
+  "/lessons/investigating-threat-indicators/": {
+    "lastmod": "2026-12-01",
+    "sha256": "33a33c4304310e6b5a883f61a4b8b4e394f03d38954d6515a52acb13c9e1efe3"
+  },
+  "/lessons/least-privilege-access/": {
+    "lastmod": "2026-12-01",
+    "sha256": "523112b95f843721a3029f101751d1f6083a3eae72f02b918008f33b7ee9430e"
+  },
+  "/lessons/location-privacy-and-run-maps/": {
+    "lastmod": "2026-12-01",
+    "sha256": "07ee94625ff07a6a992146770c51d5023dfcfa2a575339b0ad1f7c74ee365948"
+  },
+  "/lessons/managing-security-exceptions/": {
+    "lastmod": "2026-12-01",
+    "sha256": "8395a4d7ddf2d53badc3463d5944753cec79cad083ea9c7bd989bb1b6669ed29"
+  },
+  "/lessons/network-segmentation/": {
+    "lastmod": "2026-12-01",
+    "sha256": "106d2c360d3cba6f96d615fc17e95afff2ef357315f74a3e2e9f881bb00fd832"
+  },
+  "/lessons/operating-system-foundations/": {
+    "lastmod": "2026-12-01",
+    "sha256": "c3f38e23ec298814d2b97b0c13544dbf3cee93981a7727b5d1fb7ca8d3d0cea7"
+  },
+  "/lessons/passkeys-and-phishing-resistance/": {
+    "lastmod": "2026-12-01",
+    "sha256": "0c06a86284c807e65042bda59658cf0d0434e8504dca3b847653f852f142ac40"
+  },
+  "/lessons/passwords-and-multifactor-authentication/": {
+    "lastmod": "2026-12-01",
+    "sha256": "4ba5008bf5175bf0d9d306411c27d71d20d54cb83ac5c38c88484aef877008c4"
+  },
+  "/lessons/phone-app-permissions-and-privacy/": {
+    "lastmod": "2026-12-01",
+    "sha256": "7b2fe780d1c812cce65d5844595ceed19721971c02487d6333214da2e57cfb9b"
+  },
+  "/lessons/prioritizing-vulnerabilities/": {
+    "lastmod": "2026-12-01",
+    "sha256": "444a8bf05bcbc01b4377c21a9037ad48f48b26719c97ad8c6a87871d4a18fa23"
+  },
+  "/lessons/private-cloud-storage/": {
+    "lastmod": "2026-12-01",
+    "sha256": "d3c22c7396da4866ec20613019caa4db7e2b4060ee1796dc7ca7ba4427abef3b"
+  },
+  "/lessons/processes-and-services/": {
+    "lastmod": "2026-12-01",
+    "sha256": "10b2760fece36e2fbad00106fe49a34c5c6b7d613ed6913d1b4cc9dffa714e71"
+  },
+  "/lessons/protecting-api-keys-and-secrets/": {
+    "lastmod": "2026-12-01",
+    "sha256": "b69e7284369b9f0d3c05b7ac27a334da04afefc2bfd36371f170064e3f8d472c"
+  },
+  "/lessons/protecting-recovery-codes/": {
+    "lastmod": "2026-12-01",
+    "sha256": "29d0cd33598ebe0225dcec52a9497a0e17b7b8757e30a74cad1148e1c853374a"
+  },
+  "/lessons/public-charging-safety/": {
+    "lastmod": "2026-12-01",
+    "sha256": "f3b25184de5adff6d65955e758ed31378038a2d7674f3ef8125d58a466e402b1"
+  },
+  "/lessons/reading-security-logs/": {
+    "lastmod": "2026-12-01",
+    "sha256": "f1b58550c62c540c7c77f6423d32e98cddcf479260c2c7c69877260e63644e83"
+  },
+  "/lessons/recognize-and-avoid-phishing/": {
+    "lastmod": "2026-12-01",
+    "sha256": "a0c6de634fe33bc7e45576ad870412416e34e6f51c610e39ff9ef7074aa574f4"
+  },
+  "/lessons/recover-business-email/": {
+    "lastmod": "2026-12-01",
+    "sha256": "66288e30ff60a561c025c76fdd472991c13ff969e515a8b15d93c446de9c2f0f"
+  },
+  "/lessons/responding-to-mfa-fatigue/": {
+    "lastmod": "2026-12-01",
+    "sha256": "504e9b37b9392ebdd1f109572656c721db6704f08756b61ae36e8e513c6f07c0"
+  },
+  "/lessons/safer-file-sharing/": {
+    "lastmod": "2026-12-01",
+    "sha256": "db3f62b970fa6baf6d43d0e4d8fe4f3333121a05ece5fe94749afc8cbd341130"
+  },
+  "/lessons/secure-home-wifi-and-routers/": {
+    "lastmod": "2026-12-01",
+    "sha256": "b01ac18054bee905fff1342c5ca51537e165f48292bd1777fd99d1f0c95d662f"
+  },
+  "/lessons/security-alert-triage/": {
+    "lastmod": "2026-12-01",
+    "sha256": "a3d6ca3f41bddfe4d259208d5b1e0de031f0960b7df9e33303638289f0e6975d"
+  },
+  "/lessons/server-side-authorization/": {
+    "lastmod": "2026-12-01",
+    "sha256": "019867ddf729a8a0bb0170b558d7bbec7b597326e26b418b9402acd9c514cf2c"
+  },
+  "/lessons/sign-out-lost-devices/": {
+    "lastmod": "2026-12-01",
+    "sha256": "3944843eed021fe4ee8b5c36421e2d1e273affa662845d8f362f0a01fea1ac8b"
+  },
+  "/lessons/sim-swap-and-number-locks/": {
+    "lastmod": "2026-12-01",
+    "sha256": "b54bd4cb859ae9b903146a39d28d17db58863c1784cdb9e7ddfb99cf3fe35bbc"
+  },
+  "/lessons/soc-analyst-1/": {
+    "lastmod": "2026-12-01",
+    "sha256": "07103600ff439393a3fb1f5acdb11f672bde39536872a0cf3e03bd24489ccc32"
+  },
+  "/lessons/soc-analyst-2/": {
+    "lastmod": "2026-12-01",
+    "sha256": "0ca2da7a43038155e2e8fe71c37f1931ab6f82540d1607bcf028373d76998e12"
+  },
+  "/lessons/soc-analyst-3/": {
+    "lastmod": "2026-12-01",
+    "sha256": "864edf79cc922bf4b19ed6ca463dd534a4bd8eedbfb92b20f52b0971df2283fe"
+  },
+  "/lessons/soc-analyst-4/": {
+    "lastmod": "2026-12-01",
+    "sha256": "2899535edb2850eccb5e617f2004679ed5ff6d636889694a3c09019cee2a5eae"
+  },
+  "/lessons/soc-analyst-5/": {
+    "lastmod": "2026-12-01",
+    "sha256": "f31c8a11e92e26f0bcffa17f8f32d0d8751ecaf4e585aa2f93f5a0b28dc27b30"
+  },
+  "/lessons/soc-analyst-6/": {
+    "lastmod": "2026-12-01",
+    "sha256": "eaf0fc41a710027e08761da5a5fbe243f9636873ff27b4e89d9e250fb4a2a633"
+  },
+  "/lessons/soc-analyst-7/": {
+    "lastmod": "2026-12-01",
+    "sha256": "89fe2621f8d6f384cd40dcdc1540fb778cc1de93247de24c6dc498bf74ce08b6"
+  },
+  "/lessons/soc-analyst-8/": {
+    "lastmod": "2026-12-01",
+    "sha256": "e7669f88d9412bc4e5f4969479dac754f7ea8c59d68a8cd5932ea62548fb3580"
+  },
+  "/lessons/social-security-cola-scams/": {
+    "lastmod": "2026-12-01",
+    "sha256": "566eb0895a3c82857e3994b484eab2b30ec8159d8858e01f14f2bf6c3816e69e"
+  },
+  "/lessons/software-security-updates/": {
+    "lastmod": "2026-12-01",
+    "sha256": "77ffe36840ca09c3f7d3f850d557afff35ae37cfd640c7ed355f27d1e4b7ad67"
+  },
+  "/lessons/tcp-connections-and-reliability/": {
+    "lastmod": "2026-12-01",
+    "sha256": "ddcf37bb6852ffc422d9d9c411ee27a282a636832617e4dc4f2998731b3793bf"
+  },
+  "/lessons/tech-warning-signs-2/": {
+    "lastmod": "2026-12-01",
+    "sha256": "12dc0a68210d576de64c3245eaa151c79d1b251d3ba71dfa9e26bfa27e81fede"
+  },
+  "/lessons/tech-warning-signs-3/": {
+    "lastmod": "2026-12-01",
+    "sha256": "8d3bbbc39679e539f440678409bc36054f34ab31ed2a785419cdc4fe0383a97f"
+  },
+  "/lessons/tech-warning-signs/": {
+    "lastmod": "2026-12-01",
+    "sha256": "8057517c5442784969a67d8a7346937507021bda30580ceca998993538cb231c"
+  },
+  "/lessons/testing-security-controls/": {
+    "lastmod": "2026-12-01",
+    "sha256": "c17eaf7a0f85c2c37c7de8178ce9b25139c2b43a3935767c33e10fb0797044d1"
+  },
+  "/lessons/ticket-shopping-and-payment-scams/": {
+    "lastmod": "2026-12-01",
+    "sha256": "06a65457f12a9f7d6907006ba21a76c11f14d0eb362d3da7ef4d1a340c8dfe68"
+  },
+  "/lessons/understanding-firewall-rules/": {
+    "lastmod": "2026-12-01",
+    "sha256": "8a1852256b171d0f0f1d71990b7ebda435970e6547b692d5aef6d72edd306bc0"
+  },
+  "/lessons/understanding-single-sign-on/": {
+    "lastmod": "2026-12-01",
+    "sha256": "5e56af096a1ce262e71cd4ae954d8ab8bf6a091244e74e5bb2fe54933db08083"
+  },
+  "/lessons/understanding-web-apis/": {
+    "lastmod": "2026-12-01",
+    "sha256": "381362ec9a13d79cda5ef065c949760a95cfcdbe01c52052dd1082565a53820a"
+  },
+  "/lessons/untrusted-input-and-safe-output/": {
+    "lastmod": "2026-12-01",
+    "sha256": "c33a90690102c3e7a2de98b0e1d214024a0a573eb194b26a994d3137ade11a03"
+  },
+  "/lessons/urls-headers-and-status-codes/": {
+    "lastmod": "2026-12-01",
+    "sha256": "4952deda8b06a5371fcceaad21789d068d1b32c6dffe3917076e2afc6bad8f3d"
+  },
+  "/lessons/users-groups-and-permissions/": {
+    "lastmod": "2026-12-01",
+    "sha256": "f4f3de46692534b9ce03fd3f2b6b9218b2bd659ff3058c99d38bba9a15d1b797"
+  },
+  "/lessons/verify-invoice-changes/": {
+    "lastmod": "2026-12-01",
+    "sha256": "2a4edf07389ce3c93b6c591e8d54db77be6a924a2328325a1bd8a98713169e43"
+  },
+  "/lessons/vpn-tunnels-and-limits/": {
+    "lastmod": "2026-12-01",
+    "sha256": "940ca30ccfb0085df883dc689f79ca26baee097374e64038bc4477f7a1203c7e"
+  },
+  "/lessons/workload-identities/": {
+    "lastmod": "2026-12-01",
+    "sha256": "371284c85c3ce474d2dcafec47130c1bae7c8c462d45a06a26c95664f83e8e6e"
+  },
+  "/lessons/wrong-number-and-investment-scams/": {
+    "lastmod": "2026-12-01",
+    "sha256": "be561716fbf288c08dcca1dece4cd6b7945efb5a945becb0b212214317d82590"
+  },
+  "/paths/cloud/": {
+    "lastmod": "2026-12-01",
+    "sha256": "5a6f9431c54a7ad9c7d6ffc46b9784036f25966c7db8b255297dd943644fd29d"
+  },
+  "/paths/essentials/": {
+    "lastmod": "2026-12-01",
+    "sha256": "04507ed0e5e1bf8e1b477087bf78c85f9144bb352383ca2f4572bd9e8fb75272"
+  },
+  "/paths/networks/": {
+    "lastmod": "2026-12-01",
+    "sha256": "0f8a77bce3ccb25a42cf13130392eacccf281c87295a349e2fc232eb9b7d9af4"
+  },
+  "/practice/suspicious-inbox/": {
+    "lastmod": "2026-12-01",
+    "sha256": "d875dfcb2a5d54c963596e5968d4edd598a90fe03389b9b5792f54a0f6823c83"
+  },
+  "/privacy/": {
+    "lastmod": "2026-12-03",
+    "sha256": "41a1ac9de4ce535b1626ffc67801676fc52c0186c31fba72009f32cbc1c0bb03"
+  },
+  "/shorts/": {
+    "lastmod": "2026-12-01",
+    "sha256": "2c40953c08efaaaa5eb45f895a4f7cd53903d74c2bf3e12a3f809ba97235580f"
+  },
+  "/sources/": {
+    "lastmod": "2026-11-29",
+    "sha256": "9767798daeeaa4605f9a41f07e6decbb2c2b51e194d8b0e0f2c7541cbd461785"
+  }
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html data-field-surface="activity" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sam’s Data Rescue · Level 2 | MyCyberTutor</title>
+  <meta name="description" content="Play as Sam in level two of MyCyberTutor’s free cyber adventure. Ride moving lifts, recover protected backups, and test the restore.">
+  <meta name="theme-color" content="#101e26">
+  <link rel="canonical" href="https://mycybertutor.com/games/data-rescue/">
+  <meta property="og:title" content="Sam’s Data Rescue · Level 2 | MyCyberTutor">
+  <meta property="og:description" content="Sam takes the lead. A new route, moving lifts, and a mission to bring the data home.">
+  <meta property="og:url" content="https://mycybertutor.com/games/data-rescue/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://mycybertutor.com/assets/social-card.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/signal-run.css?v=d4ebddbe5d56">
+  <script src="/assets/content.js?v=c143c4aa4198" defer></script>
+  <script src="/assets/analytics-config.js?v=9dadc4ed696e" defer></script>
+  <script src="/assets/analytics.js?v=919478386f23" defer></script>
+  <script src="/assets/signal-run-core.js?v=72fabfc25db7" defer></script>
+  <script src="/assets/data-rescue-core.js?v=5d4d684adbc7" defer></script>
+  <script src="/assets/signal-run.js?v=b7545a012a74" defer></script>
+<!-- FIELD_GUIDE_START -->
+  <link rel="stylesheet" href="/assets/field-theme.css?v=284294bd7bc4">
+  <link rel="stylesheet" href="/assets/field-activities.css?v=389ddf52d7f5">
+<!-- FIELD_GUIDE_END -->
+</head>
+<body class="field-activity field-arcade data-rescue">
+  <a class="skip" href="#game">Skip to game</a>
+  <header class="game-header">
+    <a class="brand site-brand" href="/" aria-label="MyCyberTutor home"><span class="brand-mark"><img src="/assets/home/ct-mark-34w-v1.webp" srcset="/assets/home/ct-mark-34w-v1.webp 34w, /assets/home/ct-mark-68w-v1.webp 68w, /assets/home/ct-mark-102w-v1.webp 102w" sizes="(max-width: 520px) 27px, 33px" width="34" height="26" alt="MyCyberTutor's interlocking C and T monogram"></span><span>mycybertutor<span class="brand-dot">.</span></span></a>
+    <a class="back-link" href="/practice/suspicious-inbox/">Back to learning</a>
+  </header>
+  <main>
+    <div class="game-heading"><div><p class="eyebrow">SAM’S CYBER ADVENTURE · LEVEL 02</p><h1>Data Rescue<span>.</span></h1></div><span class="level-tag">Bring the data home</span></div>
+    <nav class="level-nav" aria-label="Choose an adventure"><a href="/games/signal-run/">01 <span>Leo · Signal Run</span></a><a href="/games/data-rescue/" aria-current="page">02 <span>Sam · Data Rescue</span></a></nav>
+    <section class="arcade" id="game" aria-label="Sam’s Data Rescue game">
+      <div class="game-toolbar"><ol class="systems" aria-label="Recovery steps completed"><li id="system-contain"><span>01</span> Contain</li><li id="system-recover"><span>02</span> Recover</li><li id="system-verify"><span>03</span> Verify</li></ol><div class="toolbar-actions"><button id="sound" aria-pressed="false">Sound off</button><button id="pause" disabled>Pause</button></div></div>
+      <div class="stage" id="stage">
+        <canvas id="world" width="960" height="540" tabindex="0" aria-label="Data Rescue play area" aria-describedby="keyboard-help objective">Your browser needs Canvas to play. The same cyber concepts are available in the lessons below.</canvas>
+        <div class="game-overlay" id="overlay"><div class="overlay-panel"><p class="eyebrow">NEW MISSION. SAM’S TURN.</p><h2 id="overlay-title" tabindex="-1">The signal is back.<br>The data needs you.</h2><p id="overlay-description">An incident hit the archive. Help Sam contain it, ride the lifts, and recover a backup that actually works.</p><div id="overlay-extra"><label class="assist"><input type="checkbox" id="assist"> Relaxed play <span>Slower hazards. Extra protection.</span></label></div><button class="primary" id="start">Play as Sam</button><p class="play-note">Keyboard or touch · Play either level first</p></div></div>
+        <div class="mini-hud" id="mini-hud" hidden><span id="health" aria-label="Shield strength"></span><span id="shards">0/3 backup pieces · 0 sparks</span></div>
+      </div>
+      <div class="mission-strip"><span class="mission-label" id="district">YOUR MISSION</span><p id="objective" aria-live="polite">Contain the incident. Recover a protected copy. Test the restore.</p></div>
+      <div class="control-bar"><div class="movement-controls"><button class="control move" data-hold="left" aria-label="Move left">◀</button><button class="control move" data-hold="right" aria-label="Move right">▶</button></div><p id="keyboard-help"><kbd>A</kbd> <kbd>D</kbd> move <span>·</span> <kbd>Space</kbd> jump <span>·</span> <kbd>E</kbd> interact <span>·</span> <kbd>Esc</kbd> pause</p><div class="action-controls"><button class="control interact" id="interact" aria-label="Inspect or use nearby terminal">Inspect <kbd>E</kbd></button><button class="control jump" data-hold="jump">Jump <kbd>Space</kbd></button></div></div>
+      <p class="game-notice" id="notice" role="status">Take your time. There is no countdown.</p>
+    </section>
+    <section class="after-game" id="debrief" hidden aria-labelledby="debrief-title"><p class="eyebrow">RECOVERY IS MORE THAN A COPY</p><h2 id="debrief-title">Sam brought it home.</h2><p id="save-status"></p><div class="lesson-links"><a href="/lessons/incident-response-basics/"><span>01 · CONTAIN</span><strong>Respond with a plan</strong><p>Coordinate the response and contain affected systems before recovery.</p></a><a href="/lessons/backups-and-restore-tests/"><span>02 · RECOVER</span><strong>Protect your recovery copy</strong><p>A synchronized copy can mirror damage. Keep a separate, protected backup.</p></a><a href="/lessons/testing-security-controls/"><span>03 · VERIFY</span><strong>Test the recovery control</strong><p>Define a passing result for a sample restore, then check the evidence.</p></a></div><a class="level-next" href="/games/signal-run/">Revisit level 01 with Leo →</a></section>
+    <details class="how-to"><summary>Controls, accessibility, and the cyber connection</summary><div><p>Move with the left/right arrows or A/D. Jump with Space, W, or the up arrow. Hold Jump for repeat jumps. Press E near a console to inspect, use, or test. On touchscreens, hold a direction and Jump together.</p><p>Isolate the affected zone. Find three backup pieces on the upper platforms, then use the protected-backup station. The amber platforms move: wait for one to come down, jump aboard, and release Jump to ride it. In the recovery area, use both upper test consoles to bring the final bridge online.</p><p>Falling returns Sam to a checkpoint. Collected pieces and completed steps stay with you for this run. Retry as often as you like. Relaxed play slows hazards and adds protection. Pause whenever you need. Reduced-motion preferences turn off background drift and decorative effects; lifts still move because they are part of the route.</p><p>This platformer uses timing and visual navigation. The <a href="/lessons/backups-and-restore-tests/">text-based backup lesson</a> offers another way to learn. These are fictional game metaphors, not a complete incident-response procedure. Real recovery involves your response plan, evidence preservation, clean systems, and coordinated testing.</p><p>The learning concepts follow the <a href="https://www.cisa.gov/stopransomware/ransomware-guide" target="_blank" rel="noopener noreferrer">CISA #StopRansomware Guide</a>.</p></div></details>
+    <noscript><p class="no-script">Enable JavaScript to play Data Rescue. You can still <a href="/lessons/">read the cyber lessons</a>.</p></noscript>
+  </main>
+  <footer class="site-footer"><p>© 2026 MyCyberTutor · <a href="https://hiser.digital/">Made by Nicholas Hiser</a> · Free to play. Room to learn.</p><a href="/practice/suspicious-inbox/">Explore the practice lab</a><details><summary>Game progress on this device</summary><p>Only started/completed game status joins your learning progress in this browser. Runs and checkpoints reset when you leave. Use My progress on the home page to export or remove your learning record. Optional analytics count game starts, completions, and lesson visits, without recording controls or individual decisions.</p></details><p class="footer-resources"><a class="footer-resource-link" href="/sources/">Content &amp; sources</a> · <a class="footer-resource-link" href="/privacy/">Privacy &amp; local data</a> · <a class="footer-resource-link" href="/analytics/">Analytics &amp; opt-out</a> · <a class="footer-resource-link" href="/learning-guidelines/">Learning guidelines</a></p></footer>
+</body>
+</html>

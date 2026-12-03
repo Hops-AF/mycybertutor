@@ -1,0 +1,64 @@
+<!doctype html>
+<html data-field-surface="activity" lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Packet Journey: Follow a Request | MyCyberTutor</title>
+  <meta name="description" content="Follow a website request through an interactive 3D network. Explore DNS, HTTPS and firewalls, then repair five network problems. A free ten-minute beginner activity.">
+  <link rel="canonical" href="https://mycybertutor.com/games/packet-journey/">
+  <meta property="og:title" content="Packet Journey: Follow a Request | MyCyberTutor"><meta property="og:description" content="One click. A whole conversation. Follow the packet, inspect the network, and get the page home.">
+  <meta property="og:type" content="website"><meta property="og:url" content="https://mycybertutor.com/games/packet-journey/"><meta property="og:image" content="https://mycybertutor.com/assets/social-card.png">
+  <meta name="theme-color" content="#f2ead9"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/packet-journey.css?v=df688371036a">
+  <script src="/assets/content.js?v=c143c4aa4198" defer></script><script src="/assets/analytics-config.js?v=9dadc4ed696e" defer></script><script src="/assets/analytics.js?v=919478386f23" defer></script>
+<!-- FIELD_GUIDE_START -->
+  <link rel="stylesheet" href="/assets/field-theme.css?v=284294bd7bc4">
+  <link rel="stylesheet" href="/assets/field-activities.css?v=389ddf52d7f5">
+<!-- FIELD_GUIDE_END -->
+</head>
+<body class="field-activity field-packet">
+  <a class="skip" href="#main">Skip to Packet Journey</a>
+  <header class="site-head"><a class="brand site-brand" href="/" aria-label="MyCyberTutor home"><span class="brand-mark"><img src="/assets/home/ct-mark-34w-v1.webp" srcset="/assets/home/ct-mark-34w-v1.webp 34w, /assets/home/ct-mark-68w-v1.webp 68w, /assets/home/ct-mark-102w-v1.webp 102w" sizes="(max-width: 520px) 27px, 33px" width="34" height="26" alt="MyCyberTutor's interlocking C and T monogram"></span><span>mycybertutor<span class="brand-dot">.</span></span></a><nav aria-label="Site"><a href="/games/">All games</a><a href="/#progress">My progress</a></nav></header>
+  <main id="main">
+    <div class="intro"><div><h1>Packet Journey<span>.</span></h1><p>Follow a working request, then repair five network problems.</p></div><span class="duration">10 MINUTES<span>Beginner · No account needed</span></span></div>
+    <noscript><p class="static-intro">The simulator needs JavaScript. In the diagram below, the laptop asks a DNS resolver for the website’s address, then connects through the router to the website. Read <a href="/lessons/how-dns-works/">How DNS works</a>, <a href="/lessons/https-and-tls/">HTTPS and TLS</a>, or <a href="/lessons/understanding-firewall-rules/">Understanding firewall rules</a> to follow the same ideas.</p></noscript>
+    <div class="activity-bar"><nav class="stages" aria-label="Activity stages"><button data-mode="learn" aria-current="step"><span>01</span> Learn</button><button data-mode="try"><span>02</span> Try</button><button data-mode="recap" disabled><span>03</span> Recap</button></nav><p id="save-status">Progress stays in this browser</p></div>
+    <div class="workspace">
+      <aside class="desk" aria-label="Journey controls"><div id="lesson-panel"></div><section id="inspector" class="inspector" aria-labelledby="inspector-title"></section><div class="leo-tip"><div id="leo" aria-hidden="true"></div><div><p class="eyebrow">A TIP FROM LEO</p><p id="leo-tip">You don’t need to memorize the acronyms. Follow what each part does.</p></div></div></aside>
+      <section class="network-panel" aria-labelledby="network-title">
+        <div class="network-head"><h2 id="network-title">Field Notes network</h2><span class="simulation-dot">Simulation</span></div>
+        <div class="address"><span aria-hidden="true">↗</span><span>https://<strong>fieldnotes.example</strong></span><span id="request-status">Ready</span></div>
+        <div id="network-scene" class="network-scene" role="group" aria-label="Map of the laptop, router, internet, DNS resolver, and website.">
+          <div class="map-labels" aria-hidden="true"></div>
+          <div id="flat-map" class="flat-map"><svg viewBox="0 0 760 360" aria-hidden="true"><defs><pattern id="map-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d6dfd0"/></pattern></defs><rect width="760" height="360" fill="url(#map-dots)"/><g fill="none" stroke="#8cae9d" stroke-width="4"><path id="flat-link" d="M100 225H275L440 225H645"/><path d="M440 225V90H360"/></g><g class="flat-device" data-flat="laptop"><rect x="48" y="178" width="104" height="82" rx="14"/><text x="100" y="211">LAPTOP</text><text x="100" y="238" class="flat-icon">▱</text></g><g class="flat-device" data-flat="router"><rect x="222" y="178" width="106" height="82" rx="14"/><text x="275" y="211">ROUTER</text><text x="275" y="238" class="flat-icon">⇄</text></g><g class="flat-device" data-flat="internet"><circle cx="440" cy="225" r="48"/><text x="440" y="221">INTERNET</text><text x="440" y="243" class="flat-icon">◎</text></g><g class="flat-device" data-flat="website"><rect x="590" y="178" width="110" height="82" rx="14"/><text x="645" y="211">WEBSITE</text><text x="645" y="238" class="flat-icon">▤</text></g><g class="flat-device" data-flat="dns"><rect x="260" y="48" width="108" height="80" rx="14"/><text x="314" y="81">DNS</text><text x="314" y="108" class="flat-icon">⌕</text></g></svg></div>
+        </div>
+        <div class="scene-tools"><p><span class="packet-key"></span> Request path</p><div><button id="motion-toggle" aria-pressed="false">Pause motion</button><button id="view-toggle" aria-pressed="false">Diagram view</button></div></div>
+        <div class="device-nav" aria-label="Inspect a network device"><button data-node="laptop"><span>01</span>Your laptop</button><button data-node="router"><span>02</span>Router + firewall</button><button data-node="internet"><span>03</span>Internet</button><button data-node="dns"><span>04</span>DNS resolver</button><button data-node="website"><span>05</span>Website</button></div>
+        <section class="trace-panel" aria-label="Request trace">
+          <details id="trace-disclosure">
+            <summary><span id="trace-title">Request trace</span><span id="trace-count">Waiting for a request</span></summary>
+            <div id="trace"><p class="trace-empty">Send a request to see how far it travels.</p></div>
+          </details>
+          <div id="mobile-next" class="mobile-next"></div>
+        </section>
+      </section>
+    </div>
+    <section id="recap-panel" class="recap-panel" hidden></section>
+    <details class="network-problems">
+      <summary id="network-problems">Five network problems to solve</summary>
+      <ol>
+        <li>Leo’s laptop can’t reach the router.</li>
+        <li>The website’s address is known, but the secure connection stops at the firewall.</li>
+        <li>The laptop reaches its gateway, but a DNS lookup gets no answer.</li>
+        <li>Public sites load over a VPN, but the private team portal won’t open.</li>
+        <li>The work VPN connects and the portal’s name resolves. The page still won’t load.</li>
+      </ol>
+    </details>
+    <details class="model-notes"><summary>What this model simplifies + original sources</summary><p>This is a fictional network. It never scans or sends requests to real targets. Addresses are examples, and the glowing parcel represents a flow of many packets. We show a fresh DNS lookup and HTTPS over TCP, with a valid certificate and a stateful firewall. DNS and the public control website have existing allow rules; resolver configuration can still fail. In the advanced cases, the Internet icon represents the public path to a work VPN gateway. The private portal is behind that gateway. The model assumes approved credentials and successful VPN authentication. Real networks also use caches, many intermediate routers, address translation, retransmissions, and other transports such as HTTP/3 over QUIC.</p><p>The practice firewall is deliberately restrictive so you can see how one scoped rule works; this is not a recommendation to manually configure every website on a home router.</p><p><a href="?view=diagram">Open the lightweight diagram version</a> (no 3D graphics needed).</p><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/46/r2/final">NIST: Remote access and VPN security</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work">MDN: How the Internet works</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security">MDN: Transport Layer Security</a></li><li><a href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml?search=https">IANA: HTTPS and port 443</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/41/r1/final">NIST: Firewalls and firewall policy</a></li></ul></details>
+  </main>
+  <p class="sr-only" id="announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+  <footer class="site-footer">
+<div class="site-footer-brand"><a class="brand site-brand" href="/" aria-label="MyCyberTutor home"><span class="brand-mark"><img src="/assets/home/ct-mark-34w-v1.webp" srcset="/assets/home/ct-mark-34w-v1.webp 34w, /assets/home/ct-mark-68w-v1.webp 68w, /assets/home/ct-mark-102w-v1.webp 102w" sizes="(max-width: 520px) 27px, 33px" width="34" height="26" loading="lazy" decoding="async" alt="MyCyberTutor's interlocking C and T monogram"></span><span>mycybertutor<span class="brand-dot">.</span></span></a></div><p>© 2026 MyCyberTutor · <a href="https://hiser.digital/">Made by Nicholas Hiser</a></p><div><button id="restart">Restart this journey</button><a href="/#progress">View saved progress</a><a class="footer-resource-link" href="/analytics/">Analytics &amp; opt-out</a></div><p class="footer-resources"><a class="footer-resource-link" href="/sources/">Content &amp; sources</a> · <a class="footer-resource-link" href="/privacy/">Privacy &amp; local data</a> · <a class="footer-resource-link" href="/learning-guidelines/">Learning guidelines</a></p></footer>
+  <dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Start a fresh journey?</h2><p>This resets this activity’s checkpoints. Your completed activity credit and other lesson progress stay saved.</p><form method="dialog"><button value="cancel" autofocus>Keep my place</button><button value="restart" class="primary">Restart journey</button></form></dialog>
+  <script src="/hero/characters/cast_art.js"></script><script src="/hero/characters/leo.js"></script><script type="module" src="/assets/packet-journey.mjs?v=de377e04bff7"></script>
+</body>
+</html>

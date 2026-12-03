@@ -1,0 +1,65 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {readFileSync}=require('node:fs');
+const {join}=require('node:path');
+const {CASES,MESSAGE,connectionResult,createTlsDemo}=require('../dist/assets/visual-tls.js');
+const result=id=>connectionResult(CASES.find(c=>c.id===id));
+test('HTTP exposes application data to the observer; HTTPS limits readability to endpoints',()=>{
+  assert.equal(result('http').applicationSent,true);
+  assert.equal(result('http').observerReadable,true);
+  const protectedResult=result('https');
+  assert.equal(protectedResult.applicationSent,true);
+  assert.equal(protectedResult.observerReadable,false);
+  assert.equal(protectedResult.browserReadable,true);
+  assert.equal(protectedResult.serverReadable,true);
+  assert.equal(protectedResult.metadataVisible,true);
+});
+test('a lookalike can have a valid certificate and receive readable application data',()=>{
+  const r=result('lookalike');
+  assert.equal(r.certificateOk,true);
+  assert.equal(r.expectedHost,false);
+  assert.equal(r.serverReadable,true);
+  assert.equal(r.observerReadable,false);
+  assert.match(r.explanation,/does not approve/);
+});
+test('hostname mismatch stops application data without claiming the connection is invisible',()=>{
+  const r=result('mismatch');
+  assert.equal(r.certificateOk,false);
+  assert.equal(r.applicationSent,false);
+  assert.equal(r.observerReadable,false);
+  assert.equal(r.serverReadable,false);
+  assert.equal(r.browserReadable,true);
+  assert.equal(r.metadataVisible,true);
+});
+test('changing scenario clears its result, repeated tests count once, reset preserves no lab state',()=>{
+  const lab=createTlsDemo();
+  assert.equal(lab.snapshot().sent,false);
+  lab.send();lab.send();
+  assert.deepEqual(lab.snapshot().explored,['http']);
+  lab.select('https');
+  assert.equal(lab.snapshot().sent,false);
+  lab.send();
+  lab.select('lookalike');lab.send();
+  lab.select('mismatch');lab.send();
+  assert.equal(lab.snapshot().explored.length,4);
+  lab.select('invalid');
+  assert.equal(lab.snapshot().selected,'mismatch');
+  const snapshot=lab.snapshot();
+  snapshot.sample.host='mutated.example';snapshot.explored.push('new');
+  assert.equal(lab.snapshot().sample.host,'harbor.example');
+  assert.equal(lab.snapshot().explored.length,4);
+  assert.equal(lab.snapshot().message,MESSAGE);
+  lab.reset();
+  assert.equal(lab.snapshot().selected,'http');
+  assert.equal(lab.snapshot().sent,false);
+  assert.deepEqual(lab.snapshot().explored,[]);
+});
+test('practice is local, action-driven, labeled, and honors reduced motion',()=>{
+  const script=readFileSync(join(__dirname,'../dist/assets/visual-tls.js'),'utf8');
+  const styles=readFileSync(join(__dirname,'../dist/assets/visual-tls.css'),'utf8');
+  assert.doesNotMatch(script,/\bfetch\s*\(|localStorage|sessionStorage|setInterval|setTimeout|gtag\s*\(/);
+  assert.match(script,/aria-pressed/);
+  assert.match(script,/aria-live="polite"/);
+  assert.match(script,/data-visual-lab="tls"/);
+  assert.match(styles,/prefers-reduced-motion/);
+});

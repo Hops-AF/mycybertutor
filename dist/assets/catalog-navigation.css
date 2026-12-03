@@ -1,0 +1,43 @@
+.field-directory .directory-content { padding-block: clamp(24px, 4vw, 52px); max-width: 860px; }
+.field-directory .lesson-page-intro { margin: 0 0 24px; }
+.field-directory .directory-related { margin-block: 0 20px; }
+.field-directory .search-box { width: 100%; height: auto; gap: 10px; }
+.field-directory .search-box span { white-space: nowrap; }
+.field-directory .search-box input { flex: 1; min-width: 40px; min-height: 44px; }
+.field-directory [data-directory-group] { margin-block: 26px; }
+.field-directory .glossary-item h2 { font: 550 1.28rem/1.2 var(--field-serif); }
+.field-directory .glossary-item .inline-link { font-size: .9rem; }
+.field-directory .lesson-row { grid-template-columns: auto 1fr; }
+.field-directory .directory-summary,
+.field-directory [data-directory-results] .lesson-number { display: none; }
+.field-directory [data-directory-results] .directory-summary:not(:empty) {
+  display: block;
+  margin-top: 8px;
+  color: var(--field-muted);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.field-directory [data-directory-best] { border-color: var(--field-rust); }
+.field-directory .directory-suggestions h2 { font-size: 1.4rem; }
+.field-directory .directory-suggestions li { margin-block: 8px; }
+.field-directory .field-lab { max-width: 660px; }
+.field-directory [hidden] { display: none !important; }
+@media (max-width: 460px) {
+  .field-directory .search-box { flex-wrap: wrap; }
+  .field-directory .search-box input { flex-basis: 100%; }
+}
+
+.field-directory .search-box span,
+.field-directory .lesson-row small,
+.field-directory .lesson-row .lesson-number { color: #455448; }
+.field-directory .directory-search-status { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.field-directory .directory-search-status button { flex: none; min-height: 44px; background: transparent; border: 0; cursor: pointer; font: inherit; }
+.field-directory .directory-topics summary { width: fit-content; min-height: 44px; padding-block: 10px; cursor: pointer; }
+.field-directory .directory-topics ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 0 16px; padding: 0; margin: 0; list-style: none; }
+.field-directory .directory-topics a { display: block; padding: 10px 0; }
+.field-directory [id^="topic-"] { scroll-margin-top: 90px; }
+.field-directory .glossary-item, .field-directory .glossary-item > *, .field-directory .directory-related a { min-width: 0; overflow-wrap: anywhere; white-space: normal; }
+
+[data-inbox-decision] label { display: flex; align-items: center; gap: .5rem; min-height: 44px; cursor: pointer; }
+[data-inbox-feedback]:empty { margin: 0; }
+[data-inbox-feedback]:not(:empty) { border-left: 3px solid var(--field-rust); padding: .5rem .75rem; font-weight: 600; }

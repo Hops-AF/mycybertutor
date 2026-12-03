@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://mycybertutor.com/hero/">
+  <meta property="og:url" content="https://mycybertutor.com/hero/">
+  <meta name="theme-color" content="#f2ead9">
+  <meta name="description" content="An interactive dial-field hero prototype for MyCyberTutor, featuring Leo.">
+  <title>MyCyberTutor · Dial field preview</title>
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="hero.css">
+</head>
+<body class="field-activity field-dial">
+  <a class="skip-link" href="#hero-title">Skip to content</a>
+  <!-- Stand-in header only. No dependency on the live site's CSS or JavaScript. -->
+  <header class="site-top">
+    <a class="wordmark" href="/" aria-label="MyCyberTutor home">mycyber<span>tutor</span><b>.</b></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/#careers">Career tracks</a>
+      <a href="/#paths">Foundation paths</a>
+      <a href="/#practice">Practice lab</a>
+      <a href="/#resources">Resources</a>
+      <a href="/#about">Our approach</a>
+    </nav>
+    <a class="progress-link" href="/#progress" data-hero-action="progress">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 15V9m6 6V5m6 10V2"/></svg>
+      My progress
+    </a>
+  </header>
+  <main>
+    <section class="dial-hero" id="dial-hero" aria-labelledby="hero-title">
+      <canvas id="dial-field" aria-hidden="true"></canvas>
+      <div class="copy-fade" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR FIRST SMALL WIN STARTS HERE</p>
+          <h1 id="hero-title" tabindex="-1">Cyber skills.<em>Real confidence.</em></h1>
+          <p class="lede">Help Leo spot the clues in a suspicious store, or try five everyday cyber decisions. You can start without any experience.</p>
+          <div class="hero-actions">
+            <a class="hero-button primary" href="/challenges/fake-store/" data-hero-action="challenge">Try a 2-minute challenge<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+            <a class="hero-button secondary" href="/#practice/quick" data-hero-action="quick">Try 5 questions</a>
+          </div>
+          <div class="reassurance"><span><i aria-hidden="true">✓</i> Free to learn</span><span><i aria-hidden="true">✓</i> No account needed</span></div>
+        </div>
+      </div>
+      <div id="leo-box" aria-hidden="true"></div>
+      <p id="field-hint" class="field-hint" aria-hidden="true"><span class="hint-dot"></span>Move across the dials · click to send a wave</p>
+    </section>
+    <!-- Enough context below the fold to judge the handoff and off-screen pause. -->
+    <section class="after-hero" aria-labelledby="next-title">
+      <p class="eyebrow">ONE SMALL WIN AT A TIME</p>
+      <h2 id="next-title">A little curiosity goes a long way.</h2>
+      <p>Learn a concept. Try a decision. Take the next step when you’re ready.</p>
+      <a class="next-link" href="/#paths">Explore the foundation paths <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="prototype-footer">© 2026 MyCyberTutor · <a href="https://hiser.digital/">Made by Nicholas Hiser</a></footer>
+  <!-- Prototype-only: remove this group when choosing a permanent site theme. -->
+  <div class="prototype-controls" role="group" aria-label="Hero preview controls">
+    <div class="theme-switch" role="group" aria-label="Color theme">
+      <button type="button" data-theme-choice="light" aria-pressed="true">Light</button>
+      <button type="button" data-theme-choice="night" aria-pressed="false">Night</button>
+    </div>
+    <button class="motion-switch" type="button" id="motion-switch" aria-label="Pause animation" title="Pause animation">
+      <svg class="pause-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4v8M11 4v8"/></svg>
+      <svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 7 5-7 5Z"/></svg>
+    </button>
+  </div>
+  <script src="characters/cast_art.js"></script>
+  <script src="characters/leo.js"></script>
+  <script type="module" src="hero.js"></script>
+</body>
+</html>

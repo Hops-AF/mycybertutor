@@ -1,0 +1,62 @@
+<!doctype html>
+<html data-field-surface="activity" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOC Shift: A Day as an Analyst | MyCyberTutor</title>
+  <meta name="description" content="Work a simulated day in a security operations center. Investigate alerts, connect evidence, build an event timeline, request approved response actions, and write a clear handoff in this free beginner cybersecurity game.">
+  <meta name="theme-color" content="#101e26">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://mycybertutor.com/games/soc-shift/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SOC Shift: A Day as an Analyst | MyCyberTutor">
+  <meta property="og:description" content="Work the analyst desk. Search events, pivot across entities, collect evidence, and hand over a documented case.">
+  <meta property="og:url" content="https://mycybertutor.com/games/soc-shift/">
+  <meta property="og:image" content="https://mycybertutor.com/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MyCyberTutor. Cyber skills. Real confidence.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg?v=ct2" type="image/svg+xml">
+  <script src="/assets/soc-theme.js?v=baabd1fe3092"></script>
+  <link rel="stylesheet" href="/assets/soc-shift.css?v=ac1c957f73c0">
+  <script src="/assets/content.js?v=c143c4aa4198" defer></script>
+  <script src="/assets/analytics-config.js?v=9dadc4ed696e" defer></script>
+  <script src="/assets/analytics.js?v=919478386f23" defer></script>
+  <script src="/assets/soc-shift-data.js?v=a42cc716efbf" defer></script>
+  <script src="/assets/soc-desk-data.js?v=26b549c79a51" defer></script>
+  <script src="/assets/soc-desk-core.js?v=49111ea7c1b4" defer></script>
+  <script src="/assets/soc-shift.js?v=9a69636776cf" defer></script>
+<!-- FIELD_GUIDE_START -->
+  <link rel="stylesheet" href="/assets/field-theme.css?v=284294bd7bc4">
+  <link rel="stylesheet" href="/assets/field-activities.css?v=389ddf52d7f5">
+<!-- FIELD_GUIDE_END -->
+</head>
+<body class="field-activity field-soc soc-page">
+  <a class="soc-skip" href="#main">Skip to analyst desk</a>
+  <header class="soc-site-header">
+    <a class="brand site-brand" href="/" aria-label="MyCyberTutor home"><span class="brand-mark"><img src="/assets/home/ct-mark-34w-v1.webp" srcset="/assets/home/ct-mark-34w-v1.webp 34w, /assets/home/ct-mark-68w-v1.webp 68w, /assets/home/ct-mark-102w-v1.webp 102w" sizes="(max-width: 520px) 27px, 33px" width="34" height="26" alt="MyCyberTutor's interlocking C and T monogram"></span><span>mycybertutor<span class="brand-dot">.</span></span></a>
+    <nav class="soc-site-nav" aria-label="Learning navigation">
+      <a href="/games/">Games</a>
+      <a href="/careers/soc-analyst/">SOC career track</a>
+      <a href="/#paths">Lessons</a>
+    </nav>
+    <div class="soc-header-actions">
+      <button class="soc-button secondary soc-theme-toggle" id="soc-theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" hidden><svg class="soc-theme-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="soc-theme-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 14.1A8.7 8.7 0 0 1 9.9 3.3 8.7 8.7 0 1 0 20.7 14.1Z"/></svg><span>Light mode</span></button>
+      <button class="soc-button secondary" id="soc-help" type="button">Analyst handbook</button>
+      <button class="soc-button quiet" id="soc-reset" type="button">Restart shift</button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="soc-app" aria-busy="true"><p class="soc-loading" role="status">Opening the analyst desk…</p></div>
+    <noscript><section class="soc-noscript"><h1>SOC Shift</h1><p>Work through five investigations at a simulated security operations desk. Triage a sign-in alert, check whether noisy activity is expected, investigate a reported invoice, verify a response on a device, and write a handoff for the next analyst. Start by claiming an alert. Search events, pin relevant evidence, and build a timeline before submitting your case.</p><p>This game uses JavaScript to let you search events, inspect evidence, and save your progress on this device. Turn on JavaScript to begin. You can also read the <a href="/careers/soc-analyst/">SOC analyst career track</a> and its lessons.</p></section></noscript>
+  </main>
+  <aside id="soc-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></aside>
+  <dialog id="soc-dialog" aria-label="SOC Shift information"><div id="soc-dialog-content"></div></dialog>
+  <footer class="site-footer soc-site-footer">
+<div class="site-footer-brand"><a class="brand site-brand" href="/" aria-label="MyCyberTutor home"><span class="brand-mark"><img src="/assets/home/ct-mark-34w-v1.webp" srcset="/assets/home/ct-mark-34w-v1.webp 34w, /assets/home/ct-mark-68w-v1.webp 68w, /assets/home/ct-mark-102w-v1.webp 102w" sizes="(max-width: 520px) 27px, 33px" width="34" height="26" loading="lazy" decoding="async" alt="MyCyberTutor's interlocking C and T monogram"></span><span>mycybertutor<span class="brand-dot">.</span></span></a></div>
+    <div class="soc-footer-main"><p>MyCyberTutor · <a href="https://hiser.digital/">Made by Nicholas Hiser</a> · Learn the work, one investigation at a time.</p><a href="/">Back to MyCyberTutor</a></div>
+    <details id="soc-privacy"><summary>Privacy &amp; saved progress</summary><p>Your case progress, searches, evidence selections, and notes are saved in this browser. Use fictional training notes only. You can download a shift report or restart the game. Optional usage analytics record game starts and completions, without your notes, queries, or individual actions.</p></details>
+  <p class="footer-resources"><a class="footer-resource-link" href="/sources/">Content &amp; sources</a> · <a class="footer-resource-link" href="/privacy/">Privacy &amp; local data</a> · <a class="footer-resource-link" href="/analytics/">Analytics &amp; opt-out</a> · <a class="footer-resource-link" href="/learning-guidelines/">Learning guidelines</a></p></footer>
+</body>
+</html>

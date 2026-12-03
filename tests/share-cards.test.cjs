@@ -1,0 +1,21 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const vm=require('node:vm');const fs=require('node:fs');const path=require('node:path');
+const ctx={window:{}};vm.createContext(ctx);for(const file of ['content.js','share-cards.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist/assets',file),'utf8'),ctx);const D=ctx.window.MYCT_DATA,C=ctx.window.MYCT_CARDS;
+const p={completed:['essentials-1','essentials-1','unknown'],quizzes:[{mode:'quiz',score:9,total:10},{mode:'assessment',score:8,total:8}],careers:{projects:{private:'SECRET DRAFT'}},privateName:'SECRET NAME'};
+test('cards expose only selected public facts and count valid unique lesson IDs',()=>{let m=C.model(p,D);assert.equal(m.count,1);assert.equal(m.score,null);assert.equal(m.name,'');assert.doesNotMatch(JSON.stringify(m),/SECRET|90%|100%/);m=C.model(p,D,{includeScore:true,name:'Taylor'});assert.equal(m.score,90);assert.equal(m.name,'Taylor');assert.equal(p.completed.length,3);});
+test('only completed lessons and career lesson sets unlock; unknown IDs cannot manufacture a milestone',()=>{assert.equal(C.model({completed:[],quizzes:[]},D,{kind:'lesson',item:'essentials-1'}).earned,false);assert.equal(C.model(p,D,{kind:'career'}).earned,false);const lessons=D.lessons.filter(l=>l.path==='soc-career').map(l=>l.id);const m=C.model({completed:lessons,quizzes:[]},D,{kind:'career',item:'soc-career'});assert.equal(m.earned,true);assert.equal(m.count,10);assert.match(m.text,/all 10 lessons/);assert.match(m.text,/not a certification/);assert.equal(C.model({completed:lessons.slice(1),quizzes:[]},D,{kind:'career'}).earned,false);});
+test('square and story models share no private data or query parameters',()=>{for(const kind of ['lesson','progress','career']){const m=C.model(p,D,{kind,format:'story',name:'A'.repeat(100)});assert.equal(m.story,true);assert.equal(m.name.length,36);assert.equal(new URL(m.url).search,'');assert.doesNotMatch(m.fullText,/SECRET|quizzes|completed\[/);}});
+test('image sharing sends a PNG with only the caption, handles cancellation and stale render callbacks',async()=>{
+  const nodes=new Map(),callbacks=[];let shared,mode='success';
+  const node=k=>{if(!nodes.has(k))nodes.set(k,{isConnected:true,value:'',textContent:'',hidden:false,disabled:false,events:{},addEventListener(n,fn){this.events[n]=fn;},setAttribute(){}});return nodes.get(k);};
+  const drawing=new Proxy({measureText:s=>({width:s.length*12})},{get:(o,k)=>k in o?o[k]:()=>{}});
+  node('canvas').getContext=()=>drawing;node('canvas').toBlob=cb=>callbacks.push(cb);
+  const host={isConnected:true,querySelector:node};
+  const h={window:{},Path2D:class{},File:class{constructor(parts,name,options){this.name=name;this.type=options.type;}},navigator:{canShare:()=>true,share:async payload=>{shared=payload;if(mode!=='success')throw Object.assign(new Error(),{name:mode});}}};vm.createContext(h);vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist/assets/share-cards.js'),'utf8'),h);
+  h.window.MYCT_CARDS.mount(host,p,D,()=>{});
+  node('#card-format').events.change({target:{value:'story'}});
+  callbacks[0]({});assert.equal(node('#card-download').disabled,true);
+  callbacks[1]({});assert.equal(node('#card-download').disabled,false);
+  await node('#card-native').events.click();assert.deepEqual(Object.keys(shared).sort(),['files','text','title']);assert.equal(shared.files[0].type,'image/png');assert.match(shared.files[0].name,/story/);assert.doesNotMatch(shared.text,/SECRET|90%/);
+  mode='AbortError';await node('#card-native').events.click();assert.match(node('#card-status').textContent,/canceled/);assert.equal(node('#card-native').disabled,false);
+  mode='NotAllowedError';await node('#card-native').events.click();assert.match(node('#card-status').textContent,/Save the image/);
+});

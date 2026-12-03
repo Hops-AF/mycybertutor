@@ -1,0 +1,355 @@
+<!doctype html>
+<html data-field-surface="activity" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Persistence Hunt: Linux Incident Response Lab | MyCyberTutor</title>
+  <meta name="description" content="Investigate a simulated compromised Linux server from the command line. Find a crypto-miner, a backdoor service and hidden accounts, learn why killing a process isn’t enough, and remove every foothold so it stays gone. Free beginner incident response lab.">
+  <meta name="theme-color" content="#101e26">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://mycybertutor.com/games/persistence-hunt/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Persistence Hunt | MyCyberTutor">
+  <meta property="og:description" content="You killed the malware. Two minutes later it’s back. Hunt down what keeps restarting it on a simulated Linux server.">
+  <meta property="og:url" content="https://mycybertutor.com/games/persistence-hunt/">
+  <meta property="og:image" content="https://mycybertutor.com/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MyCyberTutor. Cyber skills. Real confidence.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg?v=ct2" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=cf382d0734cf">
+  <link rel="stylesheet" href="/assets/field-theme.css?v=284294bd7bc4">
+  <link rel="stylesheet" href="/assets/field-activities.css?v=389ddf52d7f5">
+  <link rel="stylesheet" href="/assets/firewall-lockout.css?v=0fe063fc868f">
+  <link rel="stylesheet" href="/assets/persistence-hunt.css?v=845f952ac0d1">
+  <link rel="stylesheet" href="/assets/persistence-intro.css?v=69e418e422c4">
+  <script src="/assets/content.js?v=c143c4aa4198" defer></script>
+  <script src="/assets/analytics-config.js?v=9dadc4ed696e" defer></script>
+  <script src="/assets/analytics.js?v=919478386f23" defer></script>
+  <script src="/assets/persistence-core.js?v=216faaa9ba27" defer></script>
+  <script src="/assets/persistence-hunt.js?v=a9f148933f00" defer></script>
+<!-- FIELD_GUIDE_START -->
+  <link rel="stylesheet" href="/assets/field-theme.css?v=284294bd7bc4">
+  <link rel="stylesheet" href="/assets/field-activities.css?v=389ddf52d7f5">
+<!-- FIELD_GUIDE_END -->
+</head>
+<body class="field-activity fw-page ph-page">
+  <a class="fw-skip" id="ph-skip" href="#ph-intro">Skip to the introduction</a>
+  <header class="fw-head">
+    <a class="brand site-brand" href="/" aria-label="MyCyberTutor home"><span class="brand-mark"><img src="/assets/home/ct-mark-34w-v1.webp" srcset="/assets/home/ct-mark-34w-v1.webp 34w, /assets/home/ct-mark-68w-v1.webp 68w, /assets/home/ct-mark-102w-v1.webp 102w" sizes="(max-width: 520px) 27px, 33px" width="34" height="26" alt="MyCyberTutor's interlocking C and T monogram"></span><span>mycybertutor<span class="brand-dot">.</span></span></a>
+    <nav aria-label="Site"><a href="/games/">All games</a><a id="ph-intro-link" href="./" hidden>Workspace tour</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="ph-intro" id="ph-intro" aria-labelledby="ph-title">
+      <div class="ph-intro-copy">
+        <h1 id="ph-title">Persistence Hunt<span>.</span></h1>
+        <p>You’re on call for a storefront whose server is at 100% CPU. Kill the miner process, then figure out why it keeps coming back.</p>
+      </div>
+      <figure class="ph-preview-figure">
+        <div class="ph-preview" id="ph-preview" aria-hidden="true">
+          <div class="ph-preview-console">
+            <div class="ph-preview-term-bar">
+              <strong>Server terminal</strong>
+              <span class="ph-preview-tool ph-preview-commands">Commands</span>
+              <span class="ph-preview-tool ph-preview-desk">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M14 5v14M17 9h2m-2 3h2m-2 3h2"/></svg>
+              </span>
+            </div>
+            <div class="ph-preview-screen">
+              <p class="ph-preview-connection">Connected to web01.</p>
+              <div class="ph-preview-line"><span class="ph-preview-prompt">analyst@web01:~$</span> <span class="ph-preview-command">whoami</span><span class="ph-preview-caret"></span></div>
+              <p class="ph-preview-result">analyst</p>
+            </div>
+            <div class="ph-preview-commands-window">
+              <strong>Command reference</strong>
+              <p><code>whoami</code> Show the current account.</p>
+            </div>
+            <div class="ph-preview-desk-window">
+              <strong>Case desk</strong>
+              <div class="ph-preview-desk-tabs"><span>Objectives</span><span>Activity</span><span>Hints</span></div>
+            </div>
+          </div>
+          <div class="ph-preview-checklist">
+            <strong>Practice checklist</strong>
+            <ul><li><span class="ph-preview-checkmark">✓</span><span>Find out who you’re logged in as</span></li></ul>
+          </div>
+          <div class="ph-preview-bubbles">
+            <p class="ph-preview-bubble" data-preview-step="terminal"><strong>Terminal</strong> Type <code>whoami</code> at the prompt and press Enter.</p>
+            <p class="ph-preview-bubble" data-preview-step="output"><strong>Read the output</strong> Your current account is <code>analyst</code>.</p>
+            <p class="ph-preview-bubble" data-preview-step="commands"><strong>Commands</strong> Look up syntax and examples you can adapt.</p>
+            <p class="ph-preview-bubble" data-preview-step="desk"><strong>Case desk</strong> View objectives, see what changed, or get a hint.</p>
+            <p class="ph-preview-bubble" data-preview-step="checklist"><strong>Checklist</strong> The practice task checks off when the answer appears.</p>
+          </div>
+          <span class="ph-preview-progress" id="ph-preview-progress"></span>
+        </div>
+        <figcaption class="ph-preview-caption">
+          <span>Workspace walkthrough</span>
+          <span class="ph-preview-controls">
+            <button type="button" class="ph-preview-replay" id="ph-preview-toggle" hidden>Pause</button>
+            <button type="button" class="ph-preview-replay" id="ph-preview-replay" aria-label="Replay workspace preview" hidden>Replay</button>
+          </span>
+        </figcaption>
+      </figure>
+      <details class="ph-intro-transcript">
+        <summary>Read the walkthrough</summary>
+        <dl class="ph-intro-legend" aria-label="Workspace controls">
+          <div><dt>Terminal</dt><dd>Type <code>whoami</code> and press Enter. The terminal replies <code>analyst</code>.</dd></div>
+          <div><dt>Checklist</dt><dd>The task to identify your account checks off when the answer appears.</dd></div>
+          <div><dt>Commands</dt><dd>Look up syntax and examples.</dd></div>
+          <div><dt>Case desk</dt><dd>Open Objectives, Activity, or Hints.</dd></div>
+        </dl>
+      </details>
+      <div class="ph-intro-actions">
+        <a class="ph-intro-next" id="ph-enter" href="?practice=1">Try the terminal</a>
+      </div>
+    </section>
+    <div id="ph-lab" hidden>
+    <section class="fw-intro" aria-labelledby="ph-title">
+      <div id="ph-workspace-heading">
+        <p class="fw-lede" id="ph-case-title">Linux incident response simulation</p>
+      </div>
+    </section>
+
+    <section class="ph-mission-brief fw-card" id="ph-brief" aria-labelledby="ph-brief-title" hidden>
+      <p class="ph-brief-kicker">Mission brief</p>
+      <h2 id="ph-brief-title" tabindex="-1"></h2>
+      <p id="ph-brief-from"></p>
+      <p id="ph-brief-body"></p>
+      <div class="ph-brief-objective">
+        <h3>First objective</h3>
+        <p id="ph-brief-objective"></p>
+      </div>
+      <div class="ph-brief-actions">
+        <button type="button" class="fw-btn primary" id="ph-begin">Begin mission</button>
+      </div>
+    </section>
+
+    <div class="fw-workspace" id="ph-workspace">
+      <section class="fw-terminal-panel" aria-labelledby="ph-term-title">
+        <div class="fw-term-bar">
+          <div>
+            <h2 id="ph-term-title" class="fw-term-title">Server terminal</h2>
+            <span class="ph-session-label" id="ph-session-label"></span>
+          </div>
+          <div class="ph-terminal-actions">
+            <span class="fw-session-state" id="ph-clock" data-state="on" title="Simulated server time">09:40</span>
+            <button type="button" class="fw-term-btn" id="ph-ref-open" aria-controls="ph-ref" aria-expanded="false">Commands</button>
+            <button type="button" class="fw-term-btn ph-desk-toggle" id="ph-desk-open" aria-label="Case desk" title="Case desk" aria-haspopup="dialog" aria-controls="ph-desk">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M14 5v14M17 9h2m-2 3h2m-2 3h2"/></svg>
+              <span class="ph-activity-notice" id="ph-activity-notice" aria-hidden="true" hidden></span>
+            </button>
+          </div>
+        </div>
+        <div class="fw-screen" id="ph-screen">
+          <div class="fw-output" id="ph-output" role="log" aria-live="polite" aria-relevant="additions" aria-label="Server terminal output"></div>
+          <form class="fw-line" id="ph-form" autocomplete="off">
+            <span class="fw-prompt" id="ph-prompt" aria-hidden="true"></span>
+            <label class="sr-only" for="ph-input">Terminal command</label>
+            <input id="ph-input" class="fw-input" type="text" maxlength="3000" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go">
+          </form>
+        </div>
+        <div class="ph-command-feedback" id="ph-command-feedback" hidden>
+          <span id="ph-feedback-text" role="status"></span>
+          <button type="button" class="ph-feedback-link" id="ph-feedback-link" aria-controls="ph-ref"></button>
+        </div>
+        <div class="ph-terminal-tools" id="ph-terminal-tools">
+          <details class="ph-keyboard">
+            <summary>Terminal keys</summary>
+            <div class="fw-keys" aria-label="Terminal keys">
+              <button type="button" data-key="tab">Tab</button>
+              <button type="button" data-key="up" aria-label="Previous command">↑</button>
+              <button type="button" data-key="down" aria-label="Next command">↓</button>
+              <button type="button" data-key="sudo">sudo</button>
+              <button type="button" data-key="pipe">|</button>
+              <button type="button" data-key="ctrlc">Ctrl‑C</button>
+            </div>
+            <p class="fw-keys-note" id="ph-keys-note"><kbd>Tab</kbd> completes a path when there’s a match. <kbd>↑</kbd> recalls your last command.</p>
+          </details>
+        </div>
+        <p class="fw-keys-note" id="ph-save-note" role="status">Ticket progress saves in this browser.</p>
+      </section>
+
+      <div class="ph-support-rail">
+        <section class="fw-card fw-checks ph-checklist-card" aria-labelledby="ph-checks-title">
+          <h2 id="ph-checks-title">Completion checklist</h2>
+          <ul id="ph-checklist" class="fw-checklist"></ul>
+          <p class="ph-objective-instruction" id="ph-objective-instruction" hidden></p>
+          <p class="sr-only" id="ph-objective-status" role="status"></p>
+          <button type="button" class="fw-btn primary" id="ph-advance" hidden>Continue</button>
+          <button type="button" class="fw-btn secondary" id="ph-review" hidden>View mission result</button>
+          <div class="ph-watch" id="ph-watch-controls"><button type="button" class="fw-btn secondary" id="ph-watch" aria-describedby="ph-watch-note">Watch the next hour</button><p id="ph-watch-note">Skips ahead and stops if anything comes back.</p></div>
+        </section>
+        <aside class="ph-reference" id="ph-ref" aria-labelledby="ph-ref-title" hidden>
+          <div class="ph-reference-head">
+            <h2 id="ph-ref-title" tabindex="-1">Command reference</h2>
+            <div class="ph-reference-actions">
+              <button type="button" class="fw-btn quiet" id="ph-ref-terminal">Focus terminal</button>
+              <button type="button" class="fw-btn quiet" id="ph-ref-close">Minimize</button>
+            </div>
+          </div>
+          <div class="ph-reference-content" id="ph-ref-content" role="region" aria-label="Command examples" tabindex="0">
+            <p>Replace uppercase placeholders with values from your case.</p>
+            <div class="fw-ref-grid">
+              <section>
+                <h3 id="ph-ref-processes" tabindex="-1">Running processes</h3>
+                <ul class="fw-snips">
+                  <li><code>ps</code> <span>List processes in your current terminal. Add <code>aux</code> to see all processes, their owners, and their CPU usage.</span></li>
+                  <li><code>top</code><span>See a snapshot of the busiest processes.</span></li>
+                  <li><code>systemctl list-units --type=service</code><span>List running services.</span></li>
+                  <li><code>systemctl status SERVICE</code><span>Check whether a service is running and whether it starts at boot.</span></li>
+                  <li><code>sudo crontab -l -u USER</code><span>Read a user's scheduled jobs.</span></li>
+                </ul>
+              </section>
+              <section>
+                <h3 id="ph-ref-files" tabindex="-1">Files and paths</h3>
+                <ul class="fw-snips">
+                  <li><code>pwd</code><span>See your current directory. Paths starting with <code>/</code> are absolute. Other paths start from your current directory.</span></li>
+                  <li><code>cd DIRECTORY</code><span>Move to a directory.</span></li>
+                  <li><code>ls -la PATH</code><span>List details, including names that begin with a dot.</span></li>
+                  <li><code>cat FILE</code><span>Read a file.</span></li>
+                  <li><code>file PATH</code><span>Identify the kind of file at that path.</span></li>
+                  <li><code>find PATH -mmin -60 -type f</code><span>Find files changed in the last hour under that path.</span></li>
+                </ul>
+              </section>
+              <section>
+                <h3 id="ph-ref-logs" tabindex="-1">Reading logs</h3>
+                <ul class="fw-snips">
+                  <li><code>ls /var/log</code><span>Find available logs.</span></li>
+                  <li><code>tail -n 10 LOG</code><span>Read the last ten lines.</span></li>
+                  <li><code>grep 'PATTERN' LOG</code><span>Show lines that match a word or phrase.</span></li>
+                  <li><code>last</code><span>See recent sign-ins. Use <code>who</code> for current sessions.</span></li>
+                  <li><code>getent passwd</code><span>List local accounts. For example, <code>awk -F: '$3==1000' /etc/passwd</code> filters for user ID 1000.</span></li>
+                </ul>
+              </section>
+              <section>
+                <h3 id="ph-ref-network" tabindex="-1">Network connections</h3>
+                <ul class="fw-snips">
+                  <li><code>ss -tn</code><span>List open TCP connections and their remote addresses.</span></li>
+                  <li><code>ss -tnp</code><span>Include the program behind each connection. Use <code>sudo</code> to see programs owned by other users.</span></li>
+                  <li><code>sudo ufw deny out to IP</code><span>Block outgoing connections to an address.</span></li>
+                </ul>
+              </section>
+              <section>
+                <h3 id="ph-ref-permissions" tabindex="-1">Permissions</h3>
+                <ul class="fw-snips">
+                  <li><code>whoami</code><span>See which user you’re signed in as.</span></li>
+                  <li><code>sudo COMMAND</code><span>Run a command with administrator privileges. Check the target before using <code>sudo</code> for a change.</span></li>
+                </ul>
+              </section>
+              <section>
+                <h3 id="ph-ref-syntax" tabindex="-1">Command syntax</h3>
+                <ul class="fw-snips">
+                  <li><code>grep 'two words' LOG</code><span>Use a matching pair of quotes to keep a phrase together.</span></li>
+                  <li><code>grep 'PATTERN' LOG | wc -l</code><span>A pipe passes output to the next command. Here, it counts matching lines.</span></li>
+                  <li><code>FIRST &amp;&amp; SECOND</code><span>Run the second command only if the first succeeds.</span></li>
+                </ul>
+              </section>
+              <section>
+                <h3 id="ph-ref-changes" tabindex="-1">Making changes</h3>
+                <ul class="fw-snips">
+                  <li><code>sudo kill PID</code><span>Stop a process by its numeric ID.</span></li>
+                  <li><code>sudo crontab -r -u USER</code><span>Remove all scheduled jobs for that user.</span></li>
+                  <li><code>sudo systemctl disable --now SERVICE</code><span>Stop a service and prevent it from starting at boot.</span></li>
+                  <li><code>sudo systemctl restart SERVICE</code><span>Restart a service after editing its settings.</span></li>
+                  <li><code>sudo rm FILE</code><span>Remove a file. Use <code>-r</code> for a directory and everything inside it.</span></li>
+                  <li><code>sudo sed -i '/PATTERN/d' FILE</code><span>Remove lines that match a pattern.</span></li>
+                  <li><code>sudo sed -i 's/OLD/NEW/' FILE</code><span>Replace text in a file.</span></li>
+                  <li><code>sudo userdel USER</code><span>Remove a local account. Use <code>sudo passwd -l USER</code> to lock its password.</span></li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <section class="fw-recap" id="ph-recap" aria-labelledby="ph-recap-title" hidden>
+      <p class="eyebrow">FIELD NOTES</p>
+      <h2 id="ph-recap-title" tabindex="-1">Where attackers hide on a Linux server</h2>
+      <p class="fw-recap-lede">Getting in is one step. Staying in is the part they plan most carefully.</p>
+      <div class="fw-table-wrap">
+        <table class="fw-table">
+          <thead><tr><th scope="col">Foothold</th><th scope="col">How it brings them back</th><th scope="col">Where to look</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Cron job</th><td>Runs their command every few minutes, forever</td><td><code>sudo crontab -l -u USER</code> for each user, <code>/etc/crontab</code>, <code>/etc/cron.d/</code></td></tr>
+            <tr><th scope="row">systemd service</th><td>Starts at boot and restarts after you kill it</td><td><code>systemctl list-units --type=service</code>, <code>/etc/systemd/system/</code></td></tr>
+            <tr><th scope="row">SSH key</th><td>Logs in without any password, even after you change it</td><td><code>~/.ssh/authorized_keys</code> for every account</td></tr>
+            <tr><th scope="row">Login script</th><td>Runs whenever an admin opens a shell</td><td><code>~/.bashrc</code>, <code>~/.profile</code>, <code>/etc/profile.d/</code></td></tr>
+            <tr><th scope="row">Extra account</th><td>A second “root” with a password they know</td><td><code>awk -F: '$3==0' /etc/passwd</code>, then <code>/var/log/auth.log</code></td></tr>
+            <tr><th scope="row">Web shell</th><td>A page on your own website that runs their commands</td><td>Upload folders and web server logs, like <code>/var/www/html/uploads/</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fw-caveat"><strong>Real incidents are bigger than this lab.</strong> A real responder would save evidence before changing anything, check every server the attacker could reach, reset every password and key that touched the box, and often rebuild the server from a clean image instead of cleaning it. In ticket 1, the miner got in through an upload form that accepted a PHP file (see <code>/var/log/nginx/access.log</code>). Cleaning up persistence without fixing that hole only buys time.</p>
+      <div class="fw-habits">
+        <h3>The responder’s order of operations</h3>
+        <ol>
+          <li><strong>Look before you touch.</strong> <code>ps</code>, <code>ss</code>, crontabs, services and logs tell you what is there. Killing first destroys clues.</li>
+          <li><strong>Contain.</strong> Cut off the attacker’s server and their way in, so nothing can be reinstalled while you work.</li>
+          <li><strong>Find every foothold.</strong> The noisy one (a miner, a strange connection) is rarely the only one.</li>
+          <li><strong>Remove them in one pass.</strong> Footholds often repair each other. Chain commands with <code>&amp;&amp;</code> if you must.</li>
+          <li><strong>Watch.</strong> If anything comes back, you missed something. That’s information, not failure.</li>
+        </ol>
+      </div>
+      <p class="fw-recap-links">Keep going: <a href="/lessons/incident-response-basics/">Incident response basics</a> · <a href="/lessons/finding-clues-in-logs/">Finding clues in logs</a> · <a href="/games/soc-shift/">SOC Shift</a> · <a href="/games/">All games</a></p>
+    </section>
+
+    <details class="fw-notes">
+      <summary>What this simulation simplifies + original sources</summary>
+      <p>web01, web02, the attacker and every file are fictional. Nothing here runs on a real computer: the “server” is a small model in this page, and your commands never leave your browser. It understands a subset of common Linux commands and options. Many real tools, like text editors, are left out; <code>sed</code> stands in for editing a file.</p>
+      <p>Time on the server moves one minute every five seconds, and the “Watch the next hour” button fast-forwards it. The attacker’s behaviour is scripted: cron jobs, a restarting service, logins every few minutes and a payload that reinstalls their footholds. Addresses come from ranges reserved for documentation and private networks. The miner, backdoor and payloads are descriptions only; there is no malicious code in this lab.</p>
+      <ul>
+        <li><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev. 3: Incident response recommendations and considerations</a></li>
+        <li><a href="https://attack.mitre.org/techniques/T1053/003/">MITRE ATT&amp;CK T1053.003: Scheduled Task/Job: Cron</a></li>
+        <li><a href="https://attack.mitre.org/techniques/T1543/002/">MITRE ATT&amp;CK T1543.002: Create or Modify System Process: Systemd Service</a></li>
+        <li><a href="https://attack.mitre.org/techniques/T1098/004/">MITRE ATT&amp;CK T1098.004: Account Manipulation: SSH Authorized Keys</a></li>
+        <li><a href="https://attack.mitre.org/techniques/T1546/004/">MITRE ATT&amp;CK T1546.004: Unix Shell Configuration Modification</a></li>
+        <li><a href="https://attack.mitre.org/techniques/T1136/001/">MITRE ATT&amp;CK T1136.001: Create Account: Local Account</a></li>
+      </ul>
+    </details>
+    </div>
+    <noscript><section class="fw-noscript"><h2>This lab needs JavaScript</h2><p>The server simulation runs in your browser. Turn on JavaScript to start, or read <a href="/lessons/incident-response-basics/">Incident response basics</a>.</p></section></noscript>
+  </main>
+
+  <p class="sr-only" id="ph-announce" role="status" aria-live="assertive" aria-atomic="true"></p>
+
+  <footer class="site-footer fw-footer">
+    <p>© 2026 MyCyberTutor · <a href="https://hiser.digital/">Made by Nicholas Hiser</a></p>
+    <div><a href="/#progress">View saved progress</a><button type="button" data-analytics-settings>Analytics &amp; opt-out</button></div>
+    <details class="fw-privacy"><summary>Privacy &amp; saved progress</summary><p>This browser saves unfinished tickets, recent terminal history and your best results. Restart this ticket clears its unfinished run. Commands stay on this device. Optional usage analytics record lab starts and completions.</p></details>
+  <p class="footer-resources"><a class="footer-resource-link" href="/sources/">Content &amp; sources</a> · <a class="footer-resource-link" href="/privacy/">Privacy &amp; local data</a> · <a class="footer-resource-link" href="/analytics/">Analytics &amp; opt-out</a> · <a class="footer-resource-link" href="/learning-guidelines/">Learning guidelines</a></p></footer>
+
+  <dialog id="ph-desk" class="fw-dialog ph-case-dialog" aria-labelledby="ph-desk-title">
+    <div class="fw-dialog-head"><h2 id="ph-desk-title">Case desk</h2><form method="dialog"><button class="fw-btn quiet" value="close">Close</button></form></div>
+    <div class="ph-desk-nav" role="group" aria-label="Case desk panels">
+      <button type="button" data-ph-panel="objectives" aria-pressed="true" aria-controls="ph-panel-objectives">Objectives</button>
+      <button type="button" data-ph-panel="activity" aria-pressed="false" aria-controls="ph-panel-activity">Activity<span class="sr-only" id="ph-activity-unread" hidden> (new update)</span></button>
+      <button type="button" data-ph-panel="hints" aria-pressed="false" aria-controls="ph-panel-hints">Hints</button>
+    </div>
+    <section class="fw-card ph-desk-panel" id="ph-panel-objectives" aria-labelledby="ph-objectives-title">
+      <h3 id="ph-objectives-title">Incident report</h3>
+      <p id="ph-ticket-body"></p>
+    </section>
+    <section class="fw-card fw-traffic ph-desk-panel" id="ph-panel-activity" aria-labelledby="ph-status-title" hidden>
+      <h3 id="ph-status-title">Server activity</h3>
+      <ul id="ph-vitals" class="ph-vitals"></ul>
+      <ol id="ph-activity" class="ph-activity" aria-label="Recent activity"></ol>
+    </section>
+    <section class="fw-card fw-coach ph-desk-panel" id="ph-panel-hints" aria-labelledby="ph-coach-title" hidden>
+      <h3 id="ph-coach-title">Hints from Leo</h3>
+      <div id="ph-coach" aria-live="polite"></div>
+      <div class="fw-coach-actions"><button type="button" class="fw-btn secondary" id="ph-hint">Show a hint</button></div>
+    </section>
+    <div class="ph-desk-footer"><button type="button" class="fw-btn quiet" id="ph-restart" aria-haspopup="dialog">Restart this ticket</button></div>
+  </dialog>
+  <dialog id="ph-alarm" class="fw-dialog fw-dialog-alarm" aria-labelledby="ph-alarm-title"><div id="ph-alarm-body"></div></dialog>
+  <dialog id="ph-done" class="fw-dialog" aria-labelledby="ph-done-title"><div id="ph-done-body"></div></dialog>
+  <dialog id="ph-restart-dialog" class="fw-dialog" aria-labelledby="ph-restart-title">
+    <h2 id="ph-restart-title">Restart this ticket?</h2>
+    <p>This clears your saved work on this ticket and returns the server to its starting state. Closed tickets and best results are kept.</p>
+    <form method="dialog" class="fw-dialog-actions"><button class="fw-btn secondary" value="cancel" autofocus>Keep working</button><button class="fw-btn primary" value="restart">Restart ticket</button></form>
+  </dialog>
+</body>
+</html>

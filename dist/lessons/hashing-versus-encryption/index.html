@@ -1,0 +1,172 @@
+<!doctype html>
+<html data-field-surface="lesson" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hashing is not encryption | MyCyberTutor</title>
+  <meta name="description" content="Encrypt for authorized recovery. Hash for appropriate comparisons. Protect the source of the expected value.">
+  <meta name="theme-color" content="#194a3c">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://mycybertutor.com/lessons/hashing-versus-encryption/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hashing is not encryption | MyCyberTutor">
+  <meta property="og:description" content="Encrypt for authorized recovery. Hash for appropriate comparisons. Protect the source of the expected value.">
+  <meta property="og:url" content="https://mycybertutor.com/lessons/hashing-versus-encryption/">
+  <meta property="og:image" content="https://mycybertutor.com/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MyCyberTutor. Cyber skills. Real confidence.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/home/favicon-64-v1.webp" sizes="64x64" type="image/webp">
+  <link rel="stylesheet" href="/assets/styles.css?v=cf382d0734cf">
+  <link rel="stylesheet" href="/assets/lesson-motion.css?v=85bdaa6e6fef">
+  <link rel="stylesheet" href="/assets/journey.css?v=112b689c2ddc">
+  <link rel="stylesheet" href="/assets/foundation-labs.css?v=bbbb784c752a">
+  <link rel="stylesheet" href="/assets/visual-labs.css?v=1be042ff4dfb">
+  <script src="/assets/foundation-labs.js?v=1425f04aa755" defer></script>
+  <link rel="stylesheet" href="/assets/safety-labs.css?v=f8961ad95c0b">
+  <script src="/assets/safety-labs.js?v=47f72758f9f9" defer></script>
+  <script src="/assets/lesson-motion.js?v=e4df8cfe8276" defer></script>
+  <script src="/assets/content.js?v=c143c4aa4198" defer></script>
+  <script src="/assets/analytics-config.js?v=9dadc4ed696e" defer></script>
+  <script src="/assets/analytics.js?v=919478386f23" defer></script>
+  <script src="/assets/share.js?v=cefef884a52e" defer></script>
+  <script src="/assets/share-cards.js?v=f00a91c50b57" defer></script>
+  <script src="/assets/learning.js?v=ee87d306b640" defer></script>
+  <script src="/assets/careers.js?v=af75064c48d3" defer></script>
+  <script src="/assets/missions.js?v=500bf6796c7d" defer></script>
+  <script src="/assets/app.js?v=bab1439745aa" defer></script>
+  <link rel="stylesheet" href="/assets/recruiter.css?v=cc2fe497b5e2">
+  <link rel="stylesheet" href="/assets/code-chat.css?v=558527d74c89"><link rel="stylesheet" href="/assets/soc-shift-entry.css?v=c2b4ec7fa45a">
+  <script src="/assets/campaign.js?v=ac2b570de320" defer></script>
+<!-- FIELD_GUIDE_START -->
+  <link rel="stylesheet" href="/assets/field-theme.css?v=284294bd7bc4">
+  <link rel="stylesheet" href="/assets/field-lesson.css?v=13dca8c1d349">
+<!-- FIELD_GUIDE_END -->
+</head>
+<body class="field-lesson" data-lesson="networks-7">
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></symbol>
+    <symbol id="i-browser" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01m-1 6-2 2 2 2m6-4 2 2-2 2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5v16M3 4h4a5 5 0 0 1 5 3 5 5 0 0 1 5-3h4v15h-4a6 6 0 0 0-5 2 6 6 0 0 0-5-2H3Z"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="6" rx="1"/><rect x="2" y="16" width="7" height="6" rx="1"/><rect x="15" y="16" width="7" height="6" rx="1"/><path d="M12 8v4M5.5 16v-4h13v4"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6 18a5 5 0 1 1 .8-9.9A6 6 0 0 1 18 8a5 5 0 0 1 0 10Z"/><path d="M9 14h6M12 11v6"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8L12 2Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v18h17M9 16v-4M14 16V8M19 16V4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.1"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-5L3 9M3 3v6h6M4 13a8 8 0 0 0 14 5l3-3M15 15h6v6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V3c5-4 9 4 14 0v11c-5 4-9-4-14 0"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M9 21h6M8 14a7 7 0 1 1 8 0c-1 1-1 2-1 4H9c0-2 0-3-1-4Z"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand site-brand" href="/" aria-label="MyCyberTutor home"><span class="brand-mark"><img src="/assets/home/ct-mark-34w-v1.webp" srcset="/assets/home/ct-mark-34w-v1.webp 34w, /assets/home/ct-mark-68w-v1.webp 68w, /assets/home/ct-mark-102w-v1.webp 102w" sizes="(max-width: 520px) 27px, 33px" width="34" height="26" alt="MyCyberTutor's interlocking C and T monogram"></span><span>mycybertutor<span class="brand-dot">.</span></span></a>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation"><a href="/#paths">Foundations</a><a href="/#practice">Practice</a><a href="/#careers">Career tracks</a><a href="/lessons/">Library</a></nav>
+      <div class="nav-actions"><button class="progress-nav" data-action="progress" aria-label="My progress"><svg class="icon"><use href="#i-chart"/></svg><span>My progress</span><span id="nav-progress" class="nav-progress" hidden>0</span></button><button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><svg class="icon"><use href="#i-menu"/></svg></button></div>
+    </div>
+  </header>
+  <main id="main" class="lesson-page">
+    <header class="field-lesson-masthead">
+      <div class="container field-lesson-head">
+        <div class="field-lesson-title">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Field index</a><span aria-hidden="true">/</span><a href="/#paths">Network foundations</a></nav>
+          <p class="eyebrow" id="lesson-position">Lesson 7 of 8 · About 4 minutes</p>
+          <h1>Hashing is <em>not encryption</em></h1>
+        </div>
+        <div class="field-lesson-plate" aria-hidden="true">
+          <svg viewBox="0 0 216 116" fill="none">
+            <circle class="field-plate-line" cx="117" cy="55" r="41"/><circle class="field-plate-line" cx="117" cy="55" r="54"/>
+            <path class="field-plate-line" d="M117 0v116M2 55h212M12 96h39l24-24h15m64-29h13l20-20h27"/>
+            <rect class="field-plate-glyph" x="87" y="30" width="60" height="50" rx="2"/>
+            <use href="#i-network" x="99" y="37" width="36" height="36"/>
+            <circle class="field-plate-dot" cx="51" cy="96" r="3"/><circle class="field-plate-dot" cx="187" cy="23" r="3"/>
+          </svg>
+          <div><span>Field note 07</span><span>4 min</span></div>
+        </div>
+      </div>
+    </header>
+    <nav class="lesson-steps" aria-label="Lesson stages" hidden>
+      <div class="container field-stage-links">
+        <button type="button" data-lesson-stage="learn" aria-controls="learn" aria-current="step"><span>01</span><strong>Learn</strong><small>Read the concept</small></button>
+        <button type="button" data-lesson-stage="try" aria-controls="try"><span>02</span><strong>Try</strong><small>Put it into practice</small></button>
+        <button type="button" data-lesson-stage="recap" aria-controls="recap"><span>03</span><strong>Recap</strong><small>Take it with you</small></button>
+      </div>
+    </nav>
+    <div class="container lesson-page-layout">
+      <article>
+        <section id="learn" data-lesson-panel="learn" aria-labelledby="learn-heading">
+          <div class="field-learn-grid">
+            <div class="lesson-content">
+              <h2 id="learn-heading" class="stage-heading" tabindex="-1">Learn the concept.</h2>
+              <p class="lesson-page-intro">Encryption and hashing answer different questions. Choose based on whether authorized people must recover the original data or whether you need to compare a derived value.</p>
+              <div class="lesson-points"><section class="lesson-point"><span class="field-point-number" aria-hidden="true">01</span><div><h3>Recover with encryption</h3><p>Encryption transforms readable data into ciphertext. Authorized decryption uses the appropriate key to recover the original. Key access is therefore part of the protection.</p></div></section><section class="lesson-point"><span class="field-point-number" aria-hidden="true">02</span><div><h3>Compare with a hash</h3><p>A cryptographic hash derives a fixed-length digest from input. It is not designed to be decrypted. Compare against a digest from a trusted source; an attacker who replaces both a file and its advertised digest can defeat a careless check.</p></div></section><section class="lesson-point"><span class="field-point-number" aria-hidden="true">03</span><div><h3>Store passwords differently</h3><p>Password storage needs a purpose-built password-hashing scheme with a unique salt and appropriate cost. A fast, ordinary file hash is not an adequate password-storage design.</p></div></section></div>
+            </div>
+            <section class="example-box field-specimen"><p class="eyebrow"><span>Field example</span><span>07 / A</span></p><div><h3>Put it in context</h3><p>A fictional team needs to read archived invoices next year, so recoverable encryption fits that need. Its password verifier should instead compare a properly derived password hash, rather than keep passwords ready for routine decryption.</p></div></section>
+          </div>
+          <div class="field-lesson-media"><section class="lesson-motion" aria-labelledby="motion-title-networks-7">
+ <div class="motion-heading"><span class="motion-kicker">SEE IT UNFOLD</span><h3 id="motion-title-networks-7">Two jobs for the same data</h3><p>Follow the sequence, or move one step at a time.</p></div>
+ <div class="motion-step-picker" role="group" aria-label="Choose a diagram step" hidden><button type="button" data-motion-step="0" aria-pressed="true">Start with an invoice</button><button type="button" data-motion-step="1" aria-pressed="false">Encrypt for recovery</button><button type="button" data-motion-step="2" aria-pressed="false">Or hash for comparison</button><button type="button" data-motion-step="3" aria-pressed="false">Choose the right purpose</button></div>
+ <div class="motion-stage" aria-hidden="true"><div class="motion-nodes"><div class="motion-node is-active"><strong>Readable data</strong></div><div class="motion-node"><strong>Transform</strong></div><div class="motion-node"><strong>Result</strong></div></div><div class="motion-track"><span class="motion-token">Invoice</span></div></div>
+ <div class="motion-caption" hidden><p class="motion-step-title"></p><p class="motion-step-copy"></p></div>
+ <div class="motion-controls" hidden><button type="button" data-motion="play">Play sequence</button><button type="button" data-motion="back">Back</button><button type="button" data-motion="next">Next step</button><button type="button" data-motion="reset">Restart</button><span class="motion-count"></span></div><p class="motion-preference" hidden>Reduced motion is on. Use Next step to explore without animation.</p><span class="sr-only motion-announcement" role="status" aria-live="polite"></span>
+ <details class="motion-transcript" open><summary>Read all 4 steps</summary><ol><li data-node="0" data-token="Invoice"><strong>Start with an invoice</strong><p>Fictional input: invoice total 42. These labels illustrate concepts; no cryptographic operation is performed.</p></li><li data-node="1" data-token="Data + key"><strong>Encrypt for recovery</strong><p>An encryption scheme produces ciphertext. Authorized decryption can recover the invoice using the appropriate key.</p></li><li data-node="2" data-token="Digest"><strong>Or hash for comparison</strong><p>A hash produces a digest to compare. It is not designed to turn back into the invoice.</p></li><li data-node="0" data-token="Recover or compare?"><strong>Choose the right purpose</strong><p>Keep recoverable invoices with appropriate encryption. Use a trusted reference for integrity checks and a dedicated scheme for passwords.</p></li></ol></details>
+ </section><figure class="lesson-visual lv-kind-compare" aria-labelledby="visual-title-networks-7"><div class="lv-heading"><span class="lv-kicker">SEE THE IDEA</span><h3 id="visual-title-networks-7">Choose by the job</h3><p>Compare the parts before making a security decision.</p></div><ul class="lv-compare" data-lv-count="3"><li><strong>Read an invoice later</strong><p>Use appropriate encryption and protect the keys.</p></li><li><strong>Compare file bytes</strong><p>Compare a hash with a trusted expected digest.</p></li><li><strong>Verify a password</strong><p>Use a dedicated salted password-hashing scheme.</p></li></ul><figcaption>Encrypt for authorized recovery. Hash for appropriate comparisons. Protect the source of the expected value.</figcaption><div class="lv-reflect"><span class="lv-reflect-label">Read the visual</span><p class="lv-reflect-question" id="visual-question-networks-7">Which statement correctly distinguishes hashing from encryption?</p><details class="answer-reveal"><summary aria-describedby="visual-question-networks-7">Show answer</summary><p>A hash is not designed for decryption. Matching a trusted digest helps check a file’s bytes, not its safety.</p></details></div></figure></div>
+          <div class="lesson-stage-actions" hidden><button class="button primary" data-lesson-stage="try">Try the check-in <span aria-hidden="true">→</span></button><span>One question. Feedback that explains why.</span></div>
+        </section>
+        <section id="try" data-lesson-panel="try" aria-labelledby="try-heading">
+          <h2 id="try-heading" class="stage-heading" tabindex="-1">Make a decision.</h2>
+          <p class="stage-description">Answer the check-in correctly to complete this lesson.</p>
+          
+          <div id="lesson-checkin" tabindex="-1"><noscript><p>Enable JavaScript for this check-in and local progress tracking.</p></noscript></div>
+          <div class="lesson-stage-actions" hidden><button class="inline-link" data-lesson-stage="learn">Revisit the explanation</button></div>
+        </section>
+        <section id="recap" data-lesson-panel="recap" aria-labelledby="recap-heading">
+          <div class="field-recap-grid">
+            <div>
+              <h2 id="recap-heading" class="stage-heading" tabindex="-1">Take this with you.</h2>
+              <p class="lesson-takeaway">Encrypt for authorized recovery. Hash for appropriate comparisons. Protect the source of the expected value.</p>
+              
+              
+              <div id="lesson-recap-actions" class="dialog-actions" hidden><a class="button primary" href="#lesson-checkin">Go to the check-in</a></div>
+              <p id="page-lesson-status" role="status" aria-live="polite"></p>
+              <template id="lesson-next-action"><a class="button primary" href="/lessons/email-authentication-spf-dkim-dmarc/">Next lesson: Follow an email through its trust checks</a></template>
+            </div>
+            <div class="field-recap-extras">
+              
+              <details class="lesson-page-sources"><summary>Read the original sources</summary><ul><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP: Password storage</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP: Cryptographic storage</a></li></ul></details>
+            </div>
+          </div>
+        </section>
+        <nav class="lesson-neighbors" aria-label="Adjacent lessons"><a href="/lessons/tcp-connections-and-reliability/" rel="prev"><small>Previous lesson</small>Follow a TCP connection</a><a href="/lessons/email-authentication-spf-dkim-dmarc/" rel="next"><small>Next lesson</small>Follow an email through its trust checks</a></nav>
+      </article>
+      <aside class="lesson-page-path" aria-label="Lessons in this path">
+        <details><summary>Network foundations</summary><p class="path-local-progress" data-path-progress="networks"></p><ol><li><a href="/lessons/how-dns-works/">From a name to a destination</a></li><li><a href="/lessons/network-segmentation/">Give your network some boundaries</a></li><li><a href="/lessons/https-and-tls/">What HTTPS does, and does not, mean</a></li><li><a href="/lessons/understanding-firewall-rules/">Read a firewall rule as a sentence</a></li><li><a href="/lessons/vpn-tunnels-and-limits/">Know where your VPN tunnel ends</a></li><li><a href="/lessons/tcp-connections-and-reliability/">Follow a TCP connection</a></li><li><a href="/lessons/hashing-versus-encryption/" aria-current="page">Hashing is not encryption</a></li><li><a href="/lessons/email-authentication-spf-dkim-dmarc/">Follow an email through its trust checks</a></li></ol></details>
+        <a class="inline-link" href="/lessons/">Explore all lessons</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer container"><div class="footer-top"><a class="brand site-brand" href="/" aria-label="MyCyberTutor home"><span class="brand-mark"><img src="/assets/home/ct-mark-34w-v1.webp" srcset="/assets/home/ct-mark-34w-v1.webp 34w, /assets/home/ct-mark-68w-v1.webp 68w, /assets/home/ct-mark-102w-v1.webp 102w" sizes="(max-width: 520px) 27px, 33px" width="34" height="26" loading="lazy" decoding="async" alt="MyCyberTutor's interlocking C and T monogram"></span><span>mycybertutor<span class="brand-dot">.</span></span></a><p>Cybersecurity, one small win at a time.</p><a href="/#paths">Find your next lesson <svg class="icon"><use href="#i-arrow"/></svg></a></div><div class="footer-bottom"><span>© <span id="copyright-year">2026</span> MyCyberTutor · <a href="https://hiser.digital/">Made by Nicholas Hiser</a></span><div><a class="footer-resource-link" href="/sources/">Content &amp; sources</a><a class="footer-resource-link" href="/privacy/">Privacy &amp; local data</a><a class="footer-resource-link" href="/analytics/">Analytics &amp; opt-out</a><a class="footer-resource-link" href="/learning-guidelines/">Learning guidelines</a></div><span>Made for the curious.</span></div></footer>
+  <dialog id="learning-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="dialog-brand"><svg class="icon"><use href="#i-book"/></svg> YOUR LEARNING SPACE</span><button class="icon-button" id="dialog-close" aria-label="Close learning space"><svg class="icon"><use href="#i-close"/></svg></button></div><div id="dialog-content"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="storage-warning" class="storage-warning" role="status" hidden>This browser cannot save progress. Export a backup from My progress before leaving this page.</div>
+  <input id="progress-import" type="file" accept="application/json,.json" hidden aria-label="Choose a MyCyberTutor progress backup">
+  
+</body>
+</html>

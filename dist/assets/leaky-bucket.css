@@ -1,0 +1,36 @@
+/* Leaky Bucket: policy editor and access log on top of the shared ops-desk styles (firewall-lockout.css). */
+.lb-panel { position: sticky; top: 14px; }
+.lb-term-title b, .fw-term-title b { color: var(--term-ink); font-weight: 500; }
+.lb-editor-wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); height: min(52vh, 470px); min-height: 300px; border-bottom: 1px solid #ffffff17; }
+.lb-gutter { margin: 0; padding: 14px 10px 14px 14px; overflow: hidden; text-align: right; color: #97a5ab; font: 400 13.5px/1.55 var(--field-mono); user-select: none; border-right: 1px solid #ffffff12; min-width: 3.2em; }
+.lb-gutter b { color: var(--term-err); font-weight: 700; }
+.lb-editor { width: 100%; height: 100%; margin: 0; padding: 14px 16px; resize: none; border: 0; outline: none; background: transparent; color: var(--term-ink); font: 400 13.5px/1.55 var(--field-mono); tab-size: 2; white-space: pre; overflow: auto; caret-color: var(--field-signal); scrollbar-color: #ffffff30 transparent; }
+.lb-editor:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #9fd6a855; }
+.lb-editor[readonly] { opacity: .55; cursor: not-allowed; }
+.lb-toolbar { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 12px; background: #0e1c23; }
+.lb-dark.secondary { color: var(--term-ink); border-color: #ffffff40; }
+.lb-dark.quiet { color: var(--term-dim); }
+.lb-errors { margin: 0; padding: 10px 14px; background: #3a1710; color: #ffd5c7; font-size: .88rem; border-top: 2px solid var(--term-err); }
+.lb-errors[hidden] { display: none; }
+.lb-errors ul { margin: 4px 0 0; padding-left: 1.1em; display: grid; gap: 3px; }
+.lb-errors p { margin: 4px 0 0; }
+.lb-log-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 8px 14px 0; border-top: 1px solid #ffffff17; }
+.lb-log-head h3 { margin: 0; font: 500 .78rem var(--field-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--term-dim); }
+.lb-log-head span { font-size: .75rem; color: var(--term-dim); }
+.lb-log { height: 150px; overflow: auto; padding: 6px 14px 12px; font: 400 11.5px/1.55 var(--field-mono); color: var(--term-dim); scrollbar-color: #ffffff30 transparent; }
+.lb-row { white-space: pre; }
+.lb-row.deny { color: #8fa39f; }
+.lb-row.deny::after { content: ''; }
+.lb-row.leak { color: var(--term-err); font-weight: 600; }
+.lb-row.lb-you { color: var(--term-prompt); }
+.lb-row.lb-note { color: var(--term-sys); font-style: italic; white-space: pre-wrap; }
+.lb-who-note { margin: -4px 0 8px; font-size: .84rem; color: var(--field-muted); }
+.lb-anatomy { margin: 0 0 10px; font-size: 13px; line-height: 1.5; }
+.lb-steps { margin: 0 0 10px; padding-left: 1.3em; display: grid; gap: 4px; }
+.lb-page .fw-ghost { max-height: 280px; white-space: pre; }
+@media (max-width: 1100px) { .lb-panel { position: static; } }
+@media (max-width: 720px) {
+  .lb-editor-wrap { height: 46vh; min-height: 260px; }
+  .lb-editor, .lb-gutter { font-size: 12.5px; }
+  .lb-log { height: 120px; font-size: 10.5px; }
+}
