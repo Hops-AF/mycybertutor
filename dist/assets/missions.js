@@ -12,11 +12,11 @@ window.MYCT_MISSIONS = (() => {
   };
   const fresh = () => ({stage:'offer',clues:[],notice:''});
   function clean(raw) {
-    return Object.fromEntries([ID,'signal-run','data-rescue','soc-shift','packet-journey','fake-recruiter','code-chat','firewall-lockout','leaky-bucket','persistence-hunt'].filter(id=>raw&&['started','complete'].includes(raw[id])).map(id=>[id,raw[id]]));
+    return Object.fromEntries([ID,'signal-run','data-rescue','soc-shift','packet-journey','fake-recruiter','code-chat','firewall-lockout','leaky-bucket','persistence-hunt','permission-denied'].filter(id=>raw&&['started','complete'].includes(raw[id])).map(id=>[id,raw[id]]));
   }
   function merge(a,b) {
     const x=clean(a), y=clean(b);
-    const out={...x,...y};for(const id of [ID,'signal-run','data-rescue','soc-shift','packet-journey','fake-recruiter','code-chat','firewall-lockout','leaky-bucket','persistence-hunt'])if(x[id]==='complete'||y[id]==='complete')out[id]='complete';return out;
+    const out={...x,...y};for(const id of [ID,'signal-run','data-rescue','soc-shift','packet-journey','fake-recruiter','code-chat','firewall-lockout','leaky-bucket','persistence-hunt','permission-denied'])if(x[id]==='complete'||y[id]==='complete')out[id]='complete';return out;
   }
   function step(s, action) {
     if(s.stage==='offer' && action==='inspect') return {...s,stage:'inspect',notice:'Good pause. Inspect all three clues before deciding.'};
@@ -171,7 +171,8 @@ window.MYCT_MISSIONS = (() => {
       'code-chat':'Sign-in code challenge', 'fake-recruiter':'Fake recruiter', 'fake-store':'Fake store',
       'signal-run':'Signal Run', 'data-rescue':'Data Rescue', 'packet-journey':'Packet Journey',
       'soc-shift':'SOC Shift', 'firewall-lockout':'Firewall Lockout', 'leaky-bucket':'Leaky Bucket',
-      'persistence-hunt':'Persistence Hunt'
+      'persistence-hunt':'Persistence Hunt',
+      'permission-denied':'Permission Denied'
     };
     return Object.entries(clean(state.missions))
       .sort(([,a], [,b]) => Number(a === 'complete') - Number(b === 'complete'))

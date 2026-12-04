@@ -15,6 +15,7 @@ GROUPS = {
         ('COMMAND-LINE LAB · ABOUT 20 MINUTES', 'Firewall Lockout', 'Configure a simulated firewall from an IOS-style command line. Close three tickets, learn why rule order matters, and meet the deny line every access list hides.', '/games/firewall-lockout/', 'Open the firewall console'),
         ('CLOUD LAB · ABOUT 15 MINUTES', 'Leaky Bucket', 'Write the access policy for a cloud storage bucket. Fix broken images without leaking customer data, and learn why one Deny beats every Allow.', '/games/leaky-bucket/', 'Open the bucket policy'),
         ('LINUX COMMAND LINE · ABOUT 25 MINUTES', 'Persistence Hunt', 'Clean up a compromised Linux server. Kill a crypto-miner that keeps coming back, find the backdoor, and remove every foothold so it stays gone.', '/games/persistence-hunt/', 'Log in to the server'),
+        ('LINUX COMMAND LINE · ABOUT 20 MINUTES', 'Permission Denied', 'Fix real permission problems on a Linux server: broken uploads, readable secrets and a shared team folder. Learn why chmod 777 is never the answer.', '/games/permission-denied/', 'Fix the permissions'),
     ]),
 }
 

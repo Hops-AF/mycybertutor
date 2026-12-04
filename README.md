@@ -18,7 +18,7 @@ npm start
 
 Open [the local site](http://127.0.0.1:8798/). This preview runs the site’s request handler, grades quizzes, and serves included images, fonts, and videos from your checkout. It runs without accounts, API keys, or a cloud storage bucket. Analytics is disabled in the public configuration.
 
-Try [Packet Journey](http://127.0.0.1:8798/games/packet-journey/) to follow a request and diagnose five network problems, or [browse the lessons](http://127.0.0.1:8798/lessons/).
+Try [Packet Journey](http://127.0.0.1:8798/games/packet-journey/) to follow a request and diagnose five network problems, try [Permission Denied](http://127.0.0.1:8798/games/permission-denied/) to repair Linux file permissions, or [browse the lessons](http://127.0.0.1:8798/lessons/).
 
 ## Work on the site
 

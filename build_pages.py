@@ -264,6 +264,8 @@ def generate(data, root):
             packet_link += ('\n              ' if packet_link else '') + '<section class="example-box"><h2>Write the policy yourself in Leaky Bucket</h2><p>Fix a cloud storage bucket from its access policy. See what <code>"Principal": "*"</code> really exposes, why one Deny beats every Allow, and how to guard backups against ransomware.</p><a class="inline-link" href="/games/leaky-bucket/">Open the bucket policy →</a></section>'
         if lesson_id == 'soc-3':
             packet_link += ('\n              ' if packet_link else '') + '<section class="example-box"><h2>Clean up a server in Persistence Hunt</h2><p>Investigate a simulated compromised Linux server from the command line. Find out why killing the malware isn’t enough, and remove every way the attacker can get back in.</p><a class="inline-link" href="/games/persistence-hunt/">Log in to the server →</a></section>'
+        if lesson_id == 'systems-3':
+            packet_link += ('\n              ' if packet_link else '') + '<section class="example-box"><h2>Fix it yourself in Permission Denied</h2><p>Repair permissions on a simulated Linux server from the command line. Get uploads working without <code>chmod 777</code>, share a secret with exactly one app, and set up a team folder with groups and setgid.</p><a class="inline-link" href="/games/permission-denied/">Fix the permissions →</a></section>'
         title_words = lesson['title'].split()
         accent_at = max(1, len(title_words) - 2)
         if ': ' in lesson['title']:

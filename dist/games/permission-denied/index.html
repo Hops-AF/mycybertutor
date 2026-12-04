@@ -1,0 +1,344 @@
+<!doctype html>
+<html data-field-surface="activity" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Permission Denied: Linux File Permissions Lab | MyCyberTutor</title>
+  <meta name="description" content="Fix real permission problems on a simulated Linux server: broken uploads, readable secrets and a shared team folder. Learn chmod, chown, groups and setgid, and why chmod 777 is never the fix. Free beginner Linux lab.">
+  <meta name="theme-color" content="#101e26">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://mycybertutor.com/games/permission-denied/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Permission Denied | MyCyberTutor">
+  <meta property="og:description" content="chmod 777 made the error go away. It also let a stolen account plant a web shell. Fix Linux permissions the right way on a simulated server.">
+  <meta property="og:url" content="https://mycybertutor.com/games/permission-denied/">
+  <meta property="og:image" content="https://mycybertutor.com/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MyCyberTutor. Cyber skills. Real confidence.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg?v=ct2" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=cf382d0734cf">
+  <link rel="stylesheet" href="/assets/field-theme.css?v=284294bd7bc4">
+  <link rel="stylesheet" href="/assets/field-activities.css?v=389ddf52d7f5">
+  <link rel="stylesheet" href="/assets/firewall-lockout.css?v=0fe063fc868f">
+  <link rel="stylesheet" href="/assets/persistence-hunt.css?v=845f952ac0d1">
+  <link rel="stylesheet" href="/assets/persistence-intro.css?v=69e418e422c4">
+  <script src="/assets/content.js?v=c143c4aa4198" defer></script>
+  <script src="/assets/analytics-config.js?v=9dadc4ed696e" defer></script>
+  <script src="/assets/analytics.js?v=71c69c10cc23" defer></script>
+  <script src="/assets/permission-core.js?v=ae914da1279e" defer></script>
+  <script src="/assets/permission-denied.js?v=d0c56473476c" defer></script>
+<!-- FIELD_GUIDE_START -->
+  <link rel="stylesheet" href="/assets/field-theme.css?v=284294bd7bc4">
+  <link rel="stylesheet" href="/assets/field-activities.css?v=389ddf52d7f5">
+<!-- FIELD_GUIDE_END -->
+</head>
+<body class="field-activity fw-page ph-page pd-page">
+  <a class="fw-skip" id="ph-skip" href="#ph-intro">Skip to the introduction</a>
+  <header class="fw-head">
+    <a class="brand site-brand" href="/" aria-label="MyCyberTutor home"><span class="brand-mark"><img src="/assets/home/ct-mark-34w-v1.webp" srcset="/assets/home/ct-mark-34w-v1.webp 34w, /assets/home/ct-mark-68w-v1.webp 68w, /assets/home/ct-mark-102w-v1.webp 102w" sizes="(max-width: 520px) 27px, 33px" width="34" height="26" alt="MyCyberTutor's interlocking C and T monogram"></span><span>mycybertutor<span class="brand-dot">.</span></span></a>
+    <nav aria-label="Site"><a href="/games/">All games</a><a id="ph-intro-link" href="./" hidden>Workspace tour</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="ph-intro" id="ph-intro" aria-labelledby="ph-title">
+      <div class="ph-intro-copy">
+        <h1 id="ph-title">Permission Denied<span>.</span></h1>
+        <p>Customer uploads are failing with “Permission denied”. Get the shop working again without opening the server to everyone, including a stolen account.</p>
+      </div>
+      <figure class="ph-preview-figure">
+        <div class="ph-preview" id="ph-preview" aria-hidden="true">
+          <div class="ph-preview-console">
+            <div class="ph-preview-term-bar">
+              <strong>Server terminal</strong>
+              <span class="ph-preview-tool ph-preview-commands">Commands</span>
+              <span class="ph-preview-tool ph-preview-desk">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M14 5v14M17 9h2m-2 3h2m-2 3h2"/></svg>
+              </span>
+            </div>
+            <div class="ph-preview-screen">
+              <p class="ph-preview-connection">Connected to web01.</p>
+              <div class="ph-preview-line"><span class="ph-preview-prompt">analyst@web01:~$</span> <span class="ph-preview-command">groups</span><span class="ph-preview-caret"></span></div>
+              <p class="ph-preview-result">analyst adm sudo</p>
+            </div>
+            <div class="ph-preview-commands-window">
+              <strong>Command reference</strong>
+              <p><code>groups</code> Show the groups you’re in.</p>
+            </div>
+            <div class="ph-preview-desk-window">
+              <strong>Case desk</strong>
+              <div class="ph-preview-desk-tabs"><span>Objectives</span><span>Activity</span><span>Hints</span></div>
+            </div>
+          </div>
+          <div class="ph-preview-checklist">
+            <strong>Practice checklist</strong>
+            <ul><li><span class="ph-preview-checkmark">✓</span><span>Find out which groups you belong to</span></li></ul>
+          </div>
+          <div class="ph-preview-bubbles">
+            <p class="ph-preview-bubble" data-preview-step="terminal"><strong>Terminal</strong> Type <code>groups</code> at the prompt and press Enter.</p>
+            <p class="ph-preview-bubble" data-preview-step="output"><strong>Read the output</strong> You’re in three groups: <code>analyst</code>, <code>adm</code> and <code>sudo</code>.</p>
+            <p class="ph-preview-bubble" data-preview-step="commands"><strong>Commands</strong> Look up syntax and examples you can adapt.</p>
+            <p class="ph-preview-bubble" data-preview-step="desk"><strong>Case desk</strong> View objectives, see what changed, or get a hint.</p>
+            <p class="ph-preview-bubble" data-preview-step="checklist"><strong>Checklist</strong> The practice task checks off when the answer appears.</p>
+          </div>
+          <span class="ph-preview-progress" id="ph-preview-progress"></span>
+        </div>
+        <figcaption class="ph-preview-caption">
+          <span>Workspace walkthrough</span>
+          <span class="ph-preview-controls">
+            <button type="button" class="ph-preview-replay" id="ph-preview-toggle" hidden>Pause</button>
+            <button type="button" class="ph-preview-replay" id="ph-preview-replay" aria-label="Replay workspace preview" hidden>Replay</button>
+          </span>
+        </figcaption>
+      </figure>
+      <details class="ph-intro-transcript">
+        <summary>Read the walkthrough</summary>
+        <dl class="ph-intro-legend" aria-label="Workspace controls">
+          <div><dt>Terminal</dt><dd>Type <code>groups</code> and press Enter. The terminal replies <code>analyst adm sudo</code>.</dd></div>
+          <div><dt>Checklist</dt><dd>The task to find your groups checks off when the answer appears.</dd></div>
+          <div><dt>Commands</dt><dd>Look up syntax and examples.</dd></div>
+          <div><dt>Case desk</dt><dd>Open Objectives, Activity, or Hints.</dd></div>
+        </dl>
+      </details>
+      <div class="ph-intro-actions">
+        <a class="ph-intro-next" id="ph-enter" href="?practice=1">Try the terminal</a>
+      </div>
+    </section>
+    <div id="ph-lab" hidden>
+    <section class="fw-intro" aria-labelledby="ph-title">
+      <div id="ph-workspace-heading">
+        <p class="fw-lede" id="ph-case-title">Linux file permissions simulation</p>
+      </div>
+    </section>
+
+    <section class="ph-mission-brief fw-card" id="ph-brief" aria-labelledby="ph-brief-title" hidden>
+      <p class="ph-brief-kicker">Mission brief</p>
+      <h2 id="ph-brief-title" tabindex="-1"></h2>
+      <p id="ph-brief-from"></p>
+      <p id="ph-brief-body"></p>
+      <div class="ph-brief-objective">
+        <h3>First objective</h3>
+        <p id="ph-brief-objective"></p>
+      </div>
+      <div class="ph-brief-actions">
+        <button type="button" class="fw-btn primary" id="ph-begin">Begin mission</button>
+      </div>
+    </section>
+
+    <div class="fw-workspace" id="ph-workspace">
+      <section class="fw-terminal-panel" aria-labelledby="ph-term-title">
+        <div class="fw-term-bar">
+          <div>
+            <h2 id="ph-term-title" class="fw-term-title">Server terminal</h2>
+            <span class="ph-session-label" id="ph-session-label"></span>
+          </div>
+          <div class="ph-terminal-actions">
+            <span class="fw-session-state" id="ph-clock" data-state="on" title="Simulated server time">09:40</span>
+            <button type="button" class="fw-term-btn" id="ph-ref-open" aria-controls="ph-ref" aria-expanded="false">Commands</button>
+            <button type="button" class="fw-term-btn ph-desk-toggle" id="ph-desk-open" aria-label="Case desk" title="Case desk" aria-haspopup="dialog" aria-controls="ph-desk">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M14 5v14M17 9h2m-2 3h2m-2 3h2"/></svg>
+              <span class="ph-activity-notice" id="ph-activity-notice" aria-hidden="true" hidden></span>
+            </button>
+          </div>
+        </div>
+        <div class="fw-screen" id="ph-screen">
+          <div class="fw-output" id="ph-output" role="log" aria-live="polite" aria-relevant="additions" aria-label="Server terminal output"></div>
+          <form class="fw-line" id="ph-form" autocomplete="off">
+            <span class="fw-prompt" id="ph-prompt" aria-hidden="true"></span>
+            <label class="sr-only" for="ph-input">Terminal command</label>
+            <input id="ph-input" class="fw-input" type="text" maxlength="3000" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go">
+          </form>
+        </div>
+        <div class="ph-command-feedback" id="ph-command-feedback" hidden>
+          <span id="ph-feedback-text" role="status"></span>
+          <button type="button" class="ph-feedback-link" id="ph-feedback-link" aria-controls="ph-ref"></button>
+        </div>
+        <div class="ph-terminal-tools" id="ph-terminal-tools">
+          <details class="ph-keyboard">
+            <summary>Terminal keys</summary>
+            <div class="fw-keys" aria-label="Terminal keys">
+              <button type="button" data-key="tab">Tab</button>
+              <button type="button" data-key="up" aria-label="Previous command">↑</button>
+              <button type="button" data-key="down" aria-label="Next command">↓</button>
+              <button type="button" data-key="sudo">sudo</button>
+              <button type="button" data-key="pipe">|</button>
+              <button type="button" data-key="ctrlc">Ctrl‑C</button>
+            </div>
+            <p class="fw-keys-note" id="ph-keys-note"><kbd>Tab</kbd> completes a path when there’s a match. <kbd>↑</kbd> recalls your last command.</p>
+          </details>
+        </div>
+        <p class="fw-keys-note" id="ph-save-note" role="status">Ticket progress saves in this browser.</p>
+      </section>
+
+      <div class="ph-support-rail">
+        <section class="fw-card fw-checks ph-checklist-card" aria-labelledby="ph-checks-title">
+          <h2 id="ph-checks-title">Completion checklist</h2>
+          <ul id="ph-checklist" class="fw-checklist"></ul>
+          <p class="ph-objective-instruction" id="ph-objective-instruction" hidden></p>
+          <p class="sr-only" id="ph-objective-status" role="status"></p>
+          <button type="button" class="fw-btn primary" id="ph-advance" hidden>Continue</button>
+          <button type="button" class="fw-btn secondary" id="ph-review" hidden>View mission result</button>
+          <div class="ph-watch" id="ph-watch-controls"><button type="button" class="fw-btn secondary" id="ph-watch" aria-describedby="ph-watch-note">Watch the next hour</button><p id="ph-watch-note">Skips ahead and stops if anything breaks or is abused.</p></div>
+        </section>
+        <aside class="ph-reference" id="ph-ref" aria-labelledby="ph-ref-title" hidden>
+          <div class="ph-reference-head">
+            <h2 id="ph-ref-title" tabindex="-1">Command reference</h2>
+            <div class="ph-reference-actions">
+              <button type="button" class="fw-btn quiet" id="ph-ref-terminal">Focus terminal</button>
+              <button type="button" class="fw-btn quiet" id="ph-ref-close">Minimize</button>
+            </div>
+          </div>
+          <div class="ph-reference-content" id="ph-ref-content" role="region" aria-label="Command examples" tabindex="0">
+            <p>Replace uppercase placeholders with values from your case.</p>
+            <div class="fw-ref-grid">
+              <section>
+                <h3 id="ph-ref-permissions" tabindex="-1">Who can do what</h3>
+                <ul class="fw-snips">
+                  <li><code>ls -l PATH</code><span>Show the mode, owner and group, like <code>-rw-r----- root www-data</code>. Use <code>ls -ld DIR</code> for the folder itself.</span></li>
+                  <li><code>stat -c '%a %U:%G %n' PATH</code><span>Show the mode as a number (like <code>640</code>) with the owner and group.</span></li>
+                  <li><code>namei -l PATH</code><span>Show every folder on the way to a file. You need <code>x</code> on each one to reach it.</span></li>
+                  <li><code>sudo -u USER COMMAND</code><span>Test access as another account, e.g. <code>sudo -u www-data touch DIR/test</code>.</span></li>
+                  <li><code>find PATH -perm -o+w</code><span>Find anything every account can write to. <code>-user</code> and <code>-group</code> filter by owner.</span></li>
+                </ul>
+              </section>
+              <section>
+                <h3 id="ph-ref-groups" tabindex="-1">Users and groups</h3>
+                <ul class="fw-snips">
+                  <li><code>id USER</code><span>Show an account’s main group and every extra group.</span></li>
+                  <li><code>groups USER</code><span>A shorter list of the same groups.</span></li>
+                  <li><code>getent group GROUP</code><span>List who is in a group.</span></li>
+                  <li><code>sudo usermod -aG GROUP USER</code><span>Add someone to a group. Keep the <code>-a</code>: without it, <code>-G</code> replaces their other groups.</span></li>
+                  <li><code>sudo gpasswd -d USER GROUP</code><span>Remove someone from a group.</span></li>
+                </ul>
+              </section>
+              <section>
+                <h3 id="ph-ref-changes" tabindex="-1">Changing permissions</h3>
+                <ul class="fw-snips">
+                  <li><code>sudo chown USER:GROUP PATH</code><span>Change the owner and group. <code>sudo chgrp GROUP PATH</code> changes only the group.</span></li>
+                  <li><code>sudo chmod 640 PATH</code><span>Set the mode as numbers: owner, group, other. r=4, w=2, x=1, so 6 = rw- and 4 = r--.</span></li>
+                  <li><code>sudo chmod g+w PATH</code><span>Add or remove one permission: <code>u</code>/<code>g</code>/<code>o</code> with <code>+</code>, <code>-</code> or <code>=</code>.</span></li>
+                  <li><code>sudo chmod g+s DIR</code><span>setgid on a folder: new files inside it get the folder’s group.</span></li>
+                  <li><code>-R</code><span>Apply to a folder and everything in it. Check the path first.</span></li>
+                </ul>
+              </section>
+              <section>
+                <h3 id="ph-ref-files" tabindex="-1">Files and paths</h3>
+                <ul class="fw-snips">
+                  <li><code>pwd</code><span>See your current directory. Paths starting with <code>/</code> are absolute.</span></li>
+                  <li><code>cd DIRECTORY</code><span>Move to a directory.</span></li>
+                  <li><code>ls -la PATH</code><span>List details, including names that begin with a dot.</span></li>
+                  <li><code>cat FILE</code><span>Read a file.</span></li>
+                  <li><code>sudo rm FILE</code><span>Remove a file.</span></li>
+                </ul>
+              </section>
+              <section>
+                <h3 id="ph-ref-logs" tabindex="-1">Reading logs</h3>
+                <ul class="fw-snips">
+                  <li><code>ls /var/log</code><span>Find available logs.</span></li>
+                  <li><code>tail -n 10 LOG</code><span>Read the last ten lines.</span></li>
+                  <li><code>grep 'PATTERN' LOG</code><span>Show lines that match a word or phrase.</span></li>
+                </ul>
+              </section>
+              <section>
+                <h3 id="ph-ref-syntax" tabindex="-1">Command syntax</h3>
+                <ul class="fw-snips">
+                  <li><code>grep 'two words' LOG</code><span>Use a matching pair of quotes to keep a phrase together.</span></li>
+                  <li><code>grep 'PATTERN' LOG | wc -l</code><span>A pipe passes output to the next command. Here, it counts matching lines.</span></li>
+                  <li><code>FIRST &amp;&amp; SECOND</code><span>Run the second command only if the first succeeds.</span></li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <section class="fw-recap" id="ph-recap" aria-labelledby="ph-recap-title" hidden>
+      <p class="eyebrow">FIELD NOTES</p>
+      <h2 id="ph-recap-title" tabindex="-1">Reading and fixing Linux permissions</h2>
+      <p class="fw-recap-lede">“Permission denied” means the check is doing its job. The fix is to give the right account the right access, not to switch the check off.</p>
+      <div class="fw-table-wrap">
+        <table class="fw-table">
+          <thead><tr><th scope="col">Situation</th><th scope="col">Tempting fix</th><th scope="col">Better fix</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">An app can’t write to a folder</th><td><code>chmod 777</code>: every account can write, including a stolen one</td><td>Give that one folder to the app’s account: <code>chown www-data DIR</code>, mode <code>755</code> or <code>750</code></td></tr>
+            <tr><th scope="row">A secret file is readable by everyone</th><td><code>chmod 600</code> while root owns it: the app is locked out too</td><td>Owner root, group = the app, mode <code>640</code>. Delete copies nobody needs.</td></tr>
+            <tr><th scope="row">SSH ignores a private key</th><td>Copying the key somewhere else</td><td><code>chmod 600</code> on the key, owned by the account that uses it</td></tr>
+            <tr><th scope="row">Someone needs a team folder</th><td><code>usermod -G team USER</code> (drops their other groups) or adding them to <code>sudo</code></td><td><code>usermod -aG team USER</code>: only the group they need</td></tr>
+            <tr><th scope="row">Teammates can’t add to each other’s folders</th><td>Making the folder world-writable</td><td>Group-owned folder with <code>g+w</code> and setgid (<code>chmod 2775</code>), so new folders keep the team’s group</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fw-caveat"><strong>Real servers have more layers.</strong> ACLs (<code>setfacl</code>), SELinux or AppArmor, umask settings and container user mappings can all allow or block access on top of the mode bits shown here. After a real compromise you would also disable the stolen account right away and check what it already read or changed.</p>
+      <div class="fw-habits">
+        <h3>The habit behind every ticket</h3>
+        <ol>
+          <li><strong>Find the account.</strong> Which user or service actually needs access? Check its config, <code>ps aux</code> or the log line.</li>
+          <li><strong>Read the current permissions.</strong> <code>ls -l</code>, <code>namei -l</code> and <code>id</code> tell you which class (owner, group or other) applies.</li>
+          <li><strong>Change the smallest thing.</strong> One folder, one group, one bit. Avoid <code>-R</code> on anything you haven’t looked at.</li>
+          <li><strong>Test as that account.</strong> <code>sudo -u USER</code> proves it works without guessing.</li>
+          <li><strong>Check who else got access.</strong> Every permission you add applies to everyone in that class.</li>
+        </ol>
+      </div>
+      <p class="fw-recap-links">Keep going: <a href="/lessons/users-groups-and-permissions/">Users, groups and permissions</a> · <a href="/lessons/least-privilege-access/">Least privilege access</a> · <a href="/games/persistence-hunt/">Persistence Hunt</a> · <a href="/games/">All games</a></p>
+    </section>
+
+    <details class="fw-notes">
+      <summary>What this simulation simplifies + original sources</summary>
+      <p>web01, build01, every account and every file are fictional. Nothing here runs on a real computer: the “server” is a small model in this page, and your commands never leave your browser. It checks owner, group and other permissions, search permission on every folder in a path, the setgid and sticky bits, and group membership the way Linux does, for a subset of common commands and options. ACLs, SELinux, capabilities and most umask details are left out.</p>
+      <p>Time on the server moves one minute every five seconds, and the “Watch the next hour” button fast-forwards it. The shop, the backup job, the developers and the stolen jsmith account follow a script. Group changes apply at the next login; the scripted jobs log in fresh each time, so you see the effect at once. The web shell, passwords and keys are placeholders; there is no malicious code or real secret in this lab.</p>
+      <ul>
+        <li><a href="https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html">GNU Coreutils: File permissions (modes, setgid on directories, the sticky bit)</a></li>
+        <li><a href="https://man7.org/linux/man-pages/man7/path_resolution.7.html">Linux man-pages: path_resolution(7), how access is checked</a></li>
+        <li><a href="https://man7.org/linux/man-pages/man8/usermod.8.html">Linux man-pages: usermod(8), -G and -a</a></li>
+        <li><a href="https://man.openbsd.org/ssh.1">OpenSSH ssh(1): private key files must not be accessible by others</a></li>
+        <li><a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">NIST SP 800-53 Rev. 5, AC-6: Least Privilege</a></li>
+        <li><a href="https://attack.mitre.org/techniques/T1505/003/">MITRE ATT&amp;CK T1505.003: Server Software Component: Web Shell</a></li>
+        <li><a href="https://attack.mitre.org/techniques/T1552/001/">MITRE ATT&amp;CK T1552.001: Unsecured Credentials: Credentials In Files</a></li>
+      </ul>
+    </details>
+    </div>
+    <noscript><section class="fw-noscript"><h2>This lab needs JavaScript</h2><p>The server simulation runs in your browser. Turn on JavaScript to start, or read <a href="/lessons/users-groups-and-permissions/">Users, groups and permissions</a>.</p></section></noscript>
+  </main>
+
+  <p class="sr-only" id="ph-announce" role="status" aria-live="assertive" aria-atomic="true"></p>
+
+  <footer class="site-footer fw-footer">
+    <p>© 2026 MyCyberTutor · <a href="https://hiser.digital/">Made by Nicholas Hiser</a></p>
+    <div><a href="/#progress">View saved progress</a><button type="button" data-analytics-settings>Analytics &amp; opt-out</button></div>
+    <details class="fw-privacy"><summary>Privacy &amp; saved progress</summary><p>This browser saves unfinished tickets, recent terminal history and your best results. Restart this ticket clears its unfinished run. Commands stay on this device. Optional usage analytics record lab starts and completions.</p></details>
+  <p class="footer-resources"><a class="footer-resource-link" href="/sources/">Content &amp; sources</a> · <a class="footer-resource-link" href="/privacy/">Privacy &amp; local data</a> · <a class="footer-resource-link" href="/analytics/">Analytics &amp; opt-out</a> · <a class="footer-resource-link" href="/learning-guidelines/">Learning guidelines</a></p></footer>
+
+  <dialog id="ph-desk" class="fw-dialog ph-case-dialog" aria-labelledby="ph-desk-title">
+    <div class="fw-dialog-head"><h2 id="ph-desk-title">Case desk</h2><form method="dialog"><button class="fw-btn quiet" value="close">Close</button></form></div>
+    <div class="ph-desk-nav" role="group" aria-label="Case desk panels">
+      <button type="button" data-ph-panel="objectives" aria-pressed="true" aria-controls="ph-panel-objectives">Objectives</button>
+      <button type="button" data-ph-panel="activity" aria-pressed="false" aria-controls="ph-panel-activity">Activity<span class="sr-only" id="ph-activity-unread" hidden> (new update)</span></button>
+      <button type="button" data-ph-panel="hints" aria-pressed="false" aria-controls="ph-panel-hints">Hints</button>
+    </div>
+    <section class="fw-card ph-desk-panel" id="ph-panel-objectives" aria-labelledby="ph-objectives-title">
+      <h3 id="ph-objectives-title">Incident report</h3>
+      <p id="ph-ticket-body"></p>
+    </section>
+    <section class="fw-card fw-traffic ph-desk-panel" id="ph-panel-activity" aria-labelledby="ph-status-title" hidden>
+      <h3 id="ph-status-title">Server activity</h3>
+      <ul id="ph-vitals" class="ph-vitals"></ul>
+      <ol id="ph-activity" class="ph-activity" aria-label="Recent activity"></ol>
+    </section>
+    <section class="fw-card fw-coach ph-desk-panel" id="ph-panel-hints" aria-labelledby="ph-coach-title" hidden>
+      <h3 id="ph-coach-title">Hints from Leo</h3>
+      <div id="ph-coach" aria-live="polite"></div>
+      <div class="fw-coach-actions"><button type="button" class="fw-btn secondary" id="ph-hint">Show a hint</button></div>
+    </section>
+    <div class="ph-desk-footer"><button type="button" class="fw-btn quiet" id="ph-restart" aria-haspopup="dialog">Restart this ticket</button></div>
+  </dialog>
+  <dialog id="ph-alarm" class="fw-dialog fw-dialog-alarm" aria-labelledby="ph-alarm-title"><div id="ph-alarm-body"></div></dialog>
+  <dialog id="ph-done" class="fw-dialog" aria-labelledby="ph-done-title"><div id="ph-done-body"></div></dialog>
+  <dialog id="ph-restart-dialog" class="fw-dialog" aria-labelledby="ph-restart-title">
+    <h2 id="ph-restart-title">Restart this ticket?</h2>
+    <p>This clears your saved work on this ticket and returns the server to its starting state. Closed tickets and best results are kept.</p>
+    <form method="dialog" class="fw-dialog-actions"><button class="fw-btn secondary" value="cancel" autofocus>Keep working</button><button class="fw-btn primary" value="restart">Restart ticket</button></form>
+  </dialog>
+</body>
+</html>

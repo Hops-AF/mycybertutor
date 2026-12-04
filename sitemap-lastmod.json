@@ -36,8 +36,8 @@
     "sha256": "bc0c0c63c32ba26da9da87a04ed40236ad6e6651b8ec253f7ef2bc710a5ec87b"
   },
   "/games/": {
-    "lastmod": "2026-12-01",
-    "sha256": "43d0daa72a12694ec14b8214b43fd177e2653713ee76300031aab05dfdd5bf54"
+    "lastmod": "2026-12-04",
+    "sha256": "88232ebf17326ae5f70bacb37e5859c9ab1b4c5c71012685533cc95385e56d0b"
   },
   "/games/data-rescue/": {
     "lastmod": "2026-11-24",
@@ -54,6 +54,10 @@
   "/games/packet-journey/": {
     "lastmod": "2026-12-02",
     "sha256": "c4924699bb09090bdccd4ed25c7926973133ab2063512b7e91c92af233fb8044"
+  },
+  "/games/permission-denied/": {
+    "lastmod": "2026-12-04",
+    "sha256": "28ac80c2921f873dd90239ae1e60db7e9fdb65ae6e898361ceb13627984b0f58"
   },
   "/games/persistence-hunt/": {
     "lastmod": "2026-12-02",
@@ -436,8 +440,8 @@
     "sha256": "4952deda8b06a5371fcceaad21789d068d1b32c6dffe3917076e2afc6bad8f3d"
   },
   "/lessons/users-groups-and-permissions/": {
-    "lastmod": "2026-12-01",
-    "sha256": "f4f3de46692534b9ce03fd3f2b6b9218b2bd659ff3058c99d38bba9a15d1b797"
+    "lastmod": "2026-12-04",
+    "sha256": "e09632e0847fe8e6396c1e355158df8dee89c2f4e4c3ac6a44048ecba60afba5"
   },
   "/lessons/verify-invoice-changes/": {
     "lastmod": "2026-12-01",

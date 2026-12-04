@@ -23,7 +23,7 @@ class Page(HTMLParser):
 
 sitemap = ElementTree.parse(ROOT/'sitemap.xml')
 urls = [node.text for node in sitemap.findall('.//{*}loc')]
-expected = ['https://mycybertutor.com/'] + ['https://mycybertutor.com'+l['url'] for l in data['lessons']] + ['https://mycybertutor.com/careers/'+p['slug']+'/' for p in data['paths'] if p.get('career')] + ['https://mycybertutor.com/games/signal-run/','https://mycybertutor.com/games/data-rescue/','https://mycybertutor.com/games/soc-shift/','https://mycybertutor.com/games/packet-journey/','https://mycybertutor.com/games/firewall-lockout/','https://mycybertutor.com/games/leaky-bucket/','https://mycybertutor.com/games/persistence-hunt/','https://mycybertutor.com/challenges/fake-recruiter/','https://mycybertutor.com/challenges/code-chat/','https://mycybertutor.com/challenges/','https://mycybertutor.com/games/','https://mycybertutor.com/shorts/']
+expected = ['https://mycybertutor.com/'] + ['https://mycybertutor.com'+l['url'] for l in data['lessons']] + ['https://mycybertutor.com/careers/'+p['slug']+'/' for p in data['paths'] if p.get('career')] + ['https://mycybertutor.com/games/signal-run/','https://mycybertutor.com/games/data-rescue/','https://mycybertutor.com/games/soc-shift/','https://mycybertutor.com/games/packet-journey/','https://mycybertutor.com/games/firewall-lockout/','https://mycybertutor.com/games/leaky-bucket/','https://mycybertutor.com/games/persistence-hunt/','https://mycybertutor.com/games/permission-denied/','https://mycybertutor.com/challenges/fake-recruiter/','https://mycybertutor.com/challenges/code-chat/','https://mycybertutor.com/challenges/','https://mycybertutor.com/games/','https://mycybertutor.com/shorts/']
 expected.extend('https://mycybertutor.com'+url for url in ['/challenges/fake-store/', '/lessons/', '/paths/essentials/', '/paths/networks/', '/paths/cloud/', '/glossary/', '/practice/suspicious-inbox/', '/privacy/', '/analytics/', '/sources/', '/learning-guidelines/'])
 assert set(urls) == set(expected) and len(urls) == len(expected)
 home = Page((ROOT/'index.html').read_text())
@@ -120,7 +120,8 @@ assert {'/assets/firewall-core.js', '/assets/firewall-lockout.js'} <= {
 for entry in ['games/index.html', 'lessons/understanding-firewall-rules/index.html']:
     assert lockout_url in {a.get('href') for a in Page((ROOT/entry).read_text()).attrs('a')}, entry
 for slug, scripts, lesson in [('leaky-bucket', {'/assets/bucket-core.js', '/assets/leaky-bucket.js'}, 'private-cloud-storage'),
-                              ('persistence-hunt', {'/assets/persistence-core.js', '/assets/persistence-hunt.js'}, 'incident-response-basics')]:
+                              ('persistence-hunt', {'/assets/persistence-core.js', '/assets/persistence-hunt.js'}, 'incident-response-basics'),
+                              ('permission-denied', {'/assets/permission-core.js', '/assets/permission-denied.js'}, 'users-groups-and-permissions')]:
     lab = Page((ROOT/'games'/slug/'index.html').read_text())
     assert scripts <= {urlsplit(a.get('src', '')).path for a in lab.attrs('script')}, slug
     for entry in ['games/index.html', f'lessons/{lesson}/index.html']:
